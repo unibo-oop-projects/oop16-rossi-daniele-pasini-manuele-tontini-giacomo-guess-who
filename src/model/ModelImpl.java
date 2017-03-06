@@ -3,6 +3,7 @@ package model;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Random;
+import java.util.Set;
 
 import model.Character.Hair;
 import utilities.Colors;
@@ -16,26 +17,35 @@ public class ModelImpl {
     private HashSet<Character> characters;
     private HashSet<Question> questions;
 
-    /***/
-    public ModelImpl() {
-        super();
-        characters = new HashSet<>();
-        questions = new HashSet<>();
-        humanTurn = new Random().nextBoolean();
-        initializeAnswers();
-    }
-
-    /*
-    public Set<Character> getCharacter() {
-        return Collections.unmodifiableSet(characters);
-    }*/
+    private final Player human;
+    private final Player computer;
 
     /**
-     * Aggiunge un personaggio al gioco.
-     * @param c .
+     * 
+     * @param characters costituisce l'insieme dei personaggi con i quali si vuole giocare
      */
-    public void addCharacter(final Character c) {
-        characters.add(c);
+    public ModelImpl(final Set<Character> characters) {
+        super();
+        this.characters = new HashSet<>();
+        this.questions = new HashSet<>();
+        this.humanTurn = new Random().nextBoolean();
+        initializeAnswers();
+        this.human = new Human(characters, questions);
+        this.computer = new Human(characters, questions);
+    }
+
+    /**
+     * @return l'insieme dei personaggi rimasti del giocatore giocatore umano
+     */
+    public Set<Character> getHumanCharacter() {
+        return human.getCharactersLeft();
+    }
+
+    /**
+     * @return l'insieme dei personaggi rimasti del giocatore giocatore umano
+     */
+    public Set<Character> getAICharacter() {
+        return computer.getCharactersLeft();
     }
 
     /**
@@ -45,8 +55,15 @@ public class ModelImpl {
         return humanTurn;
     }
 
-    private void initializeAnswers() {
 
+    public boolean askToAI(final Question q) {
+        boolean answer = computer.answerQuestion(q);
+        human.questionAsked(q, answer);
+        humanTurn ^= true;
+        return answer;
+    }
+
+    private void initializeAnswers() {
         questions.add(new Question("E' un uomo?", x-> x.isMale(), Question.TYPE.GENDER));
         questions.add(new Question("Porta gli occhiali?", x-> x.hasGlasses(), Question.TYPE.GLASSES));
         questions.add(new Question("Ha i capelli neri?", x -> x.getHairColor().equals(Optional.of(Colors.BLACK)), Question.TYPE.HAIR_COLOR));
