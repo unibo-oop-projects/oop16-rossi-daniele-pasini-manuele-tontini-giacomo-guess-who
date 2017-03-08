@@ -15,11 +15,4 @@ public class Human extends Player {
     public Human(final Set<Character> charactersLeft, final Set<Question> questionsLeft) {
         super(charactersLeft, questionsLeft);
     }
-
-    /**
-     * @param c Il personaggio scelto
-     */
-    public void setChoosenCharacter(final Character c) {
-        this.choosenCharacter = c;
-    }
 }

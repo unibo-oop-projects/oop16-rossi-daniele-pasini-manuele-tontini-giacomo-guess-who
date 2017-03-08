@@ -1,5 +1,6 @@
 package model;
 
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Random;
@@ -14,38 +15,35 @@ import utilities.Colors;
 public class ModelImpl {
 
     private boolean humanTurn;
-    private HashSet<Character> characters;
-    private HashSet<Question> questions;
-
     private final Player human;
     private final Player computer;
 
     /**
      * 
-     * @param characters costituisce l'insieme dei personaggi con i quali si vuole giocare
+     * @param characters
+     *            costituisce l'insieme dei personaggi con i quali si vuole
+     *            giocare
      */
     public ModelImpl(final Set<Character> characters) {
         super();
-        this.characters = new HashSet<>();
-        this.questions = new HashSet<>();
         this.humanTurn = new Random().nextBoolean();
-        initializeAnswers();
+        HashSet<Question> questions = initializeAnswers();
         this.human = new Human(characters, questions);
-        this.computer = new Human(characters, questions);
+        this.computer = new AI(characters, questions);
     }
 
     /**
      * @return l'insieme dei personaggi rimasti del giocatore giocatore umano
      */
     public Set<Character> getHumanCharacter() {
-        return human.getCharactersLeft();
+        return Collections.unmodifiableSet(human.getCharactersLeft());
     }
 
     /**
      * @return l'insieme dei personaggi rimasti del giocatore giocatore umano
      */
     public Set<Character> getAICharacter() {
-        return computer.getCharactersLeft();
+        return Collections.unmodifiableSet(computer.getCharactersLeft());
     }
 
     /**
@@ -55,7 +53,11 @@ public class ModelImpl {
         return humanTurn;
     }
 
-
+    /**
+     * @param q
+     *            la domanda da porre al computer
+     * @return la risposta alla domanda posta
+     */
     public boolean askToAI(final Question q) {
         boolean answer = computer.answerQuestion(q);
         human.questionAsked(q, answer);
@@ -63,19 +65,52 @@ public class ModelImpl {
         return answer;
     }
 
-    private void initializeAnswers() {
-        questions.add(new Question("E' un uomo?", x-> x.isMale(), Question.TYPE.GENDER));
-        questions.add(new Question("Porta gli occhiali?", x-> x.hasGlasses(), Question.TYPE.GLASSES));
-        questions.add(new Question("Ha i capelli neri?", x -> x.getHairColor().equals(Optional.of(Colors.BLACK)), Question.TYPE.HAIR_COLOR));
-        questions.add(new Question("Ha i capelli bianchi?", x -> x.getHairColor().equals(Optional.of(Colors.WHITE)), Question.TYPE.HAIR_COLOR));
-        questions.add(new Question("Ha i capelli biondi?", x -> x.getHairColor().equals(Optional.of(Colors.YELLOW)), Question.TYPE.HAIR_COLOR));
-        questions.add(new Question("Ha i capelli castani?", x -> x.getHairColor().equals(Optional.of(Colors.BROWN)), Question.TYPE.HAIR_COLOR));
-        questions.add(new Question("Ha i capelli lisci?", x -> x.getHairType().equals(Hair.STRAIGHT), Question.TYPE.HAIR_TYPE));
-        questions.add(new Question("Ha i capelli ricci?", x -> x.getHairType().equals(Hair.CURLY), Question.TYPE.HAIR_TYPE));
+    /**
+     * @return la prossima domanda che il computer vuole porre all'utente
+     */
+    public Question getAInextQuestion() {
+        return ((AI) computer).nextQuestion();
+    }
+
+    /**
+     * 
+     * @param q la domanda alla quale l'utente ha risposto.
+     * @param answer la risposta alla domanda posta dal computer(AI)
+     * @throws UserLiedException nel caso in cui l'utente menta
+     */
+    public void humanAnswered(final Question q, final boolean answer) throws UserLiedException {
+        boolean answerCheck = human.answerQuestion(q);
+        if (answerCheck != answer) { // l'utente ha mentito!
+            throw new UserLiedException(q.getText());
+        } else {
+            computer.questionAsked(q, answer);
+            humanTurn ^= true;
+        }
+    }
+
+    private HashSet<Question> initializeAnswers() {
+        final HashSet<Question> questions = new HashSet<>();
+        questions.add(new Question("E' un uomo?", x -> x.isMale(), Question.TYPE.GENDER));
+        questions.add(new Question("Porta gli occhiali?", x -> x.hasGlasses(), Question.TYPE.GLASSES));
+        questions.add(new Question("Ha i capelli neri?", x -> x.getHairColor().equals(Optional.of(Colors.BLACK)),
+                Question.TYPE.HAIR_COLOR));
+        questions.add(new Question("Ha i capelli bianchi?", x -> x.getHairColor().equals(Optional.of(Colors.WHITE)),
+                Question.TYPE.HAIR_COLOR));
+        questions.add(new Question("Ha i capelli biondi?", x -> x.getHairColor().equals(Optional.of(Colors.YELLOW)),
+                Question.TYPE.HAIR_COLOR));
+        questions.add(new Question("Ha i capelli castani?", x -> x.getHairColor().equals(Optional.of(Colors.BROWN)),
+                Question.TYPE.HAIR_COLOR));
+        questions.add(new Question("Ha i capelli lisci?", x -> x.getHairType().equals(Hair.STRAIGHT),
+                Question.TYPE.HAIR_TYPE));
+        questions.add(
+                new Question("Ha i capelli ricci?", x -> x.getHairType().equals(Hair.CURLY), Question.TYPE.HAIR_TYPE));
         questions.add(new Question("E' calvo?", x -> x.getHairType().equals(Hair.BALD), Question.TYPE.HAIR_TYPE));
         questions.add(new Question("Ha il cappello?", x -> x.hasHat(), Question.TYPE.HAT));
         questions.add(new Question("Ha la barba?", x -> x.hasBeard(), Question.TYPE.BEARD));
-        questions.add(new Question("Ha gli occhi marroni?", x-> x.getEyeColor().equals(Colors.BROWN), Question.TYPE.EYE_COLOR));
-        questions.add(new Question("Ha gli occhi azzurri?", x-> x.getEyeColor().equals(Colors.BLUE), Question.TYPE.EYE_COLOR));
+        questions.add(new Question("Ha gli occhi marroni?", x -> x.getEyeColor().equals(Colors.BROWN),
+                Question.TYPE.EYE_COLOR));
+        questions.add(new Question("Ha gli occhi azzurri?", x -> x.getEyeColor().equals(Colors.BLUE),
+                Question.TYPE.EYE_COLOR));
+        return questions;
     }
 }
