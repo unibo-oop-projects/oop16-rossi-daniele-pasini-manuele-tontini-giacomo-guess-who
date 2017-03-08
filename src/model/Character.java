@@ -45,14 +45,14 @@ public class Character {
      * @param hairType .
      * @param pic .
      */
-    public Character(final String name, final boolean isMale, final Colors eyeColor, final Colors hairColor, final Colors skinColor,
+    public Character(final String name, final boolean isMale, final Colors eyeColor, final Optional<Colors> hairColor, final Colors skinColor,
             final boolean hasBeard, final boolean hasMustache, final boolean hasHat, final boolean hasEarings, final boolean hasGlasses,
             final Hair hairType, final Image pic) {
         super();
         this.name = name;
         this.isMale = isMale;
         this.eyeColor = eyeColor;
-        this.hairColor = Optional.of(hairColor);
+        this.hairColor = hairColor;
         this.skinColor = skinColor;
         this.hasBeard = hasBeard;
         this.hasMustache = hasMustache;

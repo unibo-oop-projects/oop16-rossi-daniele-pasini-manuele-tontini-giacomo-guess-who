@@ -1,9 +1,9 @@
 package model;
 
+import java.security.SecureRandom;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Optional;
-import java.util.Random;
 import java.util.Set;
 
 import model.Character.Hair;
@@ -26,7 +26,7 @@ public class ModelImpl {
      */
     public ModelImpl(final Set<Character> characters) {
         super();
-        this.humanTurn = new Random().nextBoolean();
+        this.humanTurn = new SecureRandom().nextBoolean();
         HashSet<Question> questions = initializeAnswers();
         this.human = new Human(characters, questions);
         this.computer = new AI(characters, questions);
@@ -54,9 +54,8 @@ public class ModelImpl {
     }
 
     /**
-     * @param q
-     *            la domanda da porre al computer
-     * @return la risposta alla domanda posta
+     * @param q La domanda da porre al computer
+     * @return La risposta alla domanda posta
      */
     public boolean askToAI(final Question q) {
         boolean answer = computer.answerQuestion(q);
