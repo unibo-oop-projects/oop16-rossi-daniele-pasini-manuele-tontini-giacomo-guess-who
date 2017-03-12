@@ -1,5 +1,6 @@
 package view;
 
+import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.image.ImageObserver;
@@ -38,7 +39,11 @@ public class MyButton extends JButton {
      */
     public void paint(final Graphics g) {
         super.paint(g);
-        g.drawImage(image, 0, 0, getWidth(), getHeight(), imageObserver);
+        g.drawImage(image, 0, 0, this.getWidth(), this.getHeight(), imageObserver);
+    }
+    
+    public Dimension getDimension(){
+        return new Dimension(this.getPreferredSize());
     }
 
 }

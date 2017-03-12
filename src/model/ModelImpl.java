@@ -77,10 +77,10 @@ public class ModelImpl {
      * @param answer la risposta alla domanda posta dal computer(AI)
      * @throws UserLiedException nel caso in cui l'utente menta
      */
-    public void humanAnswered(final Question q, final boolean answer) throws UserLiedException {
+    public void humanAnswered(final Question q, final boolean answer)/* throws UserLiedException*/ {
         boolean answerCheck = human.answerQuestion(q);
         if (answerCheck != answer) { // l'utente ha mentito!
-            throw new UserLiedException(q.getText());
+            //throw new UserLiedException(q.getText());
         } else {
             computer.questionAsked(q, answer);
             humanTurn ^= true;
