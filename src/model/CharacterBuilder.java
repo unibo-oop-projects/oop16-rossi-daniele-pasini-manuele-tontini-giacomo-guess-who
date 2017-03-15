@@ -1,6 +1,5 @@
 package model;
 
-import java.awt.Image;
 import java.util.Optional;
 
 import model.Character.Hair;
@@ -22,7 +21,7 @@ public class CharacterBuilder {
     private boolean hasEarings;
     private boolean hasGlasses;
     private Hair hairType;
-    private Image pic;
+    private String picPath;
 
     /**
      * 
@@ -131,11 +130,11 @@ public class CharacterBuilder {
     }
 
     /**
-     * @param pic .
+     * @param picPath .
      * @return .
      */
-    public CharacterBuilder pic(final Image pic) {
-        this.pic = pic;
+    public CharacterBuilder picPath(final String picPath) {
+        this.picPath = picPath;
         return this;
     }
 
@@ -148,7 +147,7 @@ public class CharacterBuilder {
             throw new IllegalArgumentException();
         }
         return new Character(name, isMale, eyeColor, hairColor, skinColor, hasBeard, hasMustache, hasHat, hasEarings,
-                hasGlasses, hairType, pic);
+                hasGlasses, hairType, picPath);
     }
 
 }

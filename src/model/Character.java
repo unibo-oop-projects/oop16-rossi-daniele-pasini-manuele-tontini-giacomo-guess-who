@@ -1,7 +1,8 @@
 package model;
 
-import java.awt.Image;
 import java.util.Optional;
+
+import javax.swing.ImageIcon;
 
 import utilities.Colors;
 
@@ -21,7 +22,7 @@ public class Character {
     private final boolean hasEarings;
     private final boolean hasGlasses;
     private final Hair hairType;
-    private final Image pic;
+    private final String picPath;
 
     /**
      * Tipi di capelli.
@@ -43,11 +44,11 @@ public class Character {
      * @param hasEarings .
      * @param hasGlasses .
      * @param hairType .
-     * @param pic .
+     * @param picPath .
      */
     public Character(final String name, final boolean isMale, final Colors eyeColor, final Optional<Colors> hairColor, final Colors skinColor,
             final boolean hasBeard, final boolean hasMustache, final boolean hasHat, final boolean hasEarings, final boolean hasGlasses,
-            final Hair hairType, final Image pic) {
+            final Hair hairType, final String picPath) {
         super();
         this.name = name;
         this.isMale = isMale;
@@ -60,7 +61,7 @@ public class Character {
         this.hasEarings = hasEarings;
         this.hasGlasses = hasGlasses;
         this.hairType = hairType;
-        this.pic = pic;
+        this.picPath = picPath;
     }
 
     /**
@@ -143,7 +144,7 @@ public class Character {
     /**
      * @return l'immagine che rappresenta il personaggio.
      */
-    public Image getPic() {
-        return this.pic;
+    public ImageIcon getPicPath() {
+        return new ImageIcon(this.picPath);
     }
 }

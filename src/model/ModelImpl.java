@@ -58,6 +58,9 @@ public class ModelImpl {
      * @return La risposta alla domanda posta
      */
     public boolean askToAI(final Question q) {
+        if (!isHumanTurn()) {
+            throw new IllegalStateException("Non è il turno dell'utente");
+        }
         boolean answer = computer.answerQuestion(q);
         human.questionAsked(q, answer);
         humanTurn ^= true;
@@ -68,6 +71,9 @@ public class ModelImpl {
      * @return la prossima domanda che il computer vuole porre all'utente
      */
     public Question getAInextQuestion() {
+        if (isHumanTurn()) {
+            throw new IllegalStateException();
+        }
         return ((AI) computer).nextQuestion();
     }
 
@@ -77,14 +83,22 @@ public class ModelImpl {
      * @param answer la risposta alla domanda posta dal computer(AI)
      * @throws UserLiedException nel caso in cui l'utente menta
      */
-    public void humanAnswered(final Question q, final boolean answer)/* throws UserLiedException*/ {
+    public void humanAnswered(final Question q, final boolean answer) throws UserLiedException {
         boolean answerCheck = human.answerQuestion(q);
         if (answerCheck != answer) { // l'utente ha mentito!
-            //throw new UserLiedException(q.getText());
+            throw new UserLiedException(q.getText());
         } else {
             computer.questionAsked(q, answer);
             humanTurn ^= true;
         }
+    }
+
+    /**
+     * Imposta il personaggio scelto dal player umano.
+     * @param c il personaggio scelto
+     */
+    public void humanHasChoosenCharacter(final Character c) {
+        human.setChoosenCharacter(c);
     }
 
     private HashSet<Question> initializeAnswers() {
