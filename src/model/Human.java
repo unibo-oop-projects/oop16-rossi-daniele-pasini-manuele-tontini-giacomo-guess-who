@@ -1,5 +1,6 @@
 package model;
 
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -9,10 +10,10 @@ import java.util.Set;
 public class Human extends Player {
 
     /**
-     * @param charactersLeft Tutti i personaggi del gioco.
+     * @param characters Tutti i personaggi del gioco.
      * @param questionsLeft Tutte le domande possibili inizialmente.
      */
-    public Human(final Set<Character> charactersLeft, final Set<Question> questionsLeft) {
-        super(charactersLeft, questionsLeft);
+    public Human(final List<Character> characters, final Set<Question> questionsLeft) {
+        super(characters, questionsLeft);
     }
 }

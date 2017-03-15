@@ -1,6 +1,10 @@
 package model;
 
+import java.util.Collections;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -10,30 +14,37 @@ import java.util.stream.Collectors;
 public abstract class Player {
 
     private Character choosenCharacter;
-    private Set<Character> charactersLeft;
+    private Map<Character, Boolean> characters;
     private Set<Question> questionsLeft;
+    private int attemptLeft; //tentativi rimasti per indovinare il personaggio rimasto
 
     /**
-     * @param charactersLeft .
-     * @param questionsLeft .
+     * @param characters L'insieme dei personaggi del gioco.
+     * @param questions Le domande disponibili per la partita corrente.
      */
-    public Player(final Set<Character> charactersLeft, final Set<Question> questionsLeft) {
+    public Player(final List<Character> characters, final Set<Question> questions) {
         super();
-        this.charactersLeft = new HashSet<>(charactersLeft);
-        this.questionsLeft = new HashSet<>(questionsLeft);
+        this.characters = new LinkedHashMap<>();
+        characters.stream().forEach(c -> this.characters.put(c, true));
+        this.questionsLeft = new HashSet<>(questions);
+        this.attemptLeft = 0;
     }
 
     /**
      * @return L'insieme dei personaggi che non sono stati esclusi tramite le precedenti domande
      */
-    public Set<Character> getCharactersLeft() {
-        return charactersLeft;
+    public Map<Character, Boolean> getCharacters() {
+        return Collections.unmodifiableMap(characters);
     }
 
     /**
      * @return L'insieme delle domande che non sono ancora state fatte
+     * @throws NoMoreQuestionAvailableException 
      */
-    public Set<Question> getQuestionsLeft() {
+    public Set<Question> getQuestionsLeft() throws NoMoreQuestionAvailableException {
+        if (questionsLeft.size() == 0) {
+            throw new NoMoreQuestionAvailableException(this.getClass().getName());
+        }
         return questionsLeft;
     }
 
@@ -67,12 +78,29 @@ public abstract class Player {
      */
     public void questionAsked(final Question q, final boolean answer) {
         questionsLeft.remove(q);
-        if (answer) {
-            charactersLeft = charactersLeft.stream().filter(q.getFilter()).collect(Collectors.toSet());
+        if (answer) {   //se la risposta è vera, significa che devo escludere tutti i personaggi che non rispettano il filtro interno alla domanda
+            characters.entrySet().stream().filter(x-> q.getFilter().negate().test(x.getKey())).forEach(y-> characters.replace(y.getKey(), false));
             questionsLeft.removeAll(questionsLeft.stream().filter(x-> x.getType().equals(q.getType())).collect(Collectors.toSet()));
         } else {
-            charactersLeft = charactersLeft.stream().filter(q.getFilter().negate()).collect(Collectors.toSet());
+            characters.entrySet().stream().filter(x-> q.getFilter().test(x.getKey())).forEach(y-> characters.replace(y.getKey(), false));
         }
     }
 
+    /**
+     * Un giocatore ha provato ad indovinare direttamente il personaggio scelto dall'avversario.
+     * @param c il personaggio che si pensava fosse quello scelto dall'avversario
+     * @param wasHim il personaggio indicato era effettivamente quello scelto?
+     * @throws AttemptException 
+     */
+    public void triedToGuess(final Character c, final boolean wasHim) throws AttemptException {
+        if (this.attemptLeft <= 0) {
+            throw new AttemptException();
+        }
+        if (wasHim) {
+            this.characters.entrySet().stream().filter(x-> !x.getKey().equals(c)).forEach(x-> characters.replace(x.getKey(), false));
+        } else {
+            this.characters.replace(c, false);
+        }
+        this.attemptLeft--;
+    }
 }

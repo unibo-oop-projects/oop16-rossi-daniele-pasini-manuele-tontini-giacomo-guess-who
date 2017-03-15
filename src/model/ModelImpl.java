@@ -3,9 +3,10 @@ package model;
 import java.security.SecureRandom;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-
 import model.Character.Hair;
 import utilities.Colors;
 
@@ -24,29 +25,32 @@ public class ModelImpl {
      *            costituisce l'insieme dei personaggi con i quali si vuole
      *            giocare
      */
-    public ModelImpl(final Set<Character> characters) {
+    public ModelImpl(final List<Character> characters) {
         super();
         this.humanTurn = new SecureRandom().nextBoolean();
-        HashSet<Question> questions = initializeAnswers();
+        Set<Question> questions = initializeAnswers();
         this.human = new Human(characters, questions);
         this.computer = new AI(characters, questions);
     }
 
     /**
+     * Permette di conoscere quali personaggi sono esclusi per effetto di domande poste in precedenza e quelli che non lo sono 
+     * (quindi potenziali personaggi scelti dall'avversario).
      * @return l'insieme dei personaggi rimasti del giocatore giocatore umano
      */
-    public Set<Character> getHumanCharacter() {
-        return Collections.unmodifiableSet(human.getCharactersLeft());
+    public Map<Character, Boolean> getHumanCharacter() {
+        return Collections.unmodifiableMap(human.getCharacters());
     }
 
     /**
      * @return l'insieme dei personaggi rimasti del giocatore giocatore umano
      */
-    public Set<Character> getAICharacter() {
-        return Collections.unmodifiableSet(computer.getCharactersLeft());
+    public Map<Character, Boolean> getAICharacter() {
+        return Collections.unmodifiableMap(computer.getCharacters());
     }
 
     /**
+     * E' il turno del giocatore umano?
      * @return true se attualmente è il turno del giocatore umano
      */
     public boolean isHumanTurn() {
@@ -54,6 +58,7 @@ public class ModelImpl {
     }
 
     /**
+     * Consente di porre una domanda al computer (nel caso sia il proprio turno).
      * @param q La domanda da porre al computer
      * @return La risposta alla domanda posta
      */
@@ -68,9 +73,11 @@ public class ModelImpl {
     }
 
     /**
+     * Permette di conoscere la domanda che il computer vuole porre al giocatore umano.
      * @return la prossima domanda che il computer vuole porre all'utente
+     * @throws NoMoreQuestionAvailableException 
      */
-    public Question getAInextQuestion() {
+    public Question getAInextQuestion() throws NoMoreQuestionAvailableException {
         if (isHumanTurn()) {
             throw new IllegalStateException();
         }
@@ -78,7 +85,7 @@ public class ModelImpl {
     }
 
     /**
-     * 
+     * Permette di notificare al player computer la risposta alla domanda da lui posta al player umano.
      * @param q la domanda alla quale l'utente ha risposto.
      * @param answer la risposta alla domanda posta dal computer(AI)
      * @throws UserLiedException nel caso in cui l'utente menta
@@ -99,6 +106,31 @@ public class ModelImpl {
      */
     public void humanHasChoosenCharacter(final Character c) {
         human.setChoosenCharacter(c);
+    }
+
+    /**
+     * Permette al giocatore umano di provare ad indovinare il personaggio dell'avversario.
+     * @param c il personaggio che il giocatore umano ritiene sia stato scelto dal computer
+     * @throws AttemptException 
+     */
+    public void humanTryToGuess(final Character c) throws AttemptException {
+        human.triedToGuess(c, computer.getChoosenCharacter().equals(c));
+    }
+
+    /**
+     * 
+     * @return true se il giocatore umano ha vinto
+     */
+    public boolean humanWon() {
+        return human.getCharacters().entrySet().stream().filter(x-> x.getValue()).count() == 1;
+    }
+
+    /**
+     * 
+     * @return true se il computer ha vinto
+     */
+    public boolean aiWon() {
+        return computer.getCharacters().entrySet().stream().filter(x-> x.getValue()).count() == 1;
     }
 
     private HashSet<Question> initializeAnswers() {
