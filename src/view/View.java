@@ -10,8 +10,11 @@ import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 import javax.imageio.ImageIO;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -25,7 +28,7 @@ public class View {
     private static final String TITLE = "Guess Who?";
     private static final int GRID_WIDTH = 4;
     private static final int GRID_HEIGTH = 6;
-    private static final String IMAGE_PATH = "resources/images/pack1";
+    private static final String IMAGE_PATH = "resources/images/";
     private static final int HGAP = 4;
     private static final int VGAP = 4;
 
@@ -34,17 +37,14 @@ public class View {
     private final JPanel questionsPanel = new JPanel(new GridBagLayout());
     private final JPanel utilityPanel = new JPanel();
     private final Map<JButton, String> charactersButtons = new HashMap<>();
-    private final File directory = new File(IMAGE_PATH);
-    private final JLabel playerCharcater = new JLabel();
+    private final File directory = new File(IMAGE_PATH + "pack1/");
+    private final MyLabel playerCharcater = new MyLabel(Optional.of("Il tuo personaggio:"),
+            new ImageIcon(IMAGE_PATH + "AnonymousCharacter.png"));
     private final JComboBox<String> questionsCmb = new JComboBox<>();
-
+    private final MyLabel logo = new MyLabel(Optional.empty(), new ImageIcon(IMAGE_PATH + "logo.png"));
     public View() {
-        charactersPanel.setPreferredSize(
-                new Dimension((int) frame.getSize().getWidth() * 10 / 12, (int) frame.getSize().getHeight() * 9 / 10));
-        questionsPanel.setPreferredSize(
-                new Dimension((int) frame.getSize().getWidth() * 10 / 12, (int) frame.getSize().getHeight() * 1 / 10));
-        utilityPanel.setPreferredSize(
-                new Dimension((int) frame.getSize().getWidth() * 2 / 12, (int) frame.getSize().getHeight()));
+        utilityPanel.setLayout(new BoxLayout(utilityPanel, BoxLayout.Y_AXIS));
+        logo.setIcon(new ImageIcon(IMAGE_PATH + "logo.png"));
         for (File file : directory.listFiles()) {
             final MyButton btn = new MyButton(file.getPath());
             charactersButtons.put(btn, file.getName());
@@ -59,7 +59,7 @@ public class View {
                 BufferedImage img;
                 ImageIcon icon;
                 try {
-                    img = ImageIO.read(new File(IMAGE_PATH + "/" + charactersButtons.get(jb)));
+                    img = ImageIO.read(new File(IMAGE_PATH + "pack1/" + charactersButtons.get(jb)));
                     icon = new ImageIcon(img);
                     playerCharcater.setIcon(icon);
                 } catch (IOException e1) {
@@ -68,11 +68,13 @@ public class View {
 
             }
         }));
+        utilityPanel.add(logo);
         utilityPanel.add(playerCharcater);
         questionsPanel.add(questionsCmb);
-        frame.getMainPanel().add(charactersPanel, "wrap,push,grow");
-        frame.getMainPanel().add(utilityPanel, "dock east");
-        frame.getMainPanel().add(questionsPanel, "dock south");
+        frame.getMainPanel().add(charactersPanel, "wrap,grow,push");
+        frame.getMainPanel().add(utilityPanel, "dock east,width ::" + (int) frame.getSize().getWidth() * 2 / 12);
+        frame.getMainPanel().add(questionsPanel,
+                "dock south,height :" + (int) frame.getSize().getHeight() * 1 / 10 + ":");
         frame.pack();
         frame.setVisible(true);
     }

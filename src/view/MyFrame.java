@@ -14,7 +14,8 @@ import javax.swing.JPanel;
 public class MyFrame extends JFrame {
 
     private static final long serialVersionUID = -1947466585058197323L;
-    private static final double PROPORTION = 0.80;
+    private static final double X_PROPORTION = 0.80;
+    private static final double Y_PROPORTION = 0.90;
 
     /**
      * @param title
@@ -25,11 +26,14 @@ public class MyFrame extends JFrame {
     public MyFrame(final String title, final LayoutManager lm) {
         super(title);
         final Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
-        setResizable(true);
+        final Dimension d = new Dimension((int) (screen.getWidth() * X_PROPORTION),
+                (int) (screen.getHeight() * Y_PROPORTION));
+        this.setResizable(false);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setSize((int) (screen.getWidth() * PROPORTION), (int) (screen.getHeight() * PROPORTION));
-        this.setMinimumSize(
-                new Dimension((int) (screen.getWidth() * PROPORTION), (int) (screen.getHeight() * PROPORTION)));
+        this.setSize(d);
+        this.setMinimumSize(d);
+        this.setLocation((int) (screen.getWidth() - this.getWidth()) / 2,
+                (int) (screen.getHeight() - this.getHeight()) / 2);
         this.getContentPane().add(new JPanel(lm));
     }
 
