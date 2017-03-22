@@ -80,7 +80,10 @@ public class ModelImpl implements Model {
 
     @Override
     public void humanAnswered(final Question q, final boolean answer) throws UserLiedException {
-        if (isHumanTurn()) {
+        if (!gameStarted) {
+            throw new IllegalStateException("Gioco non iniziato");
+        }
+        if (!isHumanTurn()) {
             throw new IllegalStateException("Non è il turno del giocatore umano");
         }
 
@@ -105,6 +108,9 @@ public class ModelImpl implements Model {
 
     @Override
     public void humanTryToGuess(final Character c) throws AttemptException {
+        if (!gameStarted) {
+            throw new IllegalStateException("Gioco non iniziato");
+        }
         if (isHumanTurn()) {
             human.triedToGuess(c, computer.getChoosenCharacter().equals(c));
         } else {
@@ -147,4 +153,5 @@ public class ModelImpl implements Model {
                 Question.TYPE.EYE_COLOR));
         return questions;
     }
+
 }
