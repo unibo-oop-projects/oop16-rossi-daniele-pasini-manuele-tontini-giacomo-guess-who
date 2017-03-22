@@ -1,5 +1,82 @@
 package model;
 
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Espone i metodi per il controllo e l'avanzamento del gioco.
+ */
 public interface Model {
+
+    /**
+     * Permette di conoscere quali personaggi sono esclusi per effetto di domande poste in precedenza e quelli che non lo sono 
+     * (quindi potenziali personaggi scelti dall'avversario).
+     * @return l'insieme dei personaggi rimasti del giocatore giocatore umano
+     */
+    Map<Character, Boolean> getHumanCharacters();
+
+    /**
+     * Raccolta delle domande rimaste al giocatore umano.
+     * @return l'insieme delle domande rimaste al giocatore umano 
+     */
+    Set<Question> getHumanQuestions();
+
+    /**
+     * @return l'insieme dei personaggi rimasti del giocatore giocatore umano
+     */
+    Map<Character, Boolean> getAICharacters();
+
+    /**
+     * E' il turno del giocatore umano?
+     * @return true se attualmente è il turno del giocatore umano
+     */
+    boolean isHumanTurn();
+
+    /**
+     * Consente di porre una domanda al computer (nel caso sia il proprio turno).
+     * @param q La domanda da porre al computer
+     * @return La risposta alla domanda posta
+     */
+    boolean askToAI(Question q);
+
+    /**
+     * Permette di conoscere la domanda che il computer vuole porre al giocatore umano.
+     * @return la prossima domanda che il computer vuole porre all'utente
+     * @throws NoMoreQuestionAvailableException 
+     */
+    Question getAInextQuestion() throws NoMoreQuestionAvailableException;
+
+    /**
+     * Permette di notificare al player computer la risposta alla domanda da lui posta al player umano.
+     * @param q la domanda alla quale l'utente ha risposto.
+     * @param answer la risposta alla domanda posta dal computer(AI)
+     * @throws UserLiedException nel caso in cui l'utente menta
+     */
+    void humanAnswered(Question q, boolean answer) throws UserLiedException;
+
+    /**
+     * Imposta il personaggio scelto dal player umano.
+     * @param c il personaggio scelto
+     */
+    void humanHasChoosenCharacter(Character c);
+
+    /**
+     * Permette al giocatore umano di provare ad indovinare il personaggio dell'avversario.
+     * @param c il personaggio che il giocatore umano ritiene sia stato scelto dal computer
+     * @throws AttemptException 
+     */
+    void humanTryToGuess(Character c) throws AttemptException;
+
+    /**
+     * 
+     * @return true se il giocatore umano ha vinto
+     */
+    boolean humanWon();
+
+    /**
+     * 
+     * @return true se il computer ha vinto
+     */
+    boolean aiWon();
 
 }

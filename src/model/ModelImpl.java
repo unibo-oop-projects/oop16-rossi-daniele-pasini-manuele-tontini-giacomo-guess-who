@@ -13,11 +13,12 @@ import utilities.Colors;
 /**
  * Definisce i meccanismi di gioco e i metodi per colloquiare col controller.
  */
-public class ModelImpl {
+public class ModelImpl implements Model {
 
     private boolean humanTurn;
     private final Player human;
     private final Player computer;
+    private boolean gameStarted;
 
     /**
      * 
@@ -31,40 +32,37 @@ public class ModelImpl {
         Set<Question> questions = initializeAnswers();
         this.human = new Human(characters, questions);
         this.computer = new AI(characters, questions);
+        this.gameStarted = false;
     }
 
-    /**
-     * Permette di conoscere quali personaggi sono esclusi per effetto di domande poste in precedenza e quelli che non lo sono 
-     * (quindi potenziali personaggi scelti dall'avversario).
-     * @return l'insieme dei personaggi rimasti del giocatore giocatore umano
-     */
-    public Map<Character, Boolean> getHumanCharacter() {
+    @Override
+    public Map<Character, Boolean> getHumanCharacters() {
         return Collections.unmodifiableMap(human.getCharacters());
     }
 
-    /**
-     * @return l'insieme dei personaggi rimasti del giocatore giocatore umano
-     */
-    public Map<Character, Boolean> getAICharacter() {
+    @Override
+    public Set<Question> getHumanQuestions() {
+        try {
+            return Collections.unmodifiableSet(human.getQuestionsLeft());
+        } catch (NoMoreQuestionAvailableException e) {
+            return Collections.emptySet();
+        }
+    }
+
+    @Override
+    public Map<Character, Boolean> getAICharacters() {
         return Collections.unmodifiableMap(computer.getCharacters());
     }
 
-    /**
-     * E' il turno del giocatore umano?
-     * @return true se attualmente è il turno del giocatore umano
-     */
+    @Override
     public boolean isHumanTurn() {
         return humanTurn;
     }
 
-    /**
-     * Consente di porre una domanda al computer (nel caso sia il proprio turno).
-     * @param q La domanda da porre al computer
-     * @return La risposta alla domanda posta
-     */
+    @Override
     public boolean askToAI(final Question q) {
         if (!isHumanTurn()) {
-            throw new IllegalStateException("Non è il turno dell'utente");
+            throw new IllegalStateException("Non è il turno del giocatore umano");
         }
         boolean answer = computer.answerQuestion(q);
         human.questionAsked(q, answer);
@@ -72,25 +70,20 @@ public class ModelImpl {
         return answer;
     }
 
-    /**
-     * Permette di conoscere la domanda che il computer vuole porre al giocatore umano.
-     * @return la prossima domanda che il computer vuole porre all'utente
-     * @throws NoMoreQuestionAvailableException 
-     */
+    @Override
     public Question getAInextQuestion() throws NoMoreQuestionAvailableException {
         if (isHumanTurn()) {
-            throw new IllegalStateException();
+            throw new IllegalStateException("Non è il turno del computer");
         }
         return ((AI) computer).nextQuestion();
     }
 
-    /**
-     * Permette di notificare al player computer la risposta alla domanda da lui posta al player umano.
-     * @param q la domanda alla quale l'utente ha risposto.
-     * @param answer la risposta alla domanda posta dal computer(AI)
-     * @throws UserLiedException nel caso in cui l'utente menta
-     */
+    @Override
     public void humanAnswered(final Question q, final boolean answer) throws UserLiedException {
+        if (isHumanTurn()) {
+            throw new IllegalStateException("Non è il turno del giocatore umano");
+        }
+
         boolean answerCheck = human.answerQuestion(q);
         if (answerCheck != answer) { // l'utente ha mentito!
             throw new UserLiedException(q.getText());
@@ -100,35 +93,31 @@ public class ModelImpl {
         }
     }
 
-    /**
-     * Imposta il personaggio scelto dal player umano.
-     * @param c il personaggio scelto
-     */
+    @Override
     public void humanHasChoosenCharacter(final Character c) {
-        human.setChoosenCharacter(c);
+        if (!gameStarted) {
+            human.setChoosenCharacter(c);
+            gameStarted = true;
+        } else {
+            throw new IllegalStateException("Non è possibile impostare il personaggio una volta che il gioco è iniziato");
+        }
     }
 
-    /**
-     * Permette al giocatore umano di provare ad indovinare il personaggio dell'avversario.
-     * @param c il personaggio che il giocatore umano ritiene sia stato scelto dal computer
-     * @throws AttemptException 
-     */
+    @Override
     public void humanTryToGuess(final Character c) throws AttemptException {
-        human.triedToGuess(c, computer.getChoosenCharacter().equals(c));
+        if (isHumanTurn()) {
+            human.triedToGuess(c, computer.getChoosenCharacter().equals(c));
+        } else {
+            throw new IllegalStateException("Non è il turno del giocatore umano");
+        }
     }
 
-    /**
-     * 
-     * @return true se il giocatore umano ha vinto
-     */
+    @Override
     public boolean humanWon() {
         return human.getCharacters().entrySet().stream().filter(x-> x.getValue()).count() == 1;
     }
 
-    /**
-     * 
-     * @return true se il computer ha vinto
-     */
+    @Override
     public boolean aiWon() {
         return computer.getCharacters().entrySet().stream().filter(x-> x.getValue()).count() == 1;
     }
