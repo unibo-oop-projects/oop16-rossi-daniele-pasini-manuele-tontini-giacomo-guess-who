@@ -17,11 +17,14 @@ public class MyButton extends JButton {
     private final Image image;
     private final ImageObserver imageObserver;
 
-    MyButton(final String filename) {
+    MyButton(final String filename, final Dimension containerDim, final int imageNumberWidth,
+            final int imageNumberHeight) {
         super();
-        ImageIcon icon = new ImageIcon(filename);
+        ImageIcon icon = getScaledIcon(new ImageIcon(filename), (int) containerDim.getWidth(),
+                (int) containerDim.getHeight(), imageNumberWidth, imageNumberHeight);
         image = icon.getImage();
         imageObserver = icon.getImageObserver();
+        setPreferredSize(new Dimension(icon.getIconWidth(), icon.getIconHeight()));
         setBorderPainted(false);
         setOpaque(false);
         setContentAreaFilled(false);
@@ -37,13 +40,18 @@ public class MyButton extends JButton {
     /**
      * @param g 
      */
+
     public void paint(final Graphics g) {
-        super.paint(g);
+        super.paintComponent(g);
         g.drawImage(image, 0, 0, this.getWidth(), this.getHeight(), imageObserver);
     }
-    
-    public Dimension getDimension(){
-        return new Dimension(this.getPreferredSize());
+
+    private ImageIcon getScaledIcon(final ImageIcon icon, final int containerWidth, final int containerHeight,
+            final int imageNumberWidth, final int imageNumberHeight) {
+        int newWidth = containerWidth / imageNumberWidth - 4;
+        int newHeight = containerHeight / imageNumberHeight - 4;
+        Image image = icon.getImage().getScaledInstance(newWidth, newHeight, Image.SCALE_DEFAULT);
+        return new ImageIcon(image);
     }
 
 }

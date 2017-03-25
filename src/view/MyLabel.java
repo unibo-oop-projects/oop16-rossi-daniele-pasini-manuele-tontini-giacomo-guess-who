@@ -1,5 +1,6 @@
 package view;
 
+import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.image.ImageObserver;
@@ -28,6 +29,7 @@ public class MyLabel extends JLabel {
         this.imageObserver = icon.getImageObserver();
         this.setHorizontalTextPosition(JLabel.CENTER);
         this.setVerticalTextPosition(JLabel.TOP);
+        this.setFont(new Font("Serif", Font.BOLD, 22));
     }
 
     public void setIcon(ImageIcon icon) {
@@ -38,8 +40,8 @@ public class MyLabel extends JLabel {
     @Override
     public void paint(Graphics g) {
         if (text.isPresent()) {
-            g.drawString(text.get(), 0, 10);
-            g.drawImage(myimage, 0, 15, this.getWidth(), this.getHeight(), null);
+            g.drawString(text.get(), 0, 15);
+            g.drawImage(myimage, 0, 18, this.getWidth(), this.getHeight(), null);
         } else {
             g.drawImage(myimage, 0, 0, this.getWidth(), this.getHeight(), imageObserver);
         }
