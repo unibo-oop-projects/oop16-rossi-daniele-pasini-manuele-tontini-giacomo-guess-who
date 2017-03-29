@@ -1,6 +1,10 @@
 package controller;
 
-import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import model.Character;
+import model.Question;
 
 /**
  * Interfaccia del Controller.
@@ -10,7 +14,34 @@ import java.util.List;
 public interface Controller {
 
     /**
-     * @return lista di personaggi estratti da un json.
+     * @return Mappa di personaggi rimasti tra cui l'utente deve indovinare
+     *         quello dell'avversario.
      */
-    List<Character> getCharacters();
+    Map<Character, Boolean> getAICharactersLeft();
+
+    /**
+     * @param q
+     *            la domanda che si vuole porre all'AI
+     * @return la risposta alla domanda posta all'AI
+     */
+    boolean askQuestion(Question q);
+
+    /**
+     * Setta il personaggio scelto dal giocatore.
+     * 
+     * @param c
+     *            il personaggio scelto dal giocatore tramite GUI
+     */
+
+    void setHumanCharacter(Character c);
+
+    /**
+     * @return Le domande che l'utente non ha ancora posto all'AI
+     */
+    Set<Question> getAvailableQuestions();
+
+    /**
+     * Permette di far iniziare il gioco.
+     */
+    void startGame();
 }
