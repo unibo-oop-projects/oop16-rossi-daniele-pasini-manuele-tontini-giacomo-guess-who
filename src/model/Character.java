@@ -144,7 +144,7 @@ public class Character {
     /**
      * @return l'immagine che rappresenta il personaggio.
      */
-    public ImageIcon getPicPath() {
+    public ImageIcon getPic() {
         return new ImageIcon(this.picPath);
     }
 }
