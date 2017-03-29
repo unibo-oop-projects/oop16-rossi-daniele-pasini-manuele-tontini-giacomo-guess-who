@@ -55,6 +55,11 @@ public class ModelImpl implements Model {
     }
 
     @Override
+    public Character getAIchoosenCharacter() {
+        return computer.getChoosenCharacter();
+    }
+
+    @Override
     public boolean isHumanTurn() {
         return humanTurn;
     }

@@ -79,4 +79,10 @@ public interface Model {
      */
     boolean aiWon();
 
+    /**
+     * 
+     * @return il personaggio scelto dall'AI
+     */
+    Character getAIchoosenCharacter();
+
 }
