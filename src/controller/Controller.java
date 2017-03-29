@@ -27,6 +27,12 @@ public interface Controller {
     boolean askQuestion(Question q);
 
     /**
+     * 
+     * @return la prossima domanda che l'AI fa al giocatore
+     */
+    Question getAInextQuestion();
+
+    /**
      * Setta il personaggio scelto dal giocatore.
      * 
      * @param c
@@ -44,4 +50,10 @@ public interface Controller {
      * Permette di far iniziare il gioco.
      */
     void startGame();
+
+    /**
+     * 
+     * @return se è il turno del giocatore o meno
+     */
+    boolean isHumanTurn();
 }
