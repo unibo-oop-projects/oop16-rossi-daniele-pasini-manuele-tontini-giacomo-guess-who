@@ -1,8 +1,11 @@
 package model;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * Definisce il giocatore dotato di intelligenza artificiale.
@@ -30,8 +33,18 @@ public class AI extends Player {
      * @throws NoMoreQuestionAvailableException 
      */
     public Question nextQuestion() throws NoMoreQuestionAvailableException {
-        //TODO AI DA DEFINIRE
-        return (Question) this.getQuestionsLeft().toArray() [0];
+        // Associa ad ogni domanda quanti possibili personaggi verrebbero esclusi in caso di risposta affermativa 
+        final Map<Question, Integer> m = new HashMap<>();
+        final Set<Character> charactersLeft = this.getCharacters().entrySet().stream()
+                                                                             .filter(x-> x.getValue()).map(x-> x.getKey())
+                                                                             .collect(Collectors.toSet());
+        this.getQuestionsLeft().forEach(
+                q-> m.put(q, ((Long) charactersLeft.stream().filter(c -> !q.getFilter().test(c)).count()).intValue()));
+
+        return m.entrySet().stream().sorted((e1, e2) -> e1.getValue().compareTo(e2.getValue()))
+                .map(x-> x.getKey())
+                .findFirst()
+                .orElseThrow(()-> new NoMoreQuestionAvailableException(this.getClass().getName()));
     }
 
 }

@@ -83,7 +83,7 @@ public class ModelImpl implements Model {
         if (!gameStarted) {
             throw new IllegalStateException("Gioco non iniziato");
         }
-        if (!isHumanTurn()) {
+        if (isHumanTurn()) {
             throw new IllegalStateException("Non è il turno del giocatore umano");
         }
 

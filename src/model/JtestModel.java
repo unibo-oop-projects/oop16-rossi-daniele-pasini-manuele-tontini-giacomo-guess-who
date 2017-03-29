@@ -1,12 +1,9 @@
 package model;
 
-
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertFalse;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -52,18 +49,6 @@ public class JtestModel {
         }
     }
 
-    /***/
-    @Test
-    public void testQuestionLeft() {
-        if (model.isHumanTurn()) {
-            Set<Question> questions = new HashSet<>(model.getHumanQuestions());
-            Question q = (Question) questions.toArray()[0];
-            model.askToAI(q);
-            questions.remove(q);
-            assertTrue(model.getHumanQuestions().containsAll(questions));
-        }
-    }
-
     /**
      * 
      * @throws NoMoreQuestionAvailableException 
@@ -76,5 +61,21 @@ public class JtestModel {
             model.getAInextQuestion();
         }
     }
+
+    /***
+     * 
+     * @throws NoMoreQuestionAvailableException .
+     * @throws UserLiedException .
+     */
+    @Test (expected = UserLiedException.class)
+    public void testUserLie() throws NoMoreQuestionAvailableException, UserLiedException {
+        if (!model.isHumanTurn()) {
+            model.humanAnswered(new Question("Ha gli occhiali?", x-> x.hasGlasses(), TYPE.GLASSES), false);
+        } else {
+            model.askToAI(new Question("Ha gli occhiali?", x-> x.hasGlasses(), TYPE.GLASSES));
+            model.humanAnswered(new Question("Ha gli occhiali?", x-> x.hasGlasses(), TYPE.GLASSES), false);
+        }
+    }
+
 
 }

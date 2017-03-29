@@ -50,4 +50,9 @@ public class Question {
         /***/
         HAIR_COLOR, EYE_COLOR, GENDER, GLASSES, HAIR_TYPE, HAT, BEARD;
     }
+
+    @Override
+    public String toString() {
+        return "Question [text=" + text + "]";
+    }
 }
