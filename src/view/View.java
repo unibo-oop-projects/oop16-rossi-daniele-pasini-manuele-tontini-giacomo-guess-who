@@ -27,34 +27,55 @@ import javax.swing.JPanel;
 import javax.swing.JScrollBar;
 import javax.swing.JScrollPane;
 
+import controller.Controller;
+import controller.ControllerImpl;
+import model.Character;
 import net.miginfocom.swing.MigLayout;
 
 public class View {
     private static final String TITLE = "Guess Who?";
     private static final double UTILITYPAN_WIDTHPROP = 0.209;
     private static final double UTILITYIMG_WIDTHPROP = 0.17;
+    private static final double QUESTIONPAN_HEIGHTPROP = 0.1;
     private static final int GRID_WIDTH = 6;
     private static final int DEFAULT_GRID_HEIGHT = 4;
     private static final String IMAGE_PATH = "resources/images/";
     private static final int HGAP = 4;
     private static final int VGAP = 4;
 
-    private final MyFrame frame = new MyFrame(TITLE, new MigLayout());
-    private final JPanel charactersPanel = new JPanel(new GridLayout(getOptimalGridHeight(),GRID_WIDTH, HGAP, VGAP));
-    private final JPanel questionsPanel = new JPanel(new GridBagLayout());
-    private final JPanel utilityPanel = new JPanel();
-    private final Map<JButton, String> charactersButtons = new HashMap<>();
-    private final File directory = new File(IMAGE_PATH + "pack1/");
-    private final MyLabel playerCharcater = new MyLabel(Optional.of("Il tuo personaggio:"),
-            new ImageIcon(IMAGE_PATH + "AnonymousCharacter.png"));
-    private final JComboBox<String> questionsCmb = new JComboBox<>();
-    private final MyLabel logo = new MyLabel(Optional.empty(), new ImageIcon(IMAGE_PATH + "logo.png"));
-    private final JScrollPane gridContainer = new JScrollPane(charactersPanel);
+    private final MyFrame frame;
+    private final JPanel charactersPanel;
+    private final JPanel questionsPanel;
+    private final JPanel utilityPanel;
+    private final Map<Character, Boolean> charactersLeft;
+    private final Map<MyButton, Character> buttonToCharacters;
+    private final File directory;
+    private final MyLabel playerCharcater;
+    private final JComboBox<String> questionsCmb;
+    private final MyLabel logo;
+    private final JScrollPane gridContainer;
+    private final Controller controller = new ControllerImpl();
+    private final JButton jbtnAsk = new JButton("Chiedi");
 
     public View() {
+        this.frame = new MyFrame(TITLE, new MigLayout());
+        this.charactersPanel = new JPanel(new GridLayout(getOptimalGridHeight(), GRID_WIDTH, HGAP, VGAP));
+        this.questionsPanel = new JPanel(new GridBagLayout());
+        this.utilityPanel = new JPanel();
+        this.charactersLeft = controller.getAICharactersLeft();
+        this.directory = new File(IMAGE_PATH + "pack1/");
+        this.playerCharcater = new MyLabel(Optional.of("Il tuo personaggio:"),
+                new ImageIcon(IMAGE_PATH + "AnonymousCharacter.png"));
+        this.questionsCmb = new JComboBox<>();
+        this.logo = new MyLabel(Optional.empty(), new ImageIcon(IMAGE_PATH + "logo.png"));
+        this.gridContainer = new JScrollPane(charactersPanel);
+        this.buttonToCharacters = new HashMap<>();
+    }
+
+    public void showView() {
         int utilityPanelWidth = (int) (frame.getSize().getWidth() * UTILITYPAN_WIDTHPROP);
         int utilityPanelImageWidth = (int) (frame.getSize().getWidth() * UTILITYIMG_WIDTHPROP);
-        int questionsPanelHeight = (int) frame.getSize().getHeight() * 1 / 10;
+        int questionsPanelHeight = (int) (frame.getSize().getHeight() * QUESTIONPAN_HEIGHTPROP);
         gridContainer.setPreferredSize(
                 new Dimension((frame.getWidth() - utilityPanelWidth), (frame.getHeight() - questionsPanelHeight)));
         logo.setMaximumSize(new Dimension(utilityPanelImageWidth, (int) (frame.getSize().getHeight() * 0.15)));
@@ -64,16 +85,17 @@ public class View {
         playerCharcater.setAlignmentX(Component.CENTER_ALIGNMENT);
         utilityPanel.setLayout(new BoxLayout(utilityPanel, BoxLayout.Y_AXIS));
         logo.setIcon(new ImageIcon(IMAGE_PATH + "logo.png"));
-        for (File file : directory.listFiles()) {
-            final MyButton btn = new MyButton(file.getPath(), gridContainer.getPreferredSize(), GRID_WIDTH,
+
+        charactersLeft.keySet().forEach(a -> {
+            final MyButton btn = new MyButton(a.getPic(), gridContainer.getPreferredSize(), GRID_WIDTH,
                     DEFAULT_GRID_HEIGHT);
-            charactersButtons.put(btn, file.getName());
+            buttonToCharacters.put(btn, a);
             charactersPanel.add(btn);
-        }
+        });
         ActionListener possibleAICharacter = new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 JButton jb = (JButton) e.getSource();
-                String characterName = charactersButtons.get(jb).substring(0, charactersButtons.get(jb).length() - 4);
+                String characterName = buttonToCharacters.get(jb).getName();
                 int res = JOptionPane.showConfirmDialog(frame,
                         "Pensi che " + characterName + " sia il personaggio dell'avversario?", "titolo",
                         JOptionPane.YES_NO_OPTION);
@@ -83,34 +105,29 @@ public class View {
 
             }
         };
+
         ActionListener selectCharacter = new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 JButton jb = (JButton) e.getSource();
-                String characterName = charactersButtons.get(jb).substring(0, charactersButtons.get(jb).length() - 4);
+                String characterName = buttonToCharacters.get(jb).getName();
                 int res = JOptionPane.showConfirmDialog(frame,
                         "Vuoi utilizzare " + characterName + " come personaggio per la partita?", "titolo",
                         JOptionPane.YES_NO_OPTION);
                 if (res == 0) {
-                    BufferedImage img;
-                    ImageIcon icon;
-                    try {
-                        img = ImageIO.read(new File(IMAGE_PATH + "pack1/" + charactersButtons.get(jb)));
-                        icon = new ImageIcon(img);
-                        playerCharcater.setIcon(icon);
-                        charactersButtons.keySet().forEach(a -> a.removeActionListener(this));
-                        charactersButtons.keySet().forEach(f -> f.addActionListener(possibleAICharacter));
-                    } catch (IOException e1) {
-                        e1.printStackTrace();
-                    }
-
+                    playerCharcater.setIcon(buttonToCharacters.get(jb).getPic());
+                    buttonToCharacters.keySet().forEach(a -> a.removeActionListener(this));
+                    buttonToCharacters.keySet().forEach(f -> f.addActionListener(possibleAICharacter));
                 }
             }
         };
-        charactersButtons.keySet().forEach(e -> e.addActionListener(selectCharacter));
+        buttonToCharacters.keySet().forEach(e -> e.addActionListener(selectCharacter));
+        controller.getAvailableQuestions().forEach(a->questionsCmb.addItem(a.getText()));
         utilityPanel.add(logo);
         utilityPanel.add(Box.createRigidArea(new Dimension(0, 100)));
         utilityPanel.add(playerCharcater);
         questionsPanel.add(questionsCmb);
+        questionsPanel.add(Box.createRigidArea(new Dimension(50, 0)));
+        questionsPanel.add(jbtnAsk);
         frame.getMainPanel().add(gridContainer, "wrap,grow,push");
         frame.getMainPanel().add(utilityPanel, "dock east,width ::" + utilityPanelWidth);
         frame.getMainPanel().add(questionsPanel, "dock south,height :" + questionsPanelHeight + ":");
@@ -118,11 +135,17 @@ public class View {
         frame.setVisible(true);
     }
 
+    public void showMessage(String message) {
+        JOptionPane.showMessageDialog(frame, message);
+    }
+
     public static void main(String[] s) {
-        new View();
+        View view = new View();
+        view.showView();
     }
 
     private int getOptimalGridHeight() {
+        // return charactersButtons.size() / GRID_WIDTH;
         return 4;
     }
 }
