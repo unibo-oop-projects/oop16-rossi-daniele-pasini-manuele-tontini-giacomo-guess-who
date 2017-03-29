@@ -1,19 +1,22 @@
 package controller;
 
 import java.io.BufferedReader;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import javax.swing.ImageIcon;
+
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
 import model.Model;
 import model.ModelImpl;
+import model.NoMoreQuestionAvailableException;
 import model.Question;
 import view.View;
 import view.ViewImpl;
@@ -34,20 +37,19 @@ public class ControllerImpl implements Controller {
      */
     public ControllerImpl() {
         this.myModel = new ModelImpl(getStartingCharacters());
+        this.myView = new ViewImpl(this);
     }
 
     /**
      * @return Lista iniziale di tutti i possibili caratteri
      */
     private List<Character> getStartingCharacters() {
-        BufferedReader reader = null;
         Character[] characters;
-        try {
-            reader = new BufferedReader(new FileReader(PACK_PATH));
+        try (BufferedReader reader = new BufferedReader(new FileReader(PACK_PATH))) {
             Gson gson = new GsonBuilder().create();
             characters = gson.fromJson(reader, Character[].class);
             return Arrays.asList(characters);
-        } catch (FileNotFoundException ex) {
+        } catch (IOException ex) {
             ex.printStackTrace();
         }
         return Collections.emptyList();
@@ -75,6 +77,39 @@ public class ControllerImpl implements Controller {
 
     @Override
     public void startGame() {
-        this.myView = new ViewImpl();
+        this.myView.showView();
     }
+
+    @Override
+    public boolean isHumanTurn() {
+        return this.myModel.isHumanTurn();
+    }
+
+    private boolean checkWin() {
+        if (myModel.aiWon()) {
+            myView.showWinMessage("Hai vinto!\n Il personaggio dell'avversario era:\n", getAIPic());
+            return true;
+        } else if (myModel.humanWon()) {
+            myView.showWinMessage("Hai perso...\n Il personaggio dell'avversario era:\n", getAIPic());
+            return true;
+        }
+        return false;
+    }
+
+    private ImageIcon getAIPic() {
+        return myModel.getAIchoosenCharacter().getPic();
+    }
+
+    @Override
+    public Question getAInextQuestion() {
+        if (!checkWin()) {
+            try {
+                return this.myModel.getAInextQuestion();
+            } catch (NoMoreQuestionAvailableException e) {
+                myView.showMessage(e.getMessage());
+            }
+        }
+        return null;
+    }
+
 }
