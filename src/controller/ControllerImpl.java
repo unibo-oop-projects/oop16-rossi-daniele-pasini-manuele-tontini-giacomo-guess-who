@@ -16,6 +16,7 @@ import model.Model;
 import model.ModelImpl;
 import model.Question;
 import view.View;
+import view.ViewImpl;
 import model.Character;
 
 /**
@@ -74,6 +75,6 @@ public class ControllerImpl implements Controller {
 
     @Override
     public void startGame() {
-        this.myView = new View();
+        this.myView = new ViewImpl();
     }
 }
