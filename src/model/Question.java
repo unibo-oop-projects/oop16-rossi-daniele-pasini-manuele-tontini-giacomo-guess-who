@@ -48,7 +48,7 @@ public class Question {
      */
     public enum TYPE {
         /***/
-        HAIR_COLOR, EYE_COLOR, GENDER, GLASSES, HAIR_TYPE, HAT, BEARD;
+        GENDER, EYE_COLOR, SKIN_COLOR, HAIR_COLOR, BEARD_COLOR, MUSTACHE_COLOR, HAT, EARINGS, GLASSES, HAIR_TYPE, DRESS_TYPE;
     }
 
     @Override

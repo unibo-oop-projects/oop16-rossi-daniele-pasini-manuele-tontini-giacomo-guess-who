@@ -14,14 +14,15 @@ public class Character {
     private final String name;
     private final boolean isMale;
     private final Colors eyeColor;
-    private final Optional<Colors> hairColor;
     private final Colors skinColor;
-    private final boolean hasBeard;
-    private final boolean hasMustache;
+    private final Optional<Colors> hairColor;
+    private final Optional<Colors> beardColor;
+    private final Optional<Colors> mustacheColor;
     private final boolean hasHat;
-    private final boolean hasEarings;
+    private final boolean hasEarrings;
     private final boolean hasGlasses;
     private final Hair hairType;
+    private final Dress dressType;
     private final String picPath;
 
     /**
@@ -33,34 +34,44 @@ public class Character {
     }
 
     /**
-     * @param name nome
-     * @param isMale genere
-     * @param eyeColor colore degli occhi
-     * @param hairColor colore dei capelli
-     * @param skinColor colore della pelle
-     * @param hasBeard .
-     * @param hasMustache .
+     * Tipo di vestiti.
+     */
+    public enum Dress {
+        /***/
+        TSHIRT, SHIRT, SWEATSHIRT, JACKET;
+    }
+
+    /**
+     * @param name .
+     * @param isMale .
+     * @param eyeColor color .
+     * @param skinColor .
+     * @param hairColor .
+     * @param beardColor .
+     * @param mustacheColor .
      * @param hasHat .
-     * @param hasEarings .
+     * @param hasEarrings .
      * @param hasGlasses .
      * @param hairType .
+     * @param dressType .
      * @param picPath .
      */
-    public Character(final String name, final boolean isMale, final Colors eyeColor, final Optional<Colors> hairColor, final Colors skinColor,
-            final boolean hasBeard, final boolean hasMustache, final boolean hasHat, final boolean hasEarings, final boolean hasGlasses,
-            final Hair hairType, final String picPath) {
+    public Character(final String name, final boolean isMale, final Colors eyeColor, final Colors skinColor, final Optional<Colors> hairColor,
+            final Optional<Colors> beardColor, final Optional<Colors> mustacheColor, final boolean hasHat, final boolean hasEarrings,
+            final boolean hasGlasses, final Hair hairType, final Dress dressType, final String picPath) {
         super();
         this.name = name;
         this.isMale = isMale;
         this.eyeColor = eyeColor;
-        this.hairColor = hairColor;
         this.skinColor = skinColor;
-        this.hasBeard = hasBeard;
-        this.hasMustache = hasMustache;
+        this.hairColor = hairColor;
+        this.beardColor = beardColor;
+        this.mustacheColor = mustacheColor;
         this.hasHat = hasHat;
-        this.hasEarings = hasEarings;
+        this.hasEarrings = hasEarrings;
         this.hasGlasses = hasGlasses;
         this.hairType = hairType;
+        this.dressType = dressType;
         this.picPath = picPath;
     }
 
@@ -72,73 +83,82 @@ public class Character {
     }
 
     /**
-     * @return ritorna true se è maschio
+     * @return true se maschio
      */
     public boolean isMale() {
-        return this.isMale;
+        return isMale;
     }
 
     /**
-     * @return il colore dei capelli del personaggio (Empty se non li ha).
+     * @return il colore deglio occhi
      */
-    public Optional<Colors> getHairColor() {
-        return this.hairColor;
+    public Colors getEyeColor() {
+        return eyeColor;
     }
 
     /**
-     * @return il colore della pelle del personaggio.
+     * @return il colore della pelle
      */
     public Colors getSkinColor() {
-        return this.skinColor;
+        return skinColor;
+    }
+
+
+    /**
+     * @return il colore dei capelli
+     */
+    public Optional<Colors> getHairColor() {
+        return hairColor;
+    }
+
+
+    /**
+     * @return il colore della barba
+     */
+    public Optional<Colors> getBeardColor() {
+        return beardColor;
     }
 
     /**
-     * @return true se ha la barba
+     * @return il colore dei baffi
      */
-    public boolean hasBeard() {
-        return this.hasBeard;
-    }
-
-    /**
-     * @return true se ha i baffi
-     */
-    public boolean hasMustache() {
-        return this.hasMustache;
+    public Optional<Colors> getMustacheColor() {
+        return mustacheColor;
     }
 
     /**
      * @return true se ha il cappello
      */
     public boolean hasHat() {
-        return this.hasHat;
+        return hasHat;
     }
 
     /**
-     * @return true se ha gli orecchini/piercing
+     * @return true se ha gli orecchini
      */
-    public boolean hasEarings() {
-        return this.hasEarings;
+    public boolean hasEarrings() {
+        return hasEarrings;
     }
 
     /**
      * @return true se ha gli occhiali
      */
     public boolean hasGlasses() {
-        return this.hasGlasses;
+        return hasGlasses;
     }
 
     /**
-     * @return il tipo di capelli definiti in enum Character.Hair
+     * @return il tipo di capelli
      */
     public Hair getHairType() {
-        return this.hairType;
+        return hairType;
     }
 
     /**
-     * @return il colore degli occhi del personaggio.
+     * @return il tipo di vestito
      */
-    public Colors getEyeColor() {
-        return this.eyeColor;
+    public Dress getDressType() {
+        return dressType;
     }
 
     /**
@@ -146,13 +166,6 @@ public class Character {
      */
     public ImageIcon getPic() {
         return new ImageIcon(this.picPath);
-    }
-
-    @Override
-    public String toString() {
-        return "Character [name=" + name + ", isMale=" + isMale + ", eyeColor=" + eyeColor + ", hairColor=" + hairColor
-                + ", skinColor=" + skinColor + ", hasBeard=" + hasBeard + ", hasMustache=" + hasMustache + ", hasHat="
-                + hasHat + ", hasEarings=" + hasEarings + ", hasGlasses=" + hasGlasses + ", hairType=" + hairType + "]";
     }
 
 }
