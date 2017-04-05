@@ -9,9 +9,9 @@ import java.util.Set;
 public interface Model {
 
     /**
-     * Permette di conoscere quali personaggi sono esclusi per effetto di domande poste in precedenza e quelli che non lo sono 
-     * (quindi potenziali personaggi scelti dall'avversario).
-     * @return l'insieme dei personaggi rimasti del giocatore giocatore umano
+     * Definisce quali personaggi sono rimasti al giocatore umano e quali sono già stati scartati per effetto di 
+     * domande precedentemente poste.
+     * @return una mappa in cui ad ogni personaggio è associato true se il personaggio è ancora potenzialmente vincitore, false altrimenti
      */
     Map<Character, Boolean> getHumanCharacters();
 
@@ -22,8 +22,10 @@ public interface Model {
     Set<Question> getHumanQuestions();
 
     /**
-     * @return l'insieme dei personaggi rimasti del giocatore giocatore umano
-     */
+    * Definisce quali personaggi sono rimasti al computer e quali sono già stati scartati per effetto di 
+    * domande precedentemente poste.
+    * @return una mappa in cui ad ogni personaggio è associato true se il personaggio è ancora potenzialmente vincitore, false altrimenti
+    */
     Map<Character, Boolean> getAICharacters();
 
     /**

@@ -13,6 +13,8 @@ import java.util.stream.Collectors;
  */
 public abstract class Player {
 
+    private static final int ATTEMPT = 3;
+
     private Character choosenCharacter;
     private Map<Character, Boolean> characters;
     private Set<Question> questionsLeft;
@@ -27,7 +29,7 @@ public abstract class Player {
         this.characters = new LinkedHashMap<>();
         characters.stream().forEach(c -> this.characters.put(c, true));
         this.questionsLeft = new HashSet<>(questions);
-        this.attemptLeft = 0;
+        this.attemptLeft = ATTEMPT;
     }
 
     /**

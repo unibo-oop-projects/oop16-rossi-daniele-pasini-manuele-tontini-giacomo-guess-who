@@ -29,7 +29,7 @@ public class ModelImpl implements Model {
     public ModelImpl(final List<Character> characters) {
         super();
         this.humanTurn = new SecureRandom().nextBoolean();
-        Set<Question> questions = initializeAnswers();
+        final Set<Question> questions = initializeAnswers();
         this.human = new Human(characters, questions);
         this.computer = new AI(characters, questions);
         this.gameStarted = false;
