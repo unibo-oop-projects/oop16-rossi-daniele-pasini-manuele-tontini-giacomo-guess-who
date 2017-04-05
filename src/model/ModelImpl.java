@@ -182,7 +182,7 @@ public class ModelImpl implements Model {
         questions.add(
                 new Question("Ha la barba nera?", x -> x.getBeardColor().equals(Optional.of(Colors.BLACK)), Question.TYPE.BEARD_COLOR));
         questions.add(
-                new Question("Ha la barba?", x -> x.getBeardColor().equals(Optional.empty()), Question.TYPE.BEARD_COLOR));
+                new Question("Ha la barba?", x -> !x.getBeardColor().equals(Optional.empty()), Question.TYPE.BEARD_COLOR));
 
         //colore baffi
         questions.add(
