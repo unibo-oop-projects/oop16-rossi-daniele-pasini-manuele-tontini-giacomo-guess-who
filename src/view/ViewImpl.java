@@ -185,7 +185,7 @@ public class ViewImpl implements View {
     public void showQuestion(final Question question) {
         int res = JOptionPane.showConfirmDialog(frame, question.getText(), "titolo", JOptionPane.YES_NO_OPTION);
         boolean response = res == 0 ? true : false;
-        controller.verifyAnswer(question, response);
+        controller.humanAnswered(question, response);
 
     }
 
@@ -196,14 +196,16 @@ public class ViewImpl implements View {
 
     @Override
     public void rePaint() {
-        controller.getHumanCharactersLeft().entrySet().forEach(x -> {
+       controller.getHumanCharactersLeft().entrySet().forEach(x -> {
             if (!x.getValue()) {
                 characterToButton.get(x.getKey()).addOverlayImage(new ImageIcon(IMAGE_PATH + "cross.png"));
             }
         });
+       frame.getMainPanel().revalidate();
+       frame.getMainPanel().repaint();
     }
-
     private int getOptimalGridHeight() {
         return controller.getHumanCharactersLeft().size() / GRID_WIDTH;
     }
+
 }

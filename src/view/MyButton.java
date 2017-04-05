@@ -40,9 +40,7 @@ public class MyButton extends JButton {
 
     public void addOverlayImage(final ImageIcon overlayIcon) {
         ImageIcon defaultImage = new ImageIcon(image);
-        int w = Math.max(defaultImage.getIconWidth(), overlayIcon.getIconWidth());
-        int h = Math.max(defaultImage.getIconHeight(), overlayIcon.getIconHeight());
-        BufferedImage combined = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+        BufferedImage combined = new BufferedImage(defaultImage.getIconWidth(),defaultImage.getIconHeight(), BufferedImage.TYPE_INT_ARGB);
         Graphics g = combined.getGraphics();
         g.drawImage(defaultImage.getImage(), 0, 0, null);
         g.drawImage(overlayIcon.getImage(), 0, 0, null);
