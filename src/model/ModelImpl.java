@@ -190,7 +190,7 @@ public class ModelImpl implements Model {
         questions.add(
                 new Question("Ha i baffi neri?", x -> x.getMustacheColor().equals(Optional.of(Colors.BLACK)), Question.TYPE.MUSTACHE_COLOR));
         questions.add(
-                new Question("Ha i baffi?", x -> x.getMustacheColor().equals(Optional.empty()), Question.TYPE.MUSTACHE_COLOR));
+                new Question("Ha i baffi?", x -> !x.getMustacheColor().equals(Optional.empty()), Question.TYPE.MUSTACHE_COLOR));
 
         //accessori
         questions.add(
