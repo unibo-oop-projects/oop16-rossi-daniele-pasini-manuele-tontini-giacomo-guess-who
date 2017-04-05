@@ -22,15 +22,8 @@ public interface Controller {
     /**
      * @param q
      *            la domanda che si vuole porre all'AI
-     * @return la risposta alla domanda posta all'AI
      */
     void askQuestion(Question q);
-
-    /**
-     * 
-     * @return la prossima domanda che l'AI fa al giocatore
-     */
-    Question getAInextQuestion();
 
     /**
      * Setta il personaggio scelto dal giocatore.
@@ -40,6 +33,12 @@ public interface Controller {
      */
 
     void setHumanCharacter(Character c);
+    
+    /**
+     * @param q La domanda a cui il giocatore umano ha risposto
+     * @param answer la risposta data dal giocatore.
+     */
+    void humanAnswered(Question q, boolean answer);
 
     /**
      * @return Le domande che l'utente non ha ancora posto all'AI
@@ -51,9 +50,4 @@ public interface Controller {
      */
     void startGame();
 
-    /**
-     * 
-     * @return se è il turno del giocatore o meno
-     */
-    boolean isHumanTurn();
 }

@@ -18,6 +18,7 @@ import model.Model;
 import model.ModelImpl;
 import model.NoMoreQuestionAvailableException;
 import model.Question;
+import model.UserLiedException;
 import view.View;
 import view.ViewImpl;
 import model.Character;
@@ -40,21 +41,6 @@ public class ControllerImpl implements Controller {
         this.myView = new ViewImpl(this);
     }
 
-    /**
-     * @return Lista iniziale di tutti i possibili caratteri
-     */
-    private List<Character> getStartingCharacters() {
-        Character[] characters;
-        try (BufferedReader reader = new BufferedReader(new FileReader(PACK_PATH))) {
-            Gson gson = new GsonBuilder().create();
-            characters = gson.fromJson(reader, Character[].class);
-            return Arrays.asList(characters);
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
-        return Collections.emptyList();
-    }
-
     @Override
     public Map<Character, Boolean> getHumanCharactersLeft() {
         return myModel.getHumanCharacters();
@@ -68,17 +54,49 @@ public class ControllerImpl implements Controller {
     @Override
     public void setHumanCharacter(final Character c) {
         this.myModel.humanHasChoosenCharacter(c);
+
     }
 
     @Override
     public void askQuestion(final Question q) {
         if (myModel.askToAI(q)) {
-            myView.showMessage(q.getText() + " Si");
-            myView.rePaint();
+            myView.showMessage(q.getText() + "NO");
         } else {
-            myView.showMessage(q.getText() + " No");
-            myView.rePaint();
+            myView.showMessage(q.getText() + "SI");
         }
+        myView.rePaint();
+        turnManager();
+    }
+
+    /**
+     * 
+     */
+    public void humanAnswered(final Question question, final boolean answer) {
+        try {
+            myModel.humanAnswered(question, answer);
+        } catch (UserLiedException e) {
+            myView.showMessage("Hai mentito!");
+            myView.showQuestion(question);
+        }
+        myView.rePaint();
+        turnManager();
+    }
+
+    private void turnManager() {
+        if (!checkWin()) {
+            if (myModel.isHumanTurn()) {
+                myView.showMessage("E' il tuo turno, puoi porre una domanda oppure provare ad indovinare");
+
+            } else {
+                try {
+                    Question q = myModel.getAInextQuestion();
+                    myView.showQuestion(q);
+                } catch (NoMoreQuestionAvailableException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+
     }
 
     @Override
@@ -86,10 +104,7 @@ public class ControllerImpl implements Controller {
         this.myView.showView();
     }
 
-    @Override
-    public boolean isHumanTurn() {
-        return this.myModel.isHumanTurn();
-    }
+    /* Utility Methods */
 
     private boolean checkWin() {
         if (myModel.aiWon()) {
@@ -106,15 +121,19 @@ public class ControllerImpl implements Controller {
         return myModel.getAIchoosenCharacter().getPic();
     }
 
-    @Override
-    public Question getAInextQuestion() {
-        if (!checkWin()) {
-            try {
-                return this.myModel.getAInextQuestion();
-            } catch (NoMoreQuestionAvailableException e) {
-                myView.showMessage(e.getMessage());
-            }
+    /**
+     * @return Lista iniziale di tutti i possibili caratteri
+     */
+    private List<Character> getStartingCharacters() {
+        Character[] characters;
+        try (BufferedReader reader = new BufferedReader(new FileReader(PACK_PATH))) {
+            Gson gson = new GsonBuilder().create();
+            characters = gson.fromJson(reader, Character[].class);
+            return Arrays.asList(characters);
+        } catch (IOException ex) {
+            ex.printStackTrace();
         }
-        return null;
+        return Collections.emptyList();
     }
+
 }
