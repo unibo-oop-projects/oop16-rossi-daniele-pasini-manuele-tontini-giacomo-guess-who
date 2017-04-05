@@ -31,9 +31,9 @@ public class MyFrame extends JFrame {
         this.setResizable(false);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setSize(d);
-        this.setMinimumSize(d);
         this.setLocation((int) (screen.getWidth() - this.getWidth()) / 2,
                 (int) (screen.getHeight() - this.getHeight()) / 2);
+        System.out.println("altezza: "+this.getHeight() + " larghezza: "+ this.getWidth());
         this.getContentPane().add(new JPanel(lm));
     }
 

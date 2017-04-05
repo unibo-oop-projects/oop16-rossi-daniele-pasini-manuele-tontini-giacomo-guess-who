@@ -17,14 +17,17 @@ import javax.swing.JButton;
 public class MyButton extends JButton {
     private Image image;
     private final ImageObserver imageObserver;
+    private final ImageIcon overlayIcon;
 
-    MyButton(final ImageIcon imgIcon, final Dimension containerDim, final int imageNumberWidth,
+    MyButton(final ImageIcon imgIcon,final ImageIcon overlayIcon, final Dimension containerDim, final int imageNumberWidth,
             final int imageNumberHeight) {
         super();
-        ImageIcon icon = getScaledIcon(imgIcon, (int) containerDim.getWidth(),
-                (int) containerDim.getHeight(), imageNumberWidth, imageNumberHeight);
+        ImageIcon icon = getScaledIcon(imgIcon, (int) containerDim.getWidth(), (int) containerDim.getHeight(),
+                imageNumberWidth, imageNumberHeight);
         image = icon.getImage();
         imageObserver = icon.getImageObserver();
+        this.overlayIcon= new ImageIcon(overlayIcon.getImage().getScaledInstance(icon.getIconWidth(),
+                icon.getIconHeight(), Image.SCALE_DEFAULT));
         setPreferredSize(new Dimension(icon.getIconWidth(), icon.getIconHeight()));
         setBorderPainted(false);
         setOpaque(false);
@@ -38,9 +41,10 @@ public class MyButton extends JButton {
         return this.image;
     }
 
-    public void addOverlayImage(final ImageIcon overlayIcon) {
+    public void addOverlayImage() {
         ImageIcon defaultImage = new ImageIcon(image);
-        BufferedImage combined = new BufferedImage(defaultImage.getIconWidth(),defaultImage.getIconHeight(), BufferedImage.TYPE_INT_ARGB);
+        BufferedImage combined = new BufferedImage(defaultImage.getIconWidth(), defaultImage.getIconHeight(),
+                BufferedImage.TYPE_INT_ARGB);
         Graphics g = combined.getGraphics();
         g.drawImage(defaultImage.getImage(), 0, 0, null);
         g.drawImage(overlayIcon.getImage(), 0, 0, null);
