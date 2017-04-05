@@ -17,7 +17,7 @@ public interface Controller {
      * @return Mappa di personaggi rimasti tra cui l'utente deve indovinare
      *         quello dell'avversario.
      */
-    Map<Character, Boolean> getAICharactersLeft();
+    Map<Character, Boolean> getHumanCharactersLeft();
 
     /**
      * @param q

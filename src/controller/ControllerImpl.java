@@ -56,8 +56,8 @@ public class ControllerImpl implements Controller {
     }
 
     @Override
-    public Map<Character, Boolean> getAICharactersLeft() {
-        return myModel.getAICharacters();
+    public Map<Character, Boolean> getHumanCharactersLeft() {
+        return myModel.getHumanCharacters();
     }
 
     @Override
@@ -74,10 +74,10 @@ public class ControllerImpl implements Controller {
     public void askQuestion(final Question q) {
         if (myModel.askToAI(q)) {
             myView.showMessage(q.getText() + " Si");
-            // myView.update();
+            myView.rePaint();
         } else {
             myView.showMessage(q.getText() + " No");
-            // myView.update();
+            myView.rePaint();
         }
     }
 
