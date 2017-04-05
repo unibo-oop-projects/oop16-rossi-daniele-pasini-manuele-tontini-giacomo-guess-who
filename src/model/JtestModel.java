@@ -8,6 +8,7 @@ import java.util.List;
 import org.junit.Before;
 import org.junit.Test;
 
+import model.Character.Dress;
 import model.Question.TYPE;
 import utilities.Colors;
 
@@ -26,13 +27,14 @@ public class JtestModel {
                 .eyeColor(Colors.BROWN)
                 .hairColor(Colors.BROWN)
                 .hairType(Character.Hair.STRAIGHT)
-                .hasBeard(false)
-                .hasMustache(false)
-                .hasEarings(false)
+                .beardColor(Colors.BLACK)
+                .mustacheColor(Colors.BLACK)
+                .hasEarrings(false)
                 .hasGlasses(true)
                 .hasHat(false)
                 .isMale(true)
                 .skinColor(Colors.PINK)
+                .dressType(Dress.JACKET)
                 .picPath("")
                 .build());
 
@@ -44,7 +46,7 @@ public class JtestModel {
     @Test
     public void testQuestion() {
         if (model.isHumanTurn()) {
-            assertFalse(model.askToAI(new Question("Ha la barba", x-> x.hasHat(), TYPE.HAT)));
+            assertFalse(model.askToAI(new Question("Ha il cappello", x-> x.hasHat(), TYPE.HAT)));
         }
     }
 
