@@ -147,4 +147,12 @@ public class Character {
     public ImageIcon getPic() {
         return new ImageIcon(this.picPath);
     }
+
+    @Override
+    public String toString() {
+        return "Character [name=" + name + ", isMale=" + isMale + ", eyeColor=" + eyeColor + ", hairColor=" + hairColor
+                + ", skinColor=" + skinColor + ", hasBeard=" + hasBeard + ", hasMustache=" + hasMustache + ", hasHat="
+                + hasHat + ", hasEarings=" + hasEarings + ", hasGlasses=" + hasGlasses + ", hairType=" + hairType + "]";
+    }
+
 }
