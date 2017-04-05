@@ -9,6 +9,7 @@ import java.util.Optional;
 import java.util.Set;
 import model.Character.Hair;
 import utilities.Colors;
+import utilities.Log;
 
 /**
  * Definisce i meccanismi di gioco e i metodi per colloquiare col controller.
@@ -19,6 +20,7 @@ public class ModelImpl implements Model {
     private final Player human;
     private final Player computer;
     private boolean gameStarted;
+    private final Log log;
 
     /**
      * 
@@ -33,6 +35,8 @@ public class ModelImpl implements Model {
         this.human = new Human(characters, questions);
         this.computer = new AI(characters, questions);
         this.gameStarted = false;
+        this.log = Log.getSingleton();
+        log.write("STATUS: Nuova partita");
     }
 
     @Override
@@ -72,6 +76,11 @@ public class ModelImpl implements Model {
         boolean answer = computer.answerQuestion(q);
         human.questionAsked(q, answer);
         humanTurn ^= true;
+
+        log.write("UMANO: " + q.getText());
+        log.write("COMPUTER: " + answer);
+        log.write("STATUS: " + (this.isHumanTurn() ? "turno umano" : "turno computer"));
+
         return answer;
     }
 
@@ -94,10 +103,14 @@ public class ModelImpl implements Model {
 
         boolean answerCheck = human.answerQuestion(q);
         if (answerCheck != answer) { // l'utente ha mentito!
+            log.write("STATUS: Utente ha mentito");
             throw new UserLiedException(q.getText());
         } else {
             computer.questionAsked(q, answer);
             humanTurn ^= true;
+            log.write("COMPUTER: " + q.getText());
+            log.write("UMANO: " + answer);
+            log.write(this.isHumanTurn() ? "turno umano" : "turno computer");
         }
     }
 
@@ -106,8 +119,12 @@ public class ModelImpl implements Model {
         if (!gameStarted) {
             human.setChoosenCharacter(c);
             gameStarted = true;
+            log.write("Umano ha scelto " + c.getName());
+            log.write("Computer ha scelto " + computer.getChoosenCharacter().getName());
+            log.write("Inizia la partita");
         } else {
-            throw new IllegalStateException("Non è possibile impostare il personaggio una volta che il gioco è iniziato");
+            throw new IllegalStateException(
+                    "Non è possibile impostare il personaggio una volta che il gioco è iniziato");
         }
     }
 
@@ -118,6 +135,7 @@ public class ModelImpl implements Model {
         }
         if (isHumanTurn()) {
             human.triedToGuess(c, computer.getChoosenCharacter().equals(c));
+            log.write("UMANO: prova ad indovinare: " + c.getName());
         } else {
             throw new IllegalStateException("Non è il turno del giocatore umano");
         }
@@ -125,37 +143,44 @@ public class ModelImpl implements Model {
 
     @Override
     public boolean humanWon() {
-        return human.getCharacters().entrySet().stream().filter(x-> x.getValue()).count() == 1;
+        return human.getCharacters().entrySet().stream().filter(x -> x.getValue()).count() == 1;
     }
 
     @Override
     public boolean aiWon() {
-        return computer.getCharacters().entrySet().stream().filter(x-> x.getValue()).count() == 1;
+        return computer.getCharacters().entrySet().stream().filter(x -> x.getValue()).count() == 1;
     }
 
     private HashSet<Question> initializeAnswers() {
         final HashSet<Question> questions = new HashSet<>();
-        questions.add(new Question("E' un uomo?", x -> x.isMale(), Question.TYPE.GENDER));
-        questions.add(new Question("Porta gli occhiali?", x -> x.hasGlasses(), Question.TYPE.GLASSES));
-        questions.add(new Question("Ha i capelli neri?", x -> x.getHairColor().equals(Optional.of(Colors.BLACK)),
-                Question.TYPE.HAIR_COLOR));
-        questions.add(new Question("Ha i capelli bianchi?", x -> x.getHairColor().equals(Optional.of(Colors.WHITE)),
-                Question.TYPE.HAIR_COLOR));
-        questions.add(new Question("Ha i capelli biondi?", x -> x.getHairColor().equals(Optional.of(Colors.YELLOW)),
-                Question.TYPE.HAIR_COLOR));
-        questions.add(new Question("Ha i capelli castani?", x -> x.getHairColor().equals(Optional.of(Colors.BROWN)),
-                Question.TYPE.HAIR_COLOR));
-        questions.add(new Question("Ha i capelli lisci?", x -> x.getHairType().equals(Hair.STRAIGHT),
-                Question.TYPE.HAIR_TYPE));
+
+        questions.add(
+                new Question("E' un uomo?", x -> x.isMale(), Question.TYPE.GENDER));
+        questions.add(
+                new Question("Porta gli occhiali?", x -> x.hasGlasses(), Question.TYPE.GLASSES));
+        questions.add(
+                new Question("Ha i capelli neri?", x -> x.getHairColor().equals(Optional.of(Colors.BLACK)), Question.TYPE.HAIR_COLOR));
+        questions.add(
+                new Question("Ha i capelli bianchi?", x -> x.getHairColor().equals(Optional.of(Colors.WHITE)), Question.TYPE.HAIR_COLOR));
+        questions.add(
+                new Question("Ha i capelli biondi?", x -> x.getHairColor().equals(Optional.of(Colors.YELLOW)), Question.TYPE.HAIR_COLOR));
+        questions.add(
+                new Question("Ha i capelli castani?", x -> x.getHairColor().equals(Optional.of(Colors.BROWN)), Question.TYPE.HAIR_COLOR));
+        questions.add(
+                new Question("Ha i capelli lisci?", x -> x.getHairType().equals(Hair.STRAIGHT), Question.TYPE.HAIR_TYPE));
         questions.add(
                 new Question("Ha i capelli ricci?", x -> x.getHairType().equals(Hair.CURLY), Question.TYPE.HAIR_TYPE));
-        questions.add(new Question("E' calvo?", x -> x.getHairType().equals(Hair.BALD), Question.TYPE.HAIR_TYPE));
-        questions.add(new Question("Ha il cappello?", x -> x.hasHat(), Question.TYPE.HAT));
-        questions.add(new Question("Ha la barba?", x -> x.hasBeard(), Question.TYPE.BEARD));
-        questions.add(new Question("Ha gli occhi marroni?", x -> x.getEyeColor().equals(Colors.BROWN),
-                Question.TYPE.EYE_COLOR));
-        questions.add(new Question("Ha gli occhi azzurri?", x -> x.getEyeColor().equals(Colors.BLUE),
-                Question.TYPE.EYE_COLOR));
+        questions.add(
+                new Question("E' calvo?", x -> x.getHairType().equals(Hair.BALD), Question.TYPE.HAIR_TYPE));
+        questions.add(
+                new Question("Ha il cappello?", x -> x.hasHat(), Question.TYPE.HAT));
+        questions.add(
+                new Question("Ha la barba?", x -> x.hasBeard(), Question.TYPE.BEARD));
+        questions.add(
+                new Question("Ha gli occhi marroni?", x -> x.getEyeColor().equals(Colors.BROWN), Question.TYPE.EYE_COLOR));
+        questions.add(
+                new Question("Ha gli occhi azzurri?", x -> x.getEyeColor().equals(Colors.BLUE), Question.TYPE.EYE_COLOR));
+
         return questions;
     }
 
