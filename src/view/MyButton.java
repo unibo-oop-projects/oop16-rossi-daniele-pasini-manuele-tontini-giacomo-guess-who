@@ -19,14 +19,29 @@ public class MyButton extends JButton {
     private final ImageObserver imageObserver;
     private final ImageIcon overlayIcon;
 
-    MyButton(final ImageIcon imgIcon,final ImageIcon overlayIcon, final Dimension containerDim, final int imageNumberWidth,
-            final int imageNumberHeight) {
+    /**
+     * @param imgIcon
+     *            l'icona del bottone
+     * @param overlayIcon
+     *            l'icona da sovrapporre al bottone
+     * @param containerDim
+     *            la dimensione della grid di bottoni (utile per il calcolo
+     *            della dimensione dell'icona)
+     * @param imageNumberWidth
+     *            numero di immagini per riga (utile per il calcolo della
+     *            dimensione dell'icona)
+     * @param imageNumberHeight
+     *            numero di immagini per colonna (utile per il calcolo della
+     *            dimensione dell'icona)
+     */
+    MyButton(final ImageIcon imgIcon, final ImageIcon overlayIcon, final Dimension containerDim,
+            final int imageNumberWidth, final int imageNumberHeight) {
         super();
         ImageIcon icon = getScaledIcon(imgIcon, (int) containerDim.getWidth(), (int) containerDim.getHeight(),
                 imageNumberWidth, imageNumberHeight);
         image = icon.getImage();
         imageObserver = icon.getImageObserver();
-        this.overlayIcon= new ImageIcon(overlayIcon.getImage().getScaledInstance(icon.getIconWidth(),
+        this.overlayIcon = new ImageIcon(overlayIcon.getImage().getScaledInstance(icon.getIconWidth(),
                 icon.getIconHeight(), Image.SCALE_DEFAULT));
         setPreferredSize(new Dimension(icon.getIconWidth(), icon.getIconHeight()));
         setBorderPainted(false);
@@ -41,6 +56,9 @@ public class MyButton extends JButton {
         return this.image;
     }
 
+    /**
+     * Aggiunge l'icona della croce ad un bottone quando il personaggio viene eliminato.
+     */
     public void addOverlayImage() {
         ImageIcon defaultImage = new ImageIcon(image);
         BufferedImage combined = new BufferedImage(defaultImage.getIconWidth(), defaultImage.getIconHeight(),
@@ -53,6 +71,7 @@ public class MyButton extends JButton {
 
     /**
      * @param g
+     *            il grafico rappresentante il bottone
      */
     public void paint(final Graphics g) {
         super.paintComponent(g);

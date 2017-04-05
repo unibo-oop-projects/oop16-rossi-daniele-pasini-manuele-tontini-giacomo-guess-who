@@ -5,20 +5,11 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
-import java.awt.Label;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.ComponentEvent;
-import java.awt.event.ComponentListener;
-import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;
-import java.util.stream.Collectors;
 
-import javax.imageio.ImageIO;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
@@ -28,26 +19,36 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JScrollBar;
 import javax.swing.JScrollPane;
-import javax.swing.SwingConstants;
+import javax.swing.border.EmptyBorder;
 
 import controller.Controller;
-import controller.ControllerImpl;
 import model.Character;
 import model.Question;
-import net.miginfocom.swing.MigLayout;
 
+/**
+ * Definisce i metodi per mostrare gli stati del gioco ed interagire con
+ * l'utente.
+ *
+ */
 public class ViewImpl implements View {
     private static final String TITLE = "Guess Who?";
     private static final double UTILITYPAN_WIDTHPROP = 0.209;
-    private static final double UTILITYIMG_WIDTHPROP = 0.17;
+    private static final double UTILITYIMG_WIDTHPROP = 0.30;
+    private static final double UTILITYCOMP_HEIGHTPROP = 0.30;
+    private static final double UTILITYSPACE_HEIGHTPROP = 0.075;
+    private static final double LOGO_HEIGHTPROP = 0.15;
+    private static final double QUESTIONPAN_WSPACEPROP = 0.05;
     private static final double QUESTIONPAN_HEIGHTPROP = 0.07;
     private static final int GRID_WIDTH = 6;
     private static final int DEFAULT_GRID_HEIGHT = 4;
     private static final String IMAGE_PATH = "resources/images/";
+    private static final int BL_RGAP = 20;
+    private static final int BL_LGAP = 16;
     private static final int GRID_HGAP = 4;
     private static final int GRID_VGAP = 4;
+    private static final int ICON_TEXT_GAP = 15;
+    private static final int DIALOG_HEIGHT_GAP = 25;
 
     private final MyFrame frame;
     private final JPanel charactersPanel;
@@ -64,16 +65,20 @@ public class ViewImpl implements View {
     private final JButton jbtnAsk = new JButton("Chiedi");
     private final JPanel aiCharactersLeft;
 
+    /**
+     * @param observer
+     *            istanza del controller
+     */
     public ViewImpl(final Controller observer) {
         this.controller = observer;
         this.frame = new MyFrame(TITLE, new BorderLayout());
         this.charactersPanel = new JPanel(new GridLayout(getOptimalGridHeight(), GRID_WIDTH, GRID_HGAP, GRID_VGAP));
         this.questionsPanel = new JPanel(new GridBagLayout());
         this.utilityPanel = new JPanel();
-        this.playerCharcater = new MyLabel(Optional.of("Il tuo personaggio:"),
-                new ImageIcon(IMAGE_PATH + "AnonymousCharacter.png"));
+        utilityPanel.setBorder(new EmptyBorder(0, BL_LGAP, 0, BL_RGAP));
+        this.playerCharcater = new MyLabel(new ImageIcon(IMAGE_PATH + "charactersBackground.png"));
         this.questionsCmb = new JComboBox<>();
-        this.logo = new MyLabel(Optional.empty(), new ImageIcon(IMAGE_PATH + "logo1.png"));
+        this.logo = new MyLabel(new ImageIcon(IMAGE_PATH + "logo.png"));
         this.gridContainer = new JScrollPane(charactersPanel);
         this.aiCharactersLeft = new JPanel(new GridLayout(getOptimalGridHeight(), GRID_WIDTH));
         this.buttonToCharacter = new HashMap<>();
@@ -90,12 +95,15 @@ public class ViewImpl implements View {
                 new Dimension((frame.getWidth() - utilityPanelWidth), (frame.getHeight() - questionsPanelHeight)));
         questionsPanel.setPreferredSize(new Dimension((frame.getWidth()), questionsPanelHeight));
         utilityPanel.setPreferredSize(new Dimension(utilityPanelWidth, frame.getHeight() - questionsPanelHeight));
-        logo.setPreferredSize(new Dimension(utilityPanelImageWidth, (int) (frame.getSize().getHeight() * 0.15)));
-        playerCharcater
-                .setPreferredSize(new Dimension(utilityPanelImageWidth, (int) (frame.getSize().getHeight() * 0.30)));
+        logo.setPreferredSize(
+                new Dimension(utilityPanelImageWidth, (int) (frame.getSize().getHeight() * LOGO_HEIGHTPROP)));
+        playerCharcater.setPreferredSize(
+                new Dimension(utilityPanelImageWidth, (int) (frame.getSize().getHeight() * UTILITYCOMP_HEIGHTPROP)));
         logo.setAlignmentX(Component.CENTER_ALIGNMENT);
-        aiCharactersLeft.setMaximumSize(new Dimension(utilityPanelImageWidth,(int)(frame.getHeight()*0.30)));
-        aiCharactersLeft.setPreferredSize(new Dimension(utilityPanelImageWidth,(int)(frame.getHeight()*0.30)));
+        aiCharactersLeft.setMaximumSize(
+                new Dimension(utilityPanelImageWidth, (int) (frame.getHeight() * UTILITYCOMP_HEIGHTPROP)));
+        aiCharactersLeft.setPreferredSize(
+                new Dimension(utilityPanelImageWidth, (int) (frame.getHeight() * UTILITYCOMP_HEIGHTPROP)));
         playerCharcater.setAlignmentX(Component.CENTER_ALIGNMENT);
         utilityPanel.setLayout(new BoxLayout(utilityPanel, BoxLayout.Y_AXIS));
         controller.getHumanCharactersLeft().keySet().forEach(a -> {
@@ -120,18 +128,19 @@ public class ViewImpl implements View {
         };
 
         ActionListener selectCharacter = new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
+            public void actionPerformed(final ActionEvent e) {
                 JButton jb = (JButton) e.getSource();
                 String characterName = buttonToCharacter.get(jb).getName();
                 int res = JOptionPane.showConfirmDialog(frame,
                         "Vuoi utilizzare " + characterName + " come personaggio per la partita?", "titolo",
                         JOptionPane.YES_NO_OPTION);
                 if (res == 0) {
-                    playerCharcater.setIcon(buttonToCharacter.get(jb).getPic());
+                    playerCharcater.addOverlayImage(buttonToCharacter.get(jb).getPic());
                     buttonToCharacter.keySet().forEach(a -> a.removeActionListener(this));
                     buttonToCharacter.keySet().forEach(f -> f.addActionListener(possibleAICharacter));
                     questionsPanel.add(questionsCmb);
-                    questionsPanel.add(Box.createRigidArea(new Dimension(50, 0)));
+                    questionsPanel.add(Box.createRigidArea(
+                            new Dimension((int) (frame.getSize().getWidth() * QUESTIONPAN_WSPACEPROP), 0)));
                     questionsPanel.add(jbtnAsk);
                     frame.getMainPanel().revalidate();
                     frame.getMainPanel().repaint();
@@ -152,19 +161,20 @@ public class ViewImpl implements View {
         });
 
         for (int i = 0; i < GRID_WIDTH * getOptimalGridHeight(); i++) {
-            aiCharactersLeft.add(new MyLabel(Optional.empty(),new ImageIcon(IMAGE_PATH + "AnonymousCharacter.png")));
+            aiCharactersLeft.add(new MyLabel(new ImageIcon(IMAGE_PATH + "AnonymousCharacter.png")));
         }
         utilityPanel.add(logo);
-        utilityPanel.add(Box.createRigidArea(new Dimension(0, (int)(frame.getHeight()*0.075))));
+        utilityPanel.add(Box.createRigidArea(new Dimension(0, (int) (frame.getHeight() * UTILITYSPACE_HEIGHTPROP))));
         utilityPanel.add(playerCharcater);
-        utilityPanel.add(Box.createRigidArea(new Dimension(0,(int)(frame.getHeight()*0.075))));
+        utilityPanel.add(Box.createRigidArea(new Dimension(0, (int) (frame.getHeight() * UTILITYSPACE_HEIGHTPROP))));
         utilityPanel.add(aiCharactersLeft);
         frame.getMainPanel().add(gridContainer, BorderLayout.CENTER);
         frame.getMainPanel().add(utilityPanel, BorderLayout.EAST);
         frame.getMainPanel().add(questionsPanel, BorderLayout.SOUTH);
         frame.pack();
         frame.setVisible(true);
-        System.out.println("MAIN PANEL altezza: " + frame.getMainPanel().getHeight() + " larghezza: " + frame.getMainPanel().getWidth());
+        System.out.println("MAIN PANEL altezza: " + frame.getMainPanel().getHeight() + " larghezza: "
+                + frame.getMainPanel().getWidth());
         System.out.println("CHARACTER PANEL altezza: " + charactersPanel.getHeight() + " larghezza: "
                 + charactersPanel.getWidth());
         System.out.println(
@@ -185,7 +195,7 @@ public class ViewImpl implements View {
         lblMessage.setAlignmentX(Component.CENTER_ALIGNMENT);
         jbClose.setAlignmentX(Component.CENTER_ALIGNMENT);
         lblMessage.setText(message);
-        lblMessage.setIconTextGap(15);
+        lblMessage.setIconTextGap(ICON_TEXT_GAP);
         lblMessage.setIcon(aiCharacter);
         lblMessage.setHorizontalTextPosition(JLabel.CENTER);
         lblMessage.setVerticalTextPosition(JLabel.TOP);
@@ -198,7 +208,7 @@ public class ViewImpl implements View {
             jdMessage.dispose();
         });
         contentPanel.add(lblMessage);
-        contentPanel.add(Box.createRigidArea(new Dimension(0, 25)));
+        contentPanel.add(Box.createRigidArea(new Dimension(0, DIALOG_HEIGHT_GAP)));
         contentPanel.add(jbClose);
         jdMessage.add(contentPanel);
         jdMessage.pack();
@@ -219,7 +229,7 @@ public class ViewImpl implements View {
     }
 
     @Override
-    public void rePaint() {
+    public void rePaintHumanCharacters() {
         controller.getHumanCharactersLeft().entrySet().forEach(x -> {
             if (!x.getValue()) {
                 characterToButton.get(x.getKey()).addOverlayImage();
@@ -227,6 +237,15 @@ public class ViewImpl implements View {
         });
         frame.getMainPanel().revalidate();
         frame.getMainPanel().repaint();
+    }
+
+    @Override
+    public void rePaintAiCharacters() {
+        controller.getHumanCharactersLeft().entrySet().forEach(x -> {
+            if (!x.getValue()) {
+                System.out.println("da completare");
+            }
+        });
     }
 
     private int getOptimalGridHeight() {
