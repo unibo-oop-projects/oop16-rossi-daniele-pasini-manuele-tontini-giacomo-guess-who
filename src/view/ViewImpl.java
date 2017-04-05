@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import javax.imageio.ImageIO;
 import javax.swing.Box;
@@ -32,6 +33,7 @@ import javax.swing.SwingConstants;
 import controller.Controller;
 import controller.ControllerImpl;
 import model.Character;
+import model.Question;
 import net.miginfocom.swing.MigLayout;
 
 public class ViewImpl implements View {
@@ -49,19 +51,19 @@ public class ViewImpl implements View {
     private final JPanel charactersPanel;
     private final JPanel questionsPanel;
     private final JPanel utilityPanel;
-    private final Map<Character, Boolean> charactersLeft;
-    private final Map<MyButton, Character> buttonToCharacters;
+    private final Map<MyButton, Character> buttonToCharacter;
+    private final Map<Character, MyButton> characterToButton;
+    private final Map<String, Question> textToQuestion;
     private final MyLabel playerCharcater;
     private final JComboBox<String> questionsCmb;
     private final MyLabel logo;
     private final JScrollPane gridContainer;
-    private Controller controller;
+    private final Controller controller;
     private final JButton jbtnAsk = new JButton("Chiedi");
 
     public ViewImpl(final Controller observer) {
         this.controller = observer;
         this.frame = new MyFrame(TITLE, new MigLayout());
-        this.charactersLeft = controller.getAICharactersLeft();
         this.charactersPanel = new JPanel(new GridLayout(getOptimalGridHeight(), GRID_WIDTH, GRID_HGAP, GRID_VGAP));
         this.questionsPanel = new JPanel(new GridBagLayout());
         this.utilityPanel = new JPanel();
@@ -70,9 +72,12 @@ public class ViewImpl implements View {
         this.questionsCmb = new JComboBox<>();
         this.logo = new MyLabel(Optional.empty(), new ImageIcon(IMAGE_PATH + "logo1.png"));
         this.gridContainer = new JScrollPane(charactersPanel);
-        this.buttonToCharacters = new HashMap<>();
+        this.buttonToCharacter = new HashMap<>();
+        this.characterToButton = new HashMap<>();
+        this.textToQuestion = new HashMap<>();
     }
 
+    @Override
     public void showView() {
         int utilityPanelWidth = (int) (frame.getSize().getWidth() * UTILITYPAN_WIDTHPROP);
         int utilityPanelImageWidth = (int) (frame.getSize().getWidth() * UTILITYIMG_WIDTHPROP);
@@ -86,16 +91,17 @@ public class ViewImpl implements View {
         playerCharcater.setAlignmentX(Component.CENTER_ALIGNMENT);
         utilityPanel.setLayout(new BoxLayout(utilityPanel, BoxLayout.Y_AXIS));
 
-        charactersLeft.keySet().forEach(a -> {
+        controller.getHumanCharactersLeft().keySet().forEach(a -> {
             final MyButton btn = new MyButton(a.getPic(), gridContainer.getPreferredSize(), GRID_WIDTH,
                     DEFAULT_GRID_HEIGHT);
-            buttonToCharacters.put(btn, a);
+            buttonToCharacter.put(btn, a);
+            characterToButton.put(a, btn);
             charactersPanel.add(btn);
         });
         ActionListener possibleAICharacter = new ActionListener() {
             public void actionPerformed(final ActionEvent e) {
                 JButton jb = (JButton) e.getSource();
-                String characterName = buttonToCharacters.get(jb).getName();
+                String characterName = buttonToCharacter.get(jb).getName();
                 int res = JOptionPane.showConfirmDialog(frame,
                         "Pensi che " + characterName + " sia il personaggio dell'avversario?", "titolo",
                         JOptionPane.YES_NO_OPTION);
@@ -109,25 +115,32 @@ public class ViewImpl implements View {
         ActionListener selectCharacter = new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 JButton jb = (JButton) e.getSource();
-                String characterName = buttonToCharacters.get(jb).getName();
+                String characterName = buttonToCharacter.get(jb).getName();
                 int res = JOptionPane.showConfirmDialog(frame,
                         "Vuoi utilizzare " + characterName + " come personaggio per la partita?", "titolo",
                         JOptionPane.YES_NO_OPTION);
                 if (res == 0) {
-                    playerCharcater.setIcon(buttonToCharacters.get(jb).getPic());
-                    buttonToCharacters.keySet().forEach(a -> a.removeActionListener(this));
-                    buttonToCharacters.keySet().forEach(f -> f.addActionListener(possibleAICharacter));
+                    playerCharcater.setIcon(buttonToCharacter.get(jb).getPic());
+                    buttonToCharacter.keySet().forEach(a -> a.removeActionListener(this));
+                    buttonToCharacter.keySet().forEach(f -> f.addActionListener(possibleAICharacter));
                     questionsPanel.add(questionsCmb);
                     questionsPanel.add(Box.createRigidArea(new Dimension(50, 0)));
                     questionsPanel.add(jbtnAsk);
                     frame.getMainPanel().revalidate();
                     frame.getMainPanel().repaint();
-                    controller.setHumanCharacter(buttonToCharacters.get(jb));
+                    controller.setHumanCharacter(buttonToCharacter.get(jb));
                 }
             }
         };
-        buttonToCharacters.keySet().forEach(e -> e.addActionListener(selectCharacter));
-        controller.getAvailableQuestions().forEach(a -> questionsCmb.addItem(a.getText()));
+        jbtnAsk.addActionListener(a -> {
+            controller.askQuestion(textToQuestion.get(questionsCmb.getSelectedItem().toString()));
+        });
+
+        buttonToCharacter.keySet().forEach(e -> e.addActionListener(selectCharacter));
+        controller.getAvailableQuestions().forEach(a -> {
+            questionsCmb.addItem(a.getText());
+            textToQuestion.put(a.getText(), a);
+        });
         utilityPanel.add(logo);
         utilityPanel.add(Box.createRigidArea(new Dimension(0, 100)));
         utilityPanel.add(playerCharcater);
@@ -138,7 +151,7 @@ public class ViewImpl implements View {
         frame.setVisible(true);
     }
 
-
+    @Override
     public void showWinMessage(final String message, final ImageIcon aiCharacter) {
         JDialog jdMessage = new JDialog();
         JLabel lblMessage = new JLabel();
@@ -168,19 +181,29 @@ public class ViewImpl implements View {
         jdMessage.setVisible(true);
     }
 
+    @Override
+    public void showQuestion(final Question question) {
+        int res = JOptionPane.showConfirmDialog(frame, question.getText(), "titolo", JOptionPane.YES_NO_OPTION);
+        boolean response = res == 0 ? true : false;
+        controller.verifyAnswer(question, response);
+
+    }
+
+    @Override
     public void showMessage(final String message) {
         JOptionPane.showMessageDialog(frame, message);
     }
 
-    public static void main(String[] args) {
-        View v = new ViewImpl(new ControllerImpl());
-        v.showView();
-        // v.showWinMessage("<html>Hai perso!<br/>il personaggio avversario
-        // era:</html>", new ImageIcon(IMAGE_PATH + "pack1/Alessandro.PNG"));
-
+    @Override
+    public void rePaint() {
+        controller.getHumanCharactersLeft().entrySet().forEach(x -> {
+            if (!x.getValue()) {
+                characterToButton.get(x.getKey()).addOverlayImage(new ImageIcon(IMAGE_PATH + "cross.png"));
+            }
+        });
     }
 
     private int getOptimalGridHeight() {
-        return charactersLeft.size() / GRID_WIDTH;
+        return controller.getHumanCharactersLeft().size() / GRID_WIDTH;
     }
 }
