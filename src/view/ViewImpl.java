@@ -21,11 +21,13 @@ import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollBar;
 import javax.swing.JScrollPane;
+import javax.swing.SwingConstants;
 
 import controller.Controller;
 import controller.ControllerImpl;
@@ -40,8 +42,8 @@ public class ViewImpl implements View {
     private static final int GRID_WIDTH = 6;
     private static final int DEFAULT_GRID_HEIGHT = 4;
     private static final String IMAGE_PATH = "resources/images/";
-    private static final int HGAP = 4;
-    private static final int VGAP = 4;
+    private static final int GRID_HGAP = 4;
+    private static final int GRID_VGAP = 4;
 
     private final MyFrame frame;
     private final JPanel charactersPanel;
@@ -60,17 +62,16 @@ public class ViewImpl implements View {
         this.controller = observer;
         this.frame = new MyFrame(TITLE, new MigLayout());
         this.charactersLeft = controller.getAICharactersLeft();
-        this.charactersPanel = new JPanel(new GridLayout(getOptimalGridHeight(), GRID_WIDTH, HGAP, VGAP));
+        this.charactersPanel = new JPanel(new GridLayout(getOptimalGridHeight(), GRID_WIDTH, GRID_HGAP, GRID_VGAP));
         this.questionsPanel = new JPanel(new GridBagLayout());
         this.utilityPanel = new JPanel();
         this.playerCharcater = new MyLabel(Optional.of("Il tuo personaggio:"),
                 new ImageIcon(IMAGE_PATH + "AnonymousCharacter.png"));
         this.questionsCmb = new JComboBox<>();
-        this.logo = new MyLabel(Optional.empty(), new ImageIcon(IMAGE_PATH + "logo.png"));
+        this.logo = new MyLabel(Optional.empty(), new ImageIcon(IMAGE_PATH + "logo1.png"));
         this.gridContainer = new JScrollPane(charactersPanel);
         this.buttonToCharacters = new HashMap<>();
     }
-
 
     public void showView() {
         int utilityPanelWidth = (int) (frame.getSize().getWidth() * UTILITYPAN_WIDTHPROP);
@@ -84,7 +85,6 @@ public class ViewImpl implements View {
         logo.setAlignmentX(Component.CENTER_ALIGNMENT);
         playerCharcater.setAlignmentX(Component.CENTER_ALIGNMENT);
         utilityPanel.setLayout(new BoxLayout(utilityPanel, BoxLayout.Y_AXIS));
-        logo.setIcon(new ImageIcon(IMAGE_PATH + "logo.png"));
 
         charactersLeft.keySet().forEach(a -> {
             final MyButton btn = new MyButton(a.getPic(), gridContainer.getPreferredSize(), GRID_WIDTH,
@@ -120,6 +120,9 @@ public class ViewImpl implements View {
                     questionsPanel.add(questionsCmb);
                     questionsPanel.add(Box.createRigidArea(new Dimension(50, 0)));
                     questionsPanel.add(jbtnAsk);
+                    frame.getMainPanel().revalidate();
+                    frame.getMainPanel().repaint();
+                    controller.setHumanCharacter(buttonToCharacters.get(jb));
                 }
             }
         };
@@ -135,8 +138,46 @@ public class ViewImpl implements View {
         frame.setVisible(true);
     }
 
-    public void showMessage(String message) {
+
+    public void showWinMessage(final String message, final ImageIcon aiCharacter) {
+        JDialog jdMessage = new JDialog();
+        JLabel lblMessage = new JLabel();
+        JButton jbClose = new JButton("ok");
+        JPanel contentPanel = new JPanel();
+        contentPanel.setLayout(new BoxLayout(contentPanel, BoxLayout.Y_AXIS));
+        lblMessage.setAlignmentX(Component.CENTER_ALIGNMENT);
+        jbClose.setAlignmentX(Component.CENTER_ALIGNMENT);
+        lblMessage.setText(message);
+        lblMessage.setIconTextGap(15);
+        lblMessage.setIcon(aiCharacter);
+        lblMessage.setHorizontalTextPosition(JLabel.CENTER);
+        lblMessage.setVerticalTextPosition(JLabel.TOP);
+        jdMessage.setDefaultCloseOperation(JDialog.DO_NOTHING_ON_CLOSE);
+        jdMessage.setTitle("Titolo");
+        jdMessage.setLocation((frame.getWidth() - jdMessage.getWidth()) / 2,
+                (frame.getHeight() - jdMessage.getHeight()) / 2);
+        jbClose.addActionListener(e -> {
+            jdMessage.setVisible(false);
+            jdMessage.dispose();
+        });
+        contentPanel.add(lblMessage);
+        contentPanel.add(Box.createRigidArea(new Dimension(0, 25)));
+        contentPanel.add(jbClose);
+        jdMessage.add(contentPanel);
+        jdMessage.pack();
+        jdMessage.setVisible(true);
+    }
+
+    public void showMessage(final String message) {
         JOptionPane.showMessageDialog(frame, message);
+    }
+
+    public static void main(String[] args) {
+        View v = new ViewImpl(new ControllerImpl());
+        v.showView();
+        // v.showWinMessage("<html>Hai perso!<br/>il personaggio avversario
+        // era:</html>", new ImageIcon(IMAGE_PATH + "pack1/Alessandro.PNG"));
+
     }
 
     private int getOptimalGridHeight() {
