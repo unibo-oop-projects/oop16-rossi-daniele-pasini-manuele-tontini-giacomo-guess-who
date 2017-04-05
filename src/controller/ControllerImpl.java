@@ -61,9 +61,9 @@ public class ControllerImpl implements Controller {
     @Override
     public void askQuestion(final Question q) {
         if (myModel.askToAI(q)) {
-            myView.showMessage(q.getText() + "NO");
-        } else {
             myView.showMessage(q.getText() + "SI");
+        } else {
+            myView.showMessage(q.getText() + "NO");
         }
         myView.rePaint();
         turnManager();
@@ -111,10 +111,10 @@ public class ControllerImpl implements Controller {
     /* Utility Methods */
 
     private boolean checkWin() {
-        if (myModel.aiWon()) {
+        if (myModel.humanWon()) {
             myView.showWinMessage("<html> Hai vinto!<br></br> Il personaggio dell'avversario era:</html>", getAIPic());
             return true;
-        } else if (myModel.humanWon()) {
+        } else if (myModel.aiWon()) {
             myView.showWinMessage("<html>Hai perso...<br></br> Il personaggio dell'avversario era:</html>", getAIPic());
             return true;
         }
