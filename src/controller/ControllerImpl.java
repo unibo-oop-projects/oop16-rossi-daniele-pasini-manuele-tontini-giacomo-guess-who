@@ -54,6 +54,7 @@ public class ControllerImpl implements Controller {
     @Override
     public void setHumanCharacter(final Character c) {
         this.myModel.humanHasChoosenCharacter(c);
+        turnManager();
 
     }
 
@@ -69,7 +70,10 @@ public class ControllerImpl implements Controller {
     }
 
     /**
-     * 
+     * @param question
+     *            q
+     * @param answer
+     *            q
      */
     public void humanAnswered(final Question question, final boolean answer) {
         try {
