@@ -24,7 +24,7 @@ public interface Controller {
      *            la domanda che si vuole porre all'AI
      * @return la risposta alla domanda posta all'AI
      */
-    boolean askQuestion(Question q);
+    void askQuestion(Question q);
 
     /**
      * 

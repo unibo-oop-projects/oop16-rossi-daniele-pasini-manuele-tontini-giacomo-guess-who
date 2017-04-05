@@ -71,8 +71,14 @@ public class ControllerImpl implements Controller {
     }
 
     @Override
-    public boolean askQuestion(final Question q) {
-        return myModel.askToAI(q);
+    public void askQuestion(final Question q) {
+        if (myModel.askToAI(q)) {
+            myView.showMessage(q.getText() + " Si");
+            // myView.update();
+        } else {
+            myView.showMessage(q.getText() + " No");
+            // myView.update();
+        }
     }
 
     @Override
@@ -87,10 +93,10 @@ public class ControllerImpl implements Controller {
 
     private boolean checkWin() {
         if (myModel.aiWon()) {
-            myView.showWinMessage("Hai vinto!\n Il personaggio dell'avversario era:\n", getAIPic());
+            myView.showWinMessage("<html> Hai vinto!<br></br> Il personaggio dell'avversario era:</html>", getAIPic());
             return true;
         } else if (myModel.humanWon()) {
-            myView.showWinMessage("Hai perso...\n Il personaggio dell'avversario era:\n", getAIPic());
+            myView.showWinMessage("<html>Hai perso...<br></br> Il personaggio dell'avversario era:</html>", getAIPic());
             return true;
         }
         return false;
@@ -111,5 +117,4 @@ public class ControllerImpl implements Controller {
         }
         return null;
     }
-
 }
