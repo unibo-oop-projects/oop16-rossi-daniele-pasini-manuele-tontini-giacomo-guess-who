@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+
+import model.Character.Dress;
 import model.Character.Hair;
 import utilities.Colors;
 import utilities.Log;
@@ -154,10 +156,11 @@ public class ModelImpl implements Model {
     private HashSet<Question> initializeAnswers() {
         final HashSet<Question> questions = new HashSet<>();
 
+        // sesso
         questions.add(
                 new Question("E' un uomo?", x -> x.isMale(), Question.TYPE.GENDER));
-        questions.add(
-                new Question("Porta gli occhiali?", x -> x.hasGlasses(), Question.TYPE.GLASSES));
+
+        // colore capelli
         questions.add(
                 new Question("Ha i capelli neri?", x -> x.getHairColor().equals(Optional.of(Colors.BLACK)), Question.TYPE.HAIR_COLOR));
         questions.add(
@@ -166,20 +169,56 @@ public class ModelImpl implements Model {
                 new Question("Ha i capelli biondi?", x -> x.getHairColor().equals(Optional.of(Colors.YELLOW)), Question.TYPE.HAIR_COLOR));
         questions.add(
                 new Question("Ha i capelli castani?", x -> x.getHairColor().equals(Optional.of(Colors.BROWN)), Question.TYPE.HAIR_COLOR));
+
+        // colore occhi
+        questions.add(
+                new Question("Ha gli occhi marroni?", x -> x.getEyeColor().equals(Colors.BROWN), Question.TYPE.EYE_COLOR));
+        questions.add(
+                new Question("Ha gli occhi azzurri?", x -> x.getEyeColor().equals(Colors.BLUE), Question.TYPE.EYE_COLOR));
+
+        // colore barba
+        questions.add(
+                new Question("Ha la barba marrone?", x -> x.getBeardColor().equals(Optional.of(Colors.BROWN)), Question.TYPE.BEARD_COLOR));
+        questions.add(
+                new Question("Ha la barba nera?", x -> x.getBeardColor().equals(Optional.of(Colors.BLACK)), Question.TYPE.BEARD_COLOR));
+        questions.add(
+                new Question("Ha la barba?", x -> x.getBeardColor().equals(Optional.empty()), Question.TYPE.BEARD_COLOR));
+
+        //colore baffi
+        questions.add(
+                new Question("Ha i baffi marroni?", x -> x.getMustacheColor().equals(Optional.of(Colors.BROWN)), Question.TYPE.MUSTACHE_COLOR));
+        questions.add(
+                new Question("Ha i baffi neri?", x -> x.getMustacheColor().equals(Optional.of(Colors.BLACK)), Question.TYPE.MUSTACHE_COLOR));
+        questions.add(
+                new Question("Ha i baffi?", x -> x.getMustacheColor().equals(Optional.empty()), Question.TYPE.MUSTACHE_COLOR));
+
+        //accessori
+        questions.add(
+                new Question("Ha il cappello?", x -> x.hasHat(), Question.TYPE.HAT));
+
+        questions.add(
+                new Question("Porta gli orecchini?", x -> x.hasEarrings(), Question.TYPE.EARINGS));
+
+        questions.add(
+                new Question("Porta gli occhiali?", x -> x.hasGlasses(), Question.TYPE.GLASSES));
+
+        // tipo capelli
         questions.add(
                 new Question("Ha i capelli lisci?", x -> x.getHairType().equals(Hair.STRAIGHT), Question.TYPE.HAIR_TYPE));
         questions.add(
                 new Question("Ha i capelli ricci?", x -> x.getHairType().equals(Hair.CURLY), Question.TYPE.HAIR_TYPE));
         questions.add(
                 new Question("E' calvo?", x -> x.getHairType().equals(Hair.BALD), Question.TYPE.HAIR_TYPE));
+
+        // tipo vestiti
         questions.add(
-                new Question("Ha il cappello?", x -> x.hasHat(), Question.TYPE.HAT));
+                new Question("Indossa la felpa?", x -> x.getDressType().equals(Dress.SWEATSHIRT), Question.TYPE.DRESS_TYPE));
         questions.add(
-                new Question("Ha la barba?", x -> x.hasBeard(), Question.TYPE.BEARD));
+                new Question("Indossa la camicia?", x -> x.getDressType().equals(Dress.SHIRT), Question.TYPE.DRESS_TYPE));
         questions.add(
-                new Question("Ha gli occhi marroni?", x -> x.getEyeColor().equals(Colors.BROWN), Question.TYPE.EYE_COLOR));
+                new Question("Indossa la tshirt?", x -> x.getDressType().equals(Dress.TSHIRT), Question.TYPE.DRESS_TYPE));
         questions.add(
-                new Question("Ha gli occhi azzurri?", x -> x.getEyeColor().equals(Colors.BLUE), Question.TYPE.EYE_COLOR));
+                new Question("Indossa la giacca?", x -> x.getDressType().equals(Dress.JACKET), Question.TYPE.DRESS_TYPE));
 
         return questions;
     }
