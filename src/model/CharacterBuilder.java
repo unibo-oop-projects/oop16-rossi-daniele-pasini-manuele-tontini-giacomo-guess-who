@@ -2,6 +2,7 @@ package model;
 
 import java.util.Optional;
 
+import model.Character.Dress;
 import model.Character.Hair;
 import utilities.Colors;
 
@@ -13,14 +14,15 @@ public class CharacterBuilder {
     private String name;
     private boolean isMale;
     private Colors eyeColor;
-    private Optional<Colors> hairColor;
     private Colors skinColor;
-    private boolean hasBeard;
-    private boolean hasMustache;
+    private Optional<Colors> hairColor;
+    private Optional<Colors> beardColor;
+    private Optional<Colors> mustacheColor;
     private boolean hasHat;
-    private boolean hasEarings;
+    private boolean hasEarrings;
     private boolean hasGlasses;
     private Hair hairType;
+    private Dress dressType;
     private String picPath;
 
     /**
@@ -58,15 +60,6 @@ public class CharacterBuilder {
     }
 
     /**
-     * @param hairColor .
-     * @return .
-     */
-    public CharacterBuilder hairColor(final Colors hairColor) {
-        this.hairColor = Optional.of(hairColor);
-        return this;
-    }
-
-    /**
      * @param skinColor .
      * @return .
      */
@@ -76,20 +69,30 @@ public class CharacterBuilder {
     }
 
     /**
-     * @param hasBeard .
+     * @param hairColor .
      * @return .
      */
-    public CharacterBuilder hasBeard(final Boolean hasBeard) {
-        this.hasBeard = hasBeard;
+    public CharacterBuilder hairColor(final Colors hairColor) {
+        this.hairColor = Optional.of(hairColor);
         return this;
     }
 
     /**
-     * @param hasMustache .
+     * 
+     * @param beardColor .
      * @return .
      */
-    public CharacterBuilder hasMustache(final Boolean hasMustache) {
-        this.hasMustache = hasMustache;
+    public CharacterBuilder beardColor(final Colors beardColor) {
+        this.beardColor = Optional.of(beardColor);
+        return this;
+    }
+
+    /**
+     * @param mustacheColor .
+     * @return .
+     */
+    public CharacterBuilder mustacheColor(final Colors mustacheColor) {
+        this.mustacheColor = Optional.of(mustacheColor);
         return this;
     }
 
@@ -103,11 +106,11 @@ public class CharacterBuilder {
     }
 
     /**
-     * @param hasEarings .
+     * @param hasEarrings .
      * @return .
      */
-    public CharacterBuilder hasEarings(final Boolean hasEarings) {
-        this.hasEarings = hasEarings;
+    public CharacterBuilder hasEarrings(final Boolean hasEarrings) {
+        this.hasEarrings = hasEarrings;
         return this;
     }
 
@@ -130,6 +133,16 @@ public class CharacterBuilder {
     }
 
     /**
+     * 
+     * @param dressType .
+     * @return .
+     */
+    public CharacterBuilder dressType(final Dress dressType) {
+        this.dressType = dressType;
+        return this;
+    }
+
+    /**
      * @param picPath .
      * @return .
      */
@@ -143,11 +156,10 @@ public class CharacterBuilder {
      * @throws IllegalStateException Lanciata nel caso in cui i parametri non siano corretti.
      */
     public Character build() throws IllegalStateException {
-        if (name == null || eyeColor == null || skinColor == null) {
+        if (name == null || eyeColor == null || skinColor == null || hairType == null || dressType == null || picPath == null) {
             throw new IllegalArgumentException();
         }
-        return new Character(name, isMale, eyeColor, hairColor, skinColor, hasBeard, hasMustache, hasHat, hasEarings,
-                hasGlasses, hairType, picPath);
+        return new Character(name, isMale, eyeColor, skinColor, hairColor, beardColor, mustacheColor, hasHat, hasEarrings, hasGlasses, hairType, dressType, picPath);
     }
 
 }
