@@ -33,7 +33,7 @@ import model.Question;
  */
 public class ViewImpl implements View {
     private static final String TITLE = "Guess Who?";
-    private static final double UTILITYPAN_WIDTHPROP = 0.209;
+    private static final double UTILITYPAN_WIDTHPROP = 0.24;
     private static final double UTILITYIMG_WIDTHPROP = 0.30;
     private static final double UTILITYCOMP_HEIGHTPROP = 0.30;
     private static final double UTILITYSPACE_HEIGHTPROP = 0.075;
@@ -54,15 +54,15 @@ public class ViewImpl implements View {
     private final JPanel charactersPanel;
     private final JPanel questionsPanel;
     private final JPanel utilityPanel;
-    private final Map<MyButton, Character> buttonToCharacter;
-    private final Map<Character, MyButton> characterToButton;
+    private final Map<CharacterButton, Character> buttonToCharacter;
+    private final Map<Character, CharacterButton> characterToButton;
     private final Map<String, Question> textToQuestion;
     private final MyLabel playerCharcater;
     private final JComboBox<String> questionsCmb;
     private final MyLabel logo;
     private final JScrollPane gridContainer;
     private final Controller controller;
-    private final JButton jbtnAsk = new JButton("Chiedi");
+    private final JButton jbtnAsk;
     private final JPanel aiCharactersLeft;
 
     /**
@@ -84,6 +84,7 @@ public class ViewImpl implements View {
         this.buttonToCharacter = new HashMap<>();
         this.characterToButton = new HashMap<>();
         this.textToQuestion = new HashMap<>();
+        this.jbtnAsk = new JButton();
     }
 
     @Override
@@ -106,8 +107,10 @@ public class ViewImpl implements View {
                 new Dimension(utilityPanelImageWidth, (int) (frame.getHeight() * UTILITYCOMP_HEIGHTPROP)));
         playerCharcater.setAlignmentX(Component.CENTER_ALIGNMENT);
         utilityPanel.setLayout(new BoxLayout(utilityPanel, BoxLayout.Y_AXIS));
+        jbtnAsk.setPreferredSize(new Dimension(35, 35));
+        ImageScaler.scaleButtonImage(jbtnAsk, new ImageIcon(IMAGE_PATH+"AskButton.png").getImage());
         controller.getHumanCharactersLeft().keySet().forEach(a -> {
-            final MyButton btn = new MyButton(a.getPic(), new ImageIcon(IMAGE_PATH + "cross.png"),
+            final CharacterButton btn = new CharacterButton(a.getPic(), new ImageIcon(IMAGE_PATH + "cross.png"),
                     charactersPanel.getPreferredSize(), GRID_WIDTH, DEFAULT_GRID_HEIGHT);
             buttonToCharacter.put(btn, a);
             characterToButton.put(a, btn);
@@ -121,7 +124,7 @@ public class ViewImpl implements View {
                         "Pensi che " + characterName + " sia il personaggio dell'avversario?", "titolo",
                         JOptionPane.YES_NO_OPTION);
                 if (res == 0) {
-                    JOptionPane.showMessageDialog(frame, "la risposta è si");
+                   controller.tryToGuess(buttonToCharacter.get(jb));
                 }
 
             }
@@ -173,16 +176,6 @@ public class ViewImpl implements View {
         frame.getMainPanel().add(questionsPanel, BorderLayout.SOUTH);
         frame.pack();
         frame.setVisible(true);
-        System.out.println("MAIN PANEL altezza: " + frame.getMainPanel().getHeight() + " larghezza: "
-                + frame.getMainPanel().getWidth());
-        System.out.println("CHARACTER PANEL altezza: " + charactersPanel.getHeight() + " larghezza: "
-                + charactersPanel.getWidth());
-        System.out.println(
-                "QUESTION PANEL altezza: " + questionsPanel.getHeight() + " larghezza: " + questionsPanel.getWidth());
-        System.out.println(
-                "UTILITY PANEL altezza: " + utilityPanel.getHeight() + " larghezza: " + utilityPanel.getWidth());
-        System.out.println(
-                "AI PANEL altezza: " + aiCharactersLeft.getHeight() + " larghezza: " + aiCharactersLeft.getWidth());
     }
 
     @Override
