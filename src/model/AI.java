@@ -44,9 +44,10 @@ public class AI extends Player {
                 q-> m.put(q, ((Long) charactersLeft.stream().filter(c -> q.getFilter().test(c)).count()).doubleValue() / charactersLeft.size()));
 
 
+        System.out.println(m);
         //Viene prelevata la domanda con il valore corrispondente più vicino al 50% (si utilizza quindi un approccio di distribuzione 50 e 50)
-        return m.entrySet().stream().sorted((e1, e2) -> ((Double) (Math.abs(e2.getValue() - 0.5))).compareTo((Double) (Math.abs(e1.getValue() - 0.5))))
-                .map(x-> x.getKey())
+        return m.entrySet().stream().sorted((e1, e2) -> ((Double) (Math.abs(0.5 - e1.getValue()))).compareTo((Double) (Math.abs(0.5 - e2.getValue()))))
+       .map(x-> x.getKey())
                 .findFirst()
                 .orElseThrow(()-> new NoMoreQuestionAvailableException(this.getClass().getName()));
     }

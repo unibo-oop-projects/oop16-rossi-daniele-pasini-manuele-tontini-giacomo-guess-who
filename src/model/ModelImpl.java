@@ -207,7 +207,7 @@ public class ModelImpl implements Model {
         questions.add(
                 new Question("Ha i capelli lisci?", x -> x.getHairType().equals(Hair.STRAIGHT), Question.TYPE.HAIR_TYPE));
         questions.add(
-                new Question("Ha i capelli ricci?", x -> x.getHairType().equals(Hair.CURLY), Question.TYPE.HAIR_TYPE));
+                new Question("Ha i capelli mossi?", x -> x.getHairType().equals(Hair.CURLY), Question.TYPE.HAIR_TYPE));
         questions.add(
                 new Question("E' calvo?", x -> x.getHairType().equals(Hair.BALD), Question.TYPE.HAIR_TYPE));
 
