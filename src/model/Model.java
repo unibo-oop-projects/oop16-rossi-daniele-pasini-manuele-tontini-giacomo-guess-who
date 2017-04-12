@@ -1,6 +1,7 @@
 package model;
 
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 /**
@@ -45,8 +46,9 @@ public interface Model {
      * Permette di conoscere la domanda che il computer vuole porre al giocatore umano.
      * @return la prossima domanda che il computer vuole porre all'utente
      * @throws NoMoreQuestionAvailableException 
+     * @throws PendingAIGuessingCharacter 
      */
-    Question getAInextQuestion() throws NoMoreQuestionAvailableException;
+    Question getAInextQuestion() throws NoMoreQuestionAvailableException, PendingAIGuessingCharacter;
 
     /**
      * Permette di notificare al player computer la risposta alla domanda da lui posta al player umano.
@@ -86,5 +88,21 @@ public interface Model {
      * @return il personaggio scelto dall'AI
      */
     Character getAIchoosenCharacter();
+
+    /**
+     * 
+     * @return il personaggio che l'AI ritiene sia stato scelto dal giocatore umano
+     */
+    Optional<Character> getAIcharacterGuess();
+
+    /**
+     * Fornisce la risposta da parte del giocatore umano all'AI relativamente al suo tentativo di indovinamento.
+     * @param c il personaggio che l'AI ritiene sia stato scelto dal giocatore umano
+     * @param answer la risposta fornita dal giocatore umano
+     * @throws UserLiedException 
+     */
+    void humanAnswered(Character c, boolean answer) throws UserLiedException;
+
+
 
 }

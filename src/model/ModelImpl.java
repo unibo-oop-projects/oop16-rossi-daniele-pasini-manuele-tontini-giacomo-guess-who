@@ -41,6 +41,8 @@ public class ModelImpl implements Model {
         log.write("STATUS: Nuova partita");
     }
 
+    // GETTER
+
     @Override
     public Map<Character, Boolean> getHumanCharacters() {
         return Collections.unmodifiableMap(human.getCharacters());
@@ -65,10 +67,24 @@ public class ModelImpl implements Model {
         return computer.getChoosenCharacter();
     }
 
+    // MATCH STATE CHECK
+
     @Override
     public boolean isHumanTurn() {
         return humanTurn;
     }
+
+    @Override
+    public boolean humanWon() {
+        return human.getCharacters().entrySet().stream().filter(x -> x.getValue()).count() == 1;
+    }
+
+    @Override
+    public boolean aiWon() {
+        return computer.getCharacters().entrySet().stream().filter(x -> x.getValue()).count() == 1;
+    }
+
+    // AI INTERACTION
 
     @Override
     public boolean askToAI(final Question q) {
@@ -87,12 +103,20 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public Question getAInextQuestion() throws NoMoreQuestionAvailableException {
-        if (isHumanTurn()) {
+    public Question getAInextQuestion() throws NoMoreQuestionAvailableException, PendingAIGuessingCharacter {
+        if (!gameStarted) {
+            throw new IllegalStateException("Gioco non iniziato");
+        } else if (isHumanTurn()) {
             throw new IllegalStateException("Non è il turno del computer");
         }
         return ((AI) computer).nextQuestion();
     }
+
+    @Override
+    public Optional<Character> getAIcharacterGuess() {
+        return ((AI) computer).getAIpendingGuess();
+    }
+
 
     @Override
     public void humanAnswered(final Question q, final boolean answer) throws UserLiedException {
@@ -134,25 +158,37 @@ public class ModelImpl implements Model {
     public void humanTryToGuess(final Character c) throws AttemptException {
         if (!gameStarted) {
             throw new IllegalStateException("Gioco non iniziato");
+        } else if (!isHumanTurn()) {
+            throw new IllegalStateException("Non è il turno del giocatore umano");
+        } else if (human.getAttemptLeft() <= 0) {
+            throw new AttemptException();
         }
-        if (isHumanTurn()) {
-            human.triedToGuess(c, computer.getChoosenCharacter().equals(c));
-            humanTurn ^= true;
-            log.write("UMANO: prova ad indovinare: " + c.getName());
-        } else {
+
+        human.triedToGuess(c, computer.getChoosenCharacter().equals(c));
+        humanTurn ^= true;
+        log.write("UMANO: prova ad indovinare: " + c.getName());
+    }
+
+    @Override
+    public void humanAnswered(final Character c, final boolean answer) throws UserLiedException {
+        if (!gameStarted) {
+            throw new IllegalStateException("Gioco non iniziato");
+        } else if (isHumanTurn()) {
             throw new IllegalStateException("Non è il turno del giocatore umano");
         }
+
+        boolean answerCheck = human.getChoosenCharacter().equals(c);
+        if (answerCheck != answer) { // l'utente ha mentito!
+            log.write("STATUS: Utente ha mentito");
+            throw new UserLiedException(c.getName());
+        } else {
+               computer.triedToGuess(c, answerCheck);
+               humanTurn ^= true;
+               log.write("COMPUTER: prova ad indovinare: " + c.getName());
+        }
     }
 
-    @Override
-    public boolean humanWon() {
-        return human.getCharacters().entrySet().stream().filter(x -> x.getValue()).count() == 1;
-    }
-
-    @Override
-    public boolean aiWon() {
-        return computer.getCharacters().entrySet().stream().filter(x -> x.getValue()).count() == 1;
-    }
+    //QUESTION
 
     private HashSet<Question> initializeAnswers() {
         final HashSet<Question> questions = new HashSet<>();

@@ -92,17 +92,21 @@ public abstract class Player {
      * Un giocatore ha provato ad indovinare direttamente il personaggio scelto dall'avversario.
      * @param c il personaggio che si pensava fosse quello scelto dall'avversario
      * @param wasHim il personaggio indicato era effettivamente quello scelto?
-     * @throws AttemptException 
      */
-    public void triedToGuess(final Character c, final boolean wasHim) throws AttemptException {
-        if (this.attemptLeft <= 0) {
-            throw new AttemptException();
-        }
+    public void triedToGuess(final Character c, final boolean wasHim) {
         if (wasHim) {
             this.characters.entrySet().stream().filter(x-> !x.getKey().equals(c)).forEach(x-> characters.replace(x.getKey(), false));
         } else {
             this.characters.replace(c, false);
         }
         this.attemptLeft--;
+    }
+
+    /**
+     * 
+     * @return il numero di tentativi rimasti
+     */
+    public int getAttemptLeft() {
+        return this.attemptLeft;
     }
 }
