@@ -33,18 +33,21 @@ public class AI extends Player {
      * @throws NoMoreQuestionAvailableException 
      */
     public Question nextQuestion() throws NoMoreQuestionAvailableException {
-        // Associa ad ogni domanda quanti possibili personaggi verrebbero esclusi in caso di risposta affermativa 
-        final Map<Question, Integer> m = new HashMap<>();
+
+        final Map<Question, Double> m = new HashMap<>();
         final Set<Character> charactersLeft = this.getCharacters().entrySet().stream()
                                                                              .filter(x-> x.getValue()).map(x-> x.getKey())
                                                                              .collect(Collectors.toSet());
-        this.getQuestionsLeft().forEach(
-                q-> m.put(q, ((Long) charactersLeft.stream().filter(c -> !q.getFilter().test(c)).count()).intValue()));
 
-        return m.entrySet().stream().sorted((e1, e2) -> e1.getValue().compareTo(e2.getValue()))
+        // Associa ad ogni domanda il rapporto fra i personaggi che corrispondono fisicamente alla domanda sul totale dei personaggi rimasti
+        this.getQuestionsLeft().forEach(
+                q-> m.put(q, ((Long) charactersLeft.stream().filter(c -> q.getFilter().test(c)).count()).doubleValue() / charactersLeft.size()));
+
+
+        //Viene prelevata la domanda con il valore corrispondente più vicino al 50% (si utilizza quindi un approccio di distribuzione 50 e 50)
+        return m.entrySet().stream().sorted((e1, e2) -> ((Double) (Math.abs(e2.getValue() - 0.5))).compareTo((Double) (Math.abs(e1.getValue() - 0.5))))
                 .map(x-> x.getKey())
                 .findFirst()
                 .orElseThrow(()-> new NoMoreQuestionAvailableException(this.getClass().getName()));
     }
-
 }
