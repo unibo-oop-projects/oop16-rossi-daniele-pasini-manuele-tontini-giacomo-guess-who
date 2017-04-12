@@ -21,6 +21,7 @@ import model.Question;
 import model.UserLiedException;
 import view.View;
 import view.ViewImpl;
+import model.AttemptException;
 import model.Character;
 
 /**
@@ -65,27 +66,30 @@ public class ControllerImpl implements Controller {
         } else {
             myView.showMessage(q.getText() + "NO");
         }
-        myView.rePaint();
+        myView.rePaintHumanCharacters();
         turnManager();
     }
 
     /**
      * @param question
-     *            q
+     *            La domanda a cui il giocatore umano deve rispondere.
      * @param answer
-     *            q
+     *            la risposta data dall'umano.
      */
     public void humanAnswered(final Question question, final boolean answer) {
         try {
             myModel.humanAnswered(question, answer);
+            myView.rePaintAiCharacters();
+            turnManager();
         } catch (UserLiedException e) {
             myView.showMessage("Hai mentito!");
             myView.showQuestion(question);
         }
-        myView.rePaint();
-        turnManager();
     }
 
+    /**
+     * Gestore dei turni, controlla a chi tocca giocare e se qualcuno ha vinto.
+     */
     private void turnManager() {
         if (!checkWin()) {
             if (myModel.isHumanTurn()) {
@@ -104,11 +108,27 @@ public class ControllerImpl implements Controller {
     }
 
     @Override
+    public void tryToGuess(final Character choosen) {
+        try {
+            myModel.humanTryToGuess(choosen);
+        } catch (AttemptException e) {
+            myView.showMessage("Non hai più tentativi!");
+        }
+        turnManager();
+    }
+
+    @Override
     public void startGame() {
         this.myView.showView();
     }
 
     /* Utility Methods */
+
+    /**
+     * Controlla se qualcuno ha vinto la partita
+     * 
+     * @return true se ha vinto qualcuno, false altrimenti
+     */
 
     private boolean checkWin() {
         if (myModel.humanWon()) {
@@ -121,6 +141,10 @@ public class ControllerImpl implements Controller {
         return false;
     }
 
+    /**
+     * 
+     * @return l'immagine del personaggio scelto dal computer
+     */
     private ImageIcon getAIPic() {
         return myModel.getAIchoosenCharacter().getPic();
     }

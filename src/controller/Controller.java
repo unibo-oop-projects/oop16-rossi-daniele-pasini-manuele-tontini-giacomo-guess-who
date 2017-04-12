@@ -33,10 +33,12 @@ public interface Controller {
      */
 
     void setHumanCharacter(Character c);
-    
+
     /**
-     * @param q La domanda a cui il giocatore umano ha risposto
-     * @param answer la risposta data dal giocatore.
+     * @param q
+     *            La domanda a cui il giocatore umano ha risposto
+     * @param answer
+     *            la risposta data dal giocatore.
      */
     void humanAnswered(Question q, boolean answer);
 
@@ -49,5 +51,7 @@ public interface Controller {
      * Permette di far iniziare il gioco.
      */
     void startGame();
+    
+    void tryToGuess(Character choosen);
 
 }
