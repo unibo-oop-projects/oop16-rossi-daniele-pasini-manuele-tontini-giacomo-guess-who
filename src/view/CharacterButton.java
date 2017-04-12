@@ -14,7 +14,7 @@ import javax.swing.JButton;
  *
  */
 @SuppressWarnings("serial")
-public class MyButton extends JButton {
+public class CharacterButton extends JButton {
     private Image image;
     private final ImageObserver imageObserver;
     private final ImageIcon overlayIcon;
@@ -34,7 +34,7 @@ public class MyButton extends JButton {
      *            numero di immagini per colonna (utile per il calcolo della
      *            dimensione dell'icona)
      */
-    MyButton(final ImageIcon imgIcon, final ImageIcon overlayIcon, final Dimension containerDim,
+    public CharacterButton(final ImageIcon imgIcon, final ImageIcon overlayIcon, final Dimension containerDim,
             final int imageNumberWidth, final int imageNumberHeight) {
         super();
         ImageIcon icon = getScaledIcon(imgIcon, (int) containerDim.getWidth(), (int) containerDim.getHeight(),
