@@ -44,30 +44,35 @@ public class ControllerImpl implements Controller {
 
     @Override
     public Map<Character, Boolean> getHumanCharactersLeft() {
-        return myModel.getHumanCharacters();
+        return this.myModel.getHumanCharacters();
+    }
+
+    @Override
+    public Map<Character, Boolean> getAICharactersLeft() {
+        return this.myModel.getAICharacters();
     }
 
     @Override
     public Set<Question> getAvailableQuestions() {
-        return myModel.getHumanQuestions();
+        return this.myModel.getHumanQuestions();
     }
 
     @Override
     public void setHumanCharacter(final Character c) {
         this.myModel.humanHasChoosenCharacter(c);
-        turnManager();
+        this.turnManager();
 
     }
 
     @Override
     public void askQuestion(final Question q) {
-        if (myModel.askToAI(q)) {
-            myView.showMessage(q.getText() + "SI");
+        if (this.myModel.askToAI(q)) {
+            this.myView.showMessage(q.getText() + "SI");
         } else {
-            myView.showMessage(q.getText() + "NO");
+            this.myView.showMessage(q.getText() + "NO");
         }
-        myView.rePaintHumanCharacters();
-        turnManager();
+        this.myView.rePaintHumanCharacters();
+        this.turnManager();
     }
 
     /**
@@ -78,12 +83,12 @@ public class ControllerImpl implements Controller {
      */
     public void humanAnswered(final Question question, final boolean answer) {
         try {
-            myModel.humanAnswered(question, answer);
-            myView.rePaintAiCharacters();
-            turnManager();
+            this.myModel.humanAnswered(question, answer);
+            this.myView.rePaintAiCharacters();
+            this.turnManager();
         } catch (UserLiedException e) {
-            myView.showMessage("Hai mentito!");
-            myView.showQuestion(question);
+            this.myView.showMessage("Hai mentito!");
+            this.myView.showQuestion(question);
         }
     }
 
@@ -91,14 +96,14 @@ public class ControllerImpl implements Controller {
      * Gestore dei turni, controlla a chi tocca giocare e se qualcuno ha vinto.
      */
     private void turnManager() {
-        if (!checkWin()) {
-            if (myModel.isHumanTurn()) {
-                myView.showMessage("E' il tuo turno, puoi porre una domanda oppure provare ad indovinare");
+        if (!this.checkWin()) {
+            if (this.myModel.isHumanTurn()) {
+                this.myView.showMessage("E' il tuo turno, puoi porre una domanda oppure provare ad indovinare");
 
             } else {
                 try {
-                    Question q = myModel.getAInextQuestion();
-                    myView.showQuestion(q);
+                    Question q = this.myModel.getAInextQuestion();
+                    this.myView.showQuestion(q);
                 } catch (NoMoreQuestionAvailableException e) {
                     e.printStackTrace();
                 }
@@ -110,11 +115,11 @@ public class ControllerImpl implements Controller {
     @Override
     public void tryToGuess(final Character choosen) {
         try {
-            myModel.humanTryToGuess(choosen);
+            this.myModel.humanTryToGuess(choosen);
         } catch (AttemptException e) {
-            myView.showMessage("Non hai più tentativi!");
+            this.myView.showMessage("Non hai piu' tentativi!");
         }
-        turnManager();
+        this.turnManager();
     }
 
     @Override
@@ -131,11 +136,13 @@ public class ControllerImpl implements Controller {
      */
 
     private boolean checkWin() {
-        if (myModel.humanWon()) {
-            myView.showWinMessage("<html> Hai vinto!<br></br> Il personaggio dell'avversario era:</html>", getAIPic());
+        if (this.myModel.humanWon()) {
+            this.myView.showWinMessage("<html> Hai vinto!<br></br> Il personaggio dell'avversario era:</html>",
+                    getAIPic());
             return true;
-        } else if (myModel.aiWon()) {
-            myView.showWinMessage("<html>Hai perso...<br></br> Il personaggio dell'avversario era:</html>", getAIPic());
+        } else if (this.myModel.aiWon()) {
+            this.myView.showWinMessage("<html>Hai perso...<br></br> Il personaggio dell'avversario era:</html>",
+                    getAIPic());
             return true;
         }
         return false;
@@ -146,7 +153,7 @@ public class ControllerImpl implements Controller {
      * @return l'immagine del personaggio scelto dal computer
      */
     private ImageIcon getAIPic() {
-        return myModel.getAIchoosenCharacter().getPic();
+        return this.myModel.getAIchoosenCharacter().getPic();
     }
 
     /**

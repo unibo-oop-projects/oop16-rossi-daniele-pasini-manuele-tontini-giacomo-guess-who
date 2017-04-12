@@ -81,7 +81,7 @@
     },
     "beardColor": {},
     "mustacheColor": {},
-    "hasHat": false,
+    "hasHat": true,
     "hasEarrings": false,
     "hasGlasses": false,
     "hairType": "STRAIGHT",
@@ -354,7 +354,7 @@
   {
     "name": "Roberto",
     "isMale": true,
-    "eyeColor": "BROWN",
+    "eyeColor": "BLUE",
     "skinColor": "PINK",
     "hairColor": {
       "value": "BLACK"

@@ -20,6 +20,13 @@ public interface Controller {
     Map<Character, Boolean> getHumanCharactersLeft();
 
     /**
+     * 
+     * @return la mappa dei personaggi del giocatore umano tra cui l'AI deve
+     *         indovinare.
+     */
+    Map<Character, Boolean> getAICharactersLeft();
+
+    /**
      * @param q
      *            la domanda che si vuole porre all'AI
      */
@@ -51,7 +58,14 @@ public interface Controller {
      * Permette di far iniziare il gioco.
      */
     void startGame();
-    
+
+    /**
+     * Permette al giocatore di provare ad indovinare il personaggio scelto.
+     * dall'AI
+     * 
+     * @param choosen
+     *            Il personaggio che l'umano creda sia scelto dall'AI
+     */
     void tryToGuess(Character choosen);
 
 }
