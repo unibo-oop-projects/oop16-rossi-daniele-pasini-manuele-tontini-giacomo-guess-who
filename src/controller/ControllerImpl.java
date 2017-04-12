@@ -17,6 +17,7 @@ import com.google.gson.GsonBuilder;
 import model.Model;
 import model.ModelImpl;
 import model.NoMoreQuestionAvailableException;
+import model.PendingAIGuessingCharacter;
 import model.Question;
 import model.UserLiedException;
 import view.View;
@@ -30,7 +31,7 @@ import model.Character;
  */
 public class ControllerImpl implements Controller {
 
-    private static final String PACK_PATH = "resources/FirstCharacterPack.json";
+    private static final String PACK_PATH = "resources/json/pack1.json";
     private Model myModel;
     private View myView;
 
@@ -38,7 +39,7 @@ public class ControllerImpl implements Controller {
      * Istanzia le variabili necessarie a svolgere il suo compito.
      */
     public ControllerImpl() {
-        this.myModel = new ModelImpl(getStartingCharacters());
+        this.myModel = new ModelImpl(getStartingCharacters(PACK_PATH));
         this.myView = new ViewImpl(this);
     }
 
@@ -62,6 +63,11 @@ public class ControllerImpl implements Controller {
         this.myModel.humanHasChoosenCharacter(c);
         this.turnManager();
 
+    }
+
+    @Override
+    public void choosePack(final String pack1) {
+        // da fare
     }
 
     @Override
@@ -92,26 +98,6 @@ public class ControllerImpl implements Controller {
         }
     }
 
-    /**
-     * Gestore dei turni, controlla a chi tocca giocare e se qualcuno ha vinto.
-     */
-    private void turnManager() {
-        if (!this.checkWin()) {
-            if (this.myModel.isHumanTurn()) {
-                this.myView.showMessage("E' il tuo turno, puoi porre una domanda oppure provare ad indovinare");
-
-            } else {
-                try {
-                    Question q = this.myModel.getAInextQuestion();
-                    this.myView.showQuestion(q);
-                } catch (NoMoreQuestionAvailableException e) {
-                    e.printStackTrace();
-                }
-            }
-        }
-
-    }
-
     @Override
     public void tryToGuess(final Character choosen) {
         try {
@@ -128,6 +114,28 @@ public class ControllerImpl implements Controller {
     }
 
     /* Utility Methods */
+
+    /**
+     * Gestore dei turni, controlla a chi tocca giocare e se qualcuno ha vinto.
+     */
+    private void turnManager() {
+        if (!this.checkWin()) {
+            if (this.myModel.isHumanTurn()) {
+                this.myView.showMessage("E' il tuo turno, puoi porre una domanda oppure provare ad indovinare");
+
+            } else {
+                try {
+                    Question q = this.myModel.getAInextQuestion();
+                    this.myView.showQuestion(q);
+                } catch (NoMoreQuestionAvailableException e) {
+                    e.printStackTrace();
+                } catch (PendingAIGuessingCharacter e) {
+                    this.myView.showQuestion(this.myModel.getAIcharacterGuess());
+                }
+            }
+        }
+
+    }
 
     /**
      * Controlla se qualcuno ha vinto la partita
@@ -159,9 +167,9 @@ public class ControllerImpl implements Controller {
     /**
      * @return Lista iniziale di tutti i possibili caratteri
      */
-    private List<Character> getStartingCharacters() {
+    private List<Character> getStartingCharacters(String path) {
         Character[] characters;
-        try (BufferedReader reader = new BufferedReader(new FileReader(PACK_PATH))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(path))) {
             Gson gson = new GsonBuilder().create();
             characters = gson.fromJson(reader, Character[].class);
             return Arrays.asList(characters);
@@ -169,6 +177,18 @@ public class ControllerImpl implements Controller {
             ex.printStackTrace();
         }
         return Collections.emptyList();
+    }
+
+    @Override
+    public void aiGuessed(Character c, boolean answer) {
+        try {
+            this.myModel.humanAnswered(c, answer);
+            turnManager();
+        } catch (UserLiedException e) {
+            this.myView.showMessage("Hai mentito!");
+            this.myView.showQuestion(c, answer);
+        }
+
     }
 
 }

@@ -33,12 +33,19 @@ public interface Controller {
     void askQuestion(Question q);
 
     /**
+     * @param c
+     *            a
+     * @param answer
+     *            a
+     */
+    void aiGuessed(Character c, boolean answer);
+
+    /**
      * Setta il personaggio scelto dal giocatore.
      * 
      * @param c
      *            il personaggio scelto dal giocatore tramite GUI
      */
-
     void setHumanCharacter(Character c);
 
     /**
@@ -53,6 +60,12 @@ public interface Controller {
      * @return Le domande che l'utente non ha ancora posto all'AI
      */
     Set<Question> getAvailableQuestions();
+
+    /**
+     * @param pack
+     *            il pacco di personaggi scelto dal giocatore
+     */
+    void choosePack(String pack);
 
     /**
      * Permette di far iniziare il gioco.
