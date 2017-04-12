@@ -137,6 +137,7 @@ public class ModelImpl implements Model {
         }
         if (isHumanTurn()) {
             human.triedToGuess(c, computer.getChoosenCharacter().equals(c));
+            humanTurn ^= true;
             log.write("UMANO: prova ad indovinare: " + c.getName());
         } else {
             throw new IllegalStateException("Non è il turno del giocatore umano");
