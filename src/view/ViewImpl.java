@@ -35,11 +35,11 @@ public class ViewImpl implements View {
     private static final String TITLE = "Guess Who?";
     private static final double UTILITYPAN_WIDTHPROP = 0.24;
     private static final double UTILITYIMG_WIDTHPROP = 0.30;
-    private static final double UTILITYCOMP_HEIGHTPROP = 0.30;
-    private static final double UTILITYSPACE_HEIGHTPROP = 0.075;
+    private static final double UTILITYCOMP_HEIGHTPROP = 0.25;
+    private static final double UTILITYSPACE_HEIGHTPROP = 0.050;
     private static final double LOGO_HEIGHTPROP = 0.15;
     private static final double QUESTIONPAN_WSPACEPROP = 0.05;
-    private static final double QUESTIONPAN_HEIGHTPROP = 0.07;
+    private static final double QUESTIONPAN_HEIGHTPROP = 0.12;
     private static final int GRID_WIDTH = 6;
     private static final int DEFAULT_GRID_HEIGHT = 4;
     private static final String IMAGE_PATH = "resources/images/";
@@ -56,6 +56,7 @@ public class ViewImpl implements View {
     private final JPanel utilityPanel;
     private final Map<CharacterButton, Character> buttonToCharacter;
     private final Map<Character, CharacterButton> characterToButton;
+    private final Map<Character, MyLabel> aiCharacterToLabel;
     private final Map<String, Question> textToQuestion;
     private final MyLabel playerCharcater;
     private final JComboBox<String> questionsCmb;
@@ -84,7 +85,11 @@ public class ViewImpl implements View {
         this.buttonToCharacter = new HashMap<>();
         this.characterToButton = new HashMap<>();
         this.textToQuestion = new HashMap<>();
+        this.aiCharacterToLabel = new HashMap<>();
         this.jbtnAsk = new JButton();
+        this.jbtnAsk.setBorderPainted(false);
+        this.jbtnAsk.setOpaque(false);
+        this.jbtnAsk.setContentAreaFilled(false);
     }
 
     @Override
@@ -107,8 +112,8 @@ public class ViewImpl implements View {
                 new Dimension(utilityPanelImageWidth, (int) (frame.getHeight() * UTILITYCOMP_HEIGHTPROP)));
         playerCharcater.setAlignmentX(Component.CENTER_ALIGNMENT);
         utilityPanel.setLayout(new BoxLayout(utilityPanel, BoxLayout.Y_AXIS));
-        jbtnAsk.setPreferredSize(new Dimension(35, 35));
-        ImageScaler.scaleButtonImage(jbtnAsk, new ImageIcon(IMAGE_PATH+"AskButton.png").getImage());
+        jbtnAsk.setPreferredSize(new Dimension(65, 65));
+        ImageScaler.scaleButtonImage(jbtnAsk, new ImageIcon(IMAGE_PATH + "AskButton.png").getImage());
         controller.getHumanCharactersLeft().keySet().forEach(a -> {
             final CharacterButton btn = new CharacterButton(a.getPic(), new ImageIcon(IMAGE_PATH + "cross.png"),
                     charactersPanel.getPreferredSize(), GRID_WIDTH, DEFAULT_GRID_HEIGHT);
@@ -121,10 +126,10 @@ public class ViewImpl implements View {
                 JButton jb = (JButton) e.getSource();
                 String characterName = buttonToCharacter.get(jb).getName();
                 int res = JOptionPane.showConfirmDialog(frame,
-                        "Pensi che " + characterName + " sia il personaggio dell'avversario?", "titolo",
+                        "Pensi che " + characterName + " sia il personaggio dell'avversario?", "",
                         JOptionPane.YES_NO_OPTION);
                 if (res == 0) {
-                   controller.tryToGuess(buttonToCharacter.get(jb));
+                    controller.tryToGuess(buttonToCharacter.get(jb));
                 }
 
             }
@@ -134,8 +139,9 @@ public class ViewImpl implements View {
             public void actionPerformed(final ActionEvent e) {
                 JButton jb = (JButton) e.getSource();
                 String characterName = buttonToCharacter.get(jb).getName();
+
                 int res = JOptionPane.showConfirmDialog(frame,
-                        "Vuoi utilizzare " + characterName + " come personaggio per la partita?", "titolo",
+                        "Vuoi utilizzare " + characterName + " come personaggio per la partita?", "",
                         JOptionPane.YES_NO_OPTION);
                 if (res == 0) {
                     playerCharcater.addOverlayImage(buttonToCharacter.get(jb).getPic());
@@ -163,9 +169,11 @@ public class ViewImpl implements View {
             textToQuestion.put(a.getText(), a);
         });
 
-        for (int i = 0; i < GRID_WIDTH * getOptimalGridHeight(); i++) {
-            aiCharactersLeft.add(new MyLabel(new ImageIcon(IMAGE_PATH + "AnonymousCharacter.png")));
-        }
+        controller.getAICharactersLeft().entrySet().forEach(a -> {
+            MyLabel tmp = new MyLabel(new ImageIcon(IMAGE_PATH + "AnonymousCharacter.png"));
+            aiCharacterToLabel.put(a.getKey(), tmp);
+            aiCharactersLeft.add(tmp);
+        });
         utilityPanel.add(logo);
         utilityPanel.add(Box.createRigidArea(new Dimension(0, (int) (frame.getHeight() * UTILITYSPACE_HEIGHTPROP))));
         utilityPanel.add(playerCharcater);
@@ -193,7 +201,6 @@ public class ViewImpl implements View {
         lblMessage.setHorizontalTextPosition(JLabel.CENTER);
         lblMessage.setVerticalTextPosition(JLabel.TOP);
         jdMessage.setDefaultCloseOperation(JDialog.DO_NOTHING_ON_CLOSE);
-        jdMessage.setTitle("Titolo");
         jdMessage.setLocation((frame.getWidth() - jdMessage.getWidth()) / 2,
                 (frame.getHeight() - jdMessage.getHeight()) / 2);
         jbClose.addActionListener(e -> {
@@ -210,10 +217,24 @@ public class ViewImpl implements View {
 
     @Override
     public void showQuestion(final Question question) {
-        int res = JOptionPane.showConfirmDialog(frame, question.getText(), "titolo", JOptionPane.YES_NO_OPTION);
+        int res;
+        do {
+            res = JOptionPane.showConfirmDialog(frame, question.getText(), "", JOptionPane.YES_NO_OPTION);
+        } while (res == -1);
         boolean response = res == 0 ? true : false;
         controller.humanAnswered(question, response);
 
+    }
+
+    @Override
+    public void showQuestion(final Character character) {
+        int res;
+        String question = character.getName() + " è il tuo personaggio?";
+        do {
+            res = JOptionPane.showConfirmDialog(frame, question, "", JOptionPane.YES_NO_OPTION);
+        } while (res == -1);
+        boolean response = res == 0 ? true : false;
+        controller.aiGuessed(character, response);
     }
 
     @Override
@@ -234,11 +255,13 @@ public class ViewImpl implements View {
 
     @Override
     public void rePaintAiCharacters() {
-        controller.getHumanCharactersLeft().entrySet().forEach(x -> {
+        controller.getAICharactersLeft().entrySet().forEach(x -> {
             if (!x.getValue()) {
-                System.out.println("da completare");
+                aiCharacterToLabel.get(x.getKey()).addOverlayImage(new ImageIcon(IMAGE_PATH + "cross.png"));
             }
         });
+        frame.getMainPanel().revalidate();
+        frame.getMainPanel().repaint();
     }
 
     private int getOptimalGridHeight() {

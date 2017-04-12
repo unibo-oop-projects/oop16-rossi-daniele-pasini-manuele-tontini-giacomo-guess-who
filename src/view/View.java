@@ -2,6 +2,7 @@ package view;
 
 import javax.swing.ImageIcon;
 
+import model.Character;
 import model.Question;
 
 /**
@@ -44,6 +45,14 @@ public interface View {
     void showQuestion(Question question);
 
     /**
+     * Mostra il tentativo di indovinare dell'avversario.
+     * 
+     * @param character
+     *            il personaggio che l'avversario ha scelto
+     */
+    void showQuestion(Character character);
+
+    /**
      * Ridisegna la lista dei personaggi rimasti al giocatore,barrando con una x
      * i personaggi eliminati.
      */
@@ -54,5 +63,6 @@ public interface View {
      * personaggi eliminati.
      */
     void rePaintAiCharacters();
+
 
 }
