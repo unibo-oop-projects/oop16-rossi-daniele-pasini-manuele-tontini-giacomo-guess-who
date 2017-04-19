@@ -5,6 +5,7 @@ import java.util.Optional;
 import javax.swing.ImageIcon;
 
 import utilities.Colors;
+import utilities.ResourceLoader;
 
 /**
  * Rappresenta i vari personaggi del gioco.
@@ -165,7 +166,7 @@ public class Character {
      * @return l'immagine che rappresenta il personaggio.
      */
     public ImageIcon getPic() {
-        return new ImageIcon(this.picPath);
+        return new ImageIcon(ResourceLoader.loadImage(picPath));
     }
 
     /* (non-Javadoc)
