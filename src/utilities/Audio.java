@@ -8,7 +8,7 @@ import javax.sound.sampled.AudioSystem;
 /***/
 public final class Audio {
 
-    static final String DEFAULT_PATH = "resources/audio/";
+    static final String DEFAULT_PATH = "/audio/";
 
     private Audio() {
 
@@ -22,7 +22,7 @@ public final class Audio {
         private final File file;
 
         Song(final String path) {
-            this.file = new File(DEFAULT_PATH + path);
+            this.file = new File(ResourceLoader.load(DEFAULT_PATH + path));
         }
 
         /**
