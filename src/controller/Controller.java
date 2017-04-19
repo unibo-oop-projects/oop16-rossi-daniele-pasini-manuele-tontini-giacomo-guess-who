@@ -1,5 +1,6 @@
 package controller;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -18,6 +19,13 @@ public interface Controller {
      *         quello dell'avversario.
      */
     Map<Character, Boolean> getHumanCharactersLeft();
+
+    /**
+     * 
+     * @param s
+     *            choosen pack to be loaded
+     */
+    void loadPack(String s);
 
     /**
      * 
@@ -66,6 +74,12 @@ public interface Controller {
      *            il pacco di personaggi scelto dal giocatore
      */
     void choosePack(String pack);
+    
+    /**
+     * 
+     * @return All possible packages to be choosen
+     */
+    List<String> getPackList();
 
     /**
      * Permette di far iniziare il gioco.
