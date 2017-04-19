@@ -1,10 +1,12 @@
 package controller;
 
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -20,6 +22,7 @@ import model.NoMoreQuestionAvailableException;
 import model.PendingAIGuessingCharacter;
 import model.Question;
 import model.UserLiedException;
+import view.MainView;
 import view.View;
 import view.ViewImpl;
 import model.AttemptException;
@@ -31,7 +34,7 @@ import model.Character;
  */
 public class ControllerImpl implements Controller {
 
-    private static final String PACK_PATH = "resources/json/pack1.json";
+    private static final String PACK_PATH = "resources/json/";
     private Model myModel;
     private View myView;
 
@@ -39,8 +42,7 @@ public class ControllerImpl implements Controller {
      * Istanzia le variabili necessarie a svolgere il suo compito.
      */
     public ControllerImpl() {
-        this.myModel = new ModelImpl(getStartingCharacters(PACK_PATH));
-        this.myView = new ViewImpl(this);
+        new MainView(this);
     }
 
     @Override
@@ -63,11 +65,6 @@ public class ControllerImpl implements Controller {
         this.myModel.humanHasChoosenCharacter(c);
         this.turnManager();
 
-    }
-
-    @Override
-    public void choosePack(final String pack1) {
-        // da fare
     }
 
     @Override
@@ -106,7 +103,7 @@ public class ControllerImpl implements Controller {
         } catch (AttemptException e) {
             this.myView.showMessage("Non hai piu' tentativi!");
         }
-        //test
+        // test
         this.turnManager();
     }
 
@@ -120,6 +117,13 @@ public class ControllerImpl implements Controller {
             this.myView.showQuestion(c);
         }
 
+    }
+
+    @Override
+    public void loadPack(final String s) {
+        this.myModel = new ModelImpl(this.getStartingCharacters(PACK_PATH + s));
+        myView = new ViewImpl(this);
+        this.startGame();
     }
 
     @Override
@@ -149,6 +153,20 @@ public class ControllerImpl implements Controller {
             }
         }
 
+    }
+
+    @Override
+    public List<String> getPackList() {
+        File[] packs = new File(PACK_PATH).listFiles();
+        List<String> packList = new LinkedList<String>();
+        if (packs != null) {
+            for (File f : packs) {
+                if (f.isFile()) {
+                    packList.add(f.getName());
+                }
+            }
+        }
+        return packList;
     }
 
     /**

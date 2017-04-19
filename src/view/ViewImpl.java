@@ -20,6 +20,9 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
+import javax.swing.UIManager.LookAndFeelInfo;
 import javax.swing.border.EmptyBorder;
 
 import controller.Controller;
@@ -40,6 +43,7 @@ public class ViewImpl implements View {
     private static final double LOGO_HEIGHTPROP = 0.15;
     private static final double QUESTIONPAN_WSPACEPROP = 0.05;
     private static final double QUESTIONPAN_HEIGHTPROP = 0.12;
+    private static final int BTN_DIM = 65;
     private static final int GRID_WIDTH = 6;
     private static final int DEFAULT_GRID_HEIGHT = 4;
     private static final String IMAGE_PATH = "resources/images/";
@@ -90,6 +94,15 @@ public class ViewImpl implements View {
         this.jbtnAsk.setBorderPainted(false);
         this.jbtnAsk.setOpaque(false);
         this.jbtnAsk.setContentAreaFilled(false);
+        try {
+            for (LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (Exception e) {
+        }
     }
 
     @Override
@@ -112,7 +125,7 @@ public class ViewImpl implements View {
                 new Dimension(utilityPanelImageWidth, (int) (frame.getHeight() * UTILITYCOMP_HEIGHTPROP)));
         playerCharcater.setAlignmentX(Component.CENTER_ALIGNMENT);
         utilityPanel.setLayout(new BoxLayout(utilityPanel, BoxLayout.Y_AXIS));
-        jbtnAsk.setPreferredSize(new Dimension(65, 65));
+        jbtnAsk.setPreferredSize(new Dimension(BTN_DIM, BTN_DIM));
         ImageScaler.scaleButtonImage(jbtnAsk, new ImageIcon(IMAGE_PATH + "AskButton.png").getImage());
         controller.getHumanCharactersLeft().keySet().forEach(a -> {
             final CharacterButton btn = new CharacterButton(a.getPic(), new ImageIcon(IMAGE_PATH + "cross.png"),
@@ -153,6 +166,7 @@ public class ViewImpl implements View {
                     questionsPanel.add(jbtnAsk);
                     frame.getMainPanel().revalidate();
                     frame.getMainPanel().repaint();
+                    SwingUtilities.updateComponentTreeUI(questionsPanel);
                     controller.setHumanCharacter(buttonToCharacter.get(jb));
                 }
             }
@@ -223,6 +237,7 @@ public class ViewImpl implements View {
         } while (res == -1);
         boolean response = res == 0 ? true : false;
         controller.humanAnswered(question, response);
+        rePaintAiCharacters();
 
     }
 
@@ -235,15 +250,17 @@ public class ViewImpl implements View {
         } while (res == -1);
         boolean response = res == 0 ? true : false;
         controller.aiGuessed(character, response);
+        rePaintAiCharacters();
     }
 
     @Override
     public void showMessage(final String message) {
         JOptionPane.showMessageDialog(frame, message);
-    }
+        rePaintHumanCharacters();
+        }
 
-    @Override
-    public void rePaintHumanCharacters() {
+   // @Override
+    private void rePaintHumanCharacters() {
         controller.getHumanCharactersLeft().entrySet().forEach(x -> {
             if (!x.getValue()) {
                 characterToButton.get(x.getKey()).addOverlayImage();
@@ -253,8 +270,8 @@ public class ViewImpl implements View {
         frame.getMainPanel().repaint();
     }
 
-    @Override
-    public void rePaintAiCharacters() {
+   // @Override
+    private void rePaintAiCharacters() {
         controller.getAICharactersLeft().entrySet().forEach(x -> {
             if (!x.getValue()) {
                 aiCharacterToLabel.get(x.getKey()).addOverlayImage(new ImageIcon(IMAGE_PATH + "cross.png"));
