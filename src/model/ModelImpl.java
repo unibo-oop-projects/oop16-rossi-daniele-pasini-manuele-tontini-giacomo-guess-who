@@ -85,7 +85,41 @@ public class ModelImpl implements Model {
         return computer.getCharacters().entrySet().stream().filter(x -> x.getValue()).count() == 1;
     }
 
+    // SETTER
+
+    @Override
+    public void humanHasChoosenCharacter(final Character c) {
+        if (!gameStarted) {
+            human.setChoosenCharacter(c);
+            gameStarted = true;
+            log.write("Umano ha scelto " + c.getName());
+            log.write("Computer ha scelto " + computer.getChoosenCharacter().getName());
+            log.write("Inizia la partita");
+        } else {
+            throw new IllegalStateException(
+                    "Non è possibile impostare il personaggio una volta che il gioco è iniziato");
+        }
+    }
+
     // AI INTERACTION
+
+    @Override
+    public void humanTryToGuess(final Character c) throws AttemptException {
+        if (!gameStarted) {
+            throw new IllegalStateException("Gioco non iniziato");
+        } else if (!isHumanTurn()) {
+            throw new IllegalStateException("Non è il turno del giocatore umano");
+        } else if (human.getAttemptLeft() <= 0) {
+            throw new AttemptException();
+        }
+
+        boolean answer = computer.getChoosenCharacter().equals(c);
+        human.triedToGuess(c, answer);
+        humanTurn ^= true;
+        log.write("UMANO: prova ad indovinare: " + c.getName());
+        log.write("COMPUTER: " + answer);
+        log.write("STATUS" + (this.isHumanTurn() ? "turno umano" : "turno computer"));
+    }
 
     @Override
     public boolean askToAI(final Question q) {
@@ -139,38 +173,6 @@ public class ModelImpl implements Model {
             log.write("UMANO: " + answer);
             log.write("STATUS" + (this.isHumanTurn() ? "turno umano" : "turno computer"));
         }
-    }
-
-    @Override
-    public void humanHasChoosenCharacter(final Character c) {
-        if (!gameStarted) {
-            human.setChoosenCharacter(c);
-            gameStarted = true;
-            log.write("Umano ha scelto " + c.getName());
-            log.write("Computer ha scelto " + computer.getChoosenCharacter().getName());
-            log.write("Inizia la partita");
-        } else {
-            throw new IllegalStateException(
-                    "Non è possibile impostare il personaggio una volta che il gioco è iniziato");
-        }
-    }
-
-    @Override
-    public void humanTryToGuess(final Character c) throws AttemptException {
-        if (!gameStarted) {
-            throw new IllegalStateException("Gioco non iniziato");
-        } else if (!isHumanTurn()) {
-            throw new IllegalStateException("Non è il turno del giocatore umano");
-        } else if (human.getAttemptLeft() <= 0) {
-            throw new AttemptException();
-        }
-
-        boolean answer = computer.getChoosenCharacter().equals(c);
-        human.triedToGuess(c, answer);
-        humanTurn ^= true;
-        log.write("UMANO: prova ad indovinare: " + c.getName());
-        log.write("COMPUTER: " + answer);
-        log.write("STATUS" + (this.isHumanTurn() ? "turno umano" : "turno computer"));
     }
 
     @Override
