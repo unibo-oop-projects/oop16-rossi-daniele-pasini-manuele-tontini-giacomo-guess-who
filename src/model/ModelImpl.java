@@ -1,11 +1,11 @@
 package model;
 
-import java.security.SecureRandom;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Random;
 import java.util.Set;
 
 import model.Character.Dress;
@@ -32,7 +32,8 @@ public class ModelImpl implements Model {
      */
     public ModelImpl(final List<Character> characters) {
         super();
-        this.humanTurn = new SecureRandom().nextBoolean();
+        final Random r = new Random();
+        this.humanTurn = r.nextBoolean();
         final Set<Question> questions = initializeAnswers();
         this.human = new Human(characters, questions);
         this.computer = new AI(characters, questions);
@@ -136,7 +137,7 @@ public class ModelImpl implements Model {
             humanTurn ^= true;
             log.write("COMPUTER: " + q.getText());
             log.write("UMANO: " + answer);
-            log.write(this.isHumanTurn() ? "turno umano" : "turno computer");
+            log.write("STATUS" + (this.isHumanTurn() ? "turno umano" : "turno computer"));
         }
     }
 
@@ -164,9 +165,12 @@ public class ModelImpl implements Model {
             throw new AttemptException();
         }
 
-        human.triedToGuess(c, computer.getChoosenCharacter().equals(c));
+        boolean answer = computer.getChoosenCharacter().equals(c);
+        human.triedToGuess(c, answer);
         humanTurn ^= true;
         log.write("UMANO: prova ad indovinare: " + c.getName());
+        log.write("COMPUTER: " + answer);
+        log.write("STATUS" + (this.isHumanTurn() ? "turno umano" : "turno computer"));
     }
 
     @Override
@@ -185,6 +189,8 @@ public class ModelImpl implements Model {
                computer.triedToGuess(c, answerCheck);
                humanTurn ^= true;
                log.write("COMPUTER: prova ad indovinare: " + c.getName());
+               log.write("UMANO: " + answer);
+               log.write("STATUS" + (this.isHumanTurn() ? "turno umano" : "turno computer"));
         }
     }
 

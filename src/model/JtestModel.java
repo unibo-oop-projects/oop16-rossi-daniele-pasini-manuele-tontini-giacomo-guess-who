@@ -53,9 +53,10 @@ public class JtestModel {
     /**
      * 
      * @throws NoMoreQuestionAvailableException 
+     * @throws PendingAIGuessingCharacter 
      */
     @Test (expected = IllegalStateException.class)
-    public void testNotHumanTurnException() throws NoMoreQuestionAvailableException {
+    public void testNotHumanTurnException() throws NoMoreQuestionAvailableException, PendingAIGuessingCharacter {
         if (!model.isHumanTurn()) {
             model.askToAI(null);
         } else {
