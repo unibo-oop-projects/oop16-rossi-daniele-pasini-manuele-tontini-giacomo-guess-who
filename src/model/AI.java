@@ -14,6 +14,8 @@ import java.util.stream.Collectors;
  */
 public class AI extends Player {
 
+    private static final int GUESS_LOWER_THRESHOLD = 5;
+
     private Optional<Character> pendingCharacter;
 
     /**
@@ -44,8 +46,10 @@ public class AI extends Player {
                                                                              .filter(x-> x.getValue()).map(x-> x.getKey())
                                                                              .collect(Collectors.toSet());
 
-        if (getAttemptLeft() >= 0) {
-            pendingCharacter = Optional.of((Character) charactersLeft.toArray()[0]);
+        final Random r = new Random();
+
+        if (pendingCharacter.isPresent() || getAttemptLeft() >= 0 && charactersLeft.size() < AI.GUESS_LOWER_THRESHOLD && r.nextBoolean()) {
+            chooseGuessCharacter(charactersLeft);
             throw new PendingAIGuessingCharacter();
         }
 
@@ -66,6 +70,14 @@ public class AI extends Player {
      * @return se c'è, il personaggio che l'ai pensa sia quello dell'avversario
      */
     public Optional<Character> getAIpendingGuess() {
-        return this.pendingCharacter;
+        final Optional<Character> c = pendingCharacter;
+        pendingCharacter = Optional.empty();
+        return c;
+    }
+
+    private void chooseGuessCharacter(final Set<Character> set) {
+        if (!pendingCharacter.isPresent()) {
+            pendingCharacter = Optional.of((Character) set.toArray()[set.size() -  1]);
+        }
     }
 }
