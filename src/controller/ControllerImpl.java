@@ -22,6 +22,7 @@ import model.NoMoreQuestionAvailableException;
 import model.PendingAIGuessingCharacter;
 import model.Question;
 import model.UserLiedException;
+import view.MainView;
 import view.View;
 import view.ViewImpl;
 import model.AttemptException;
@@ -41,7 +42,7 @@ public class ControllerImpl implements Controller {
      * Istanzia le variabili necessarie a svolgere il suo compito.
      */
     public ControllerImpl() {
-        this.myView = new MainView(this);
+        new MainView(this);
     }
 
     @Override
@@ -64,11 +65,6 @@ public class ControllerImpl implements Controller {
         this.myModel.humanHasChoosenCharacter(c);
         this.turnManager();
 
-    }
-
-    @Override
-    public void choosePack(final String pack1) {
-        // da fare
     }
 
     @Override
@@ -125,7 +121,9 @@ public class ControllerImpl implements Controller {
 
     @Override
     public void loadPack(final String s) {
-        this.myModel = new ModelImpl(this.getStartingCharacters(PACK_PATH+s));
+        this.myModel = new ModelImpl(this.getStartingCharacters(PACK_PATH + s));
+        myView = new ViewImpl(this);
+        this.startGame();
     }
 
     @Override

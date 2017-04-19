@@ -70,12 +70,6 @@ public interface Controller {
     Set<Question> getAvailableQuestions();
 
     /**
-     * @param pack
-     *            il pacco di personaggi scelto dal giocatore
-     */
-    void choosePack(String pack);
-    
-    /**
      * 
      * @return All possible packages to be choosen
      */
