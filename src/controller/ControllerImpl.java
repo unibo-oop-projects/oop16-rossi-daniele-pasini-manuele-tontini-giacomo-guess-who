@@ -106,7 +106,7 @@ public class ControllerImpl implements Controller {
         } catch (AttemptException e) {
             this.myView.showMessage("Non hai piu' tentativi!");
         }
-
+        //test
         this.turnManager();
     }
 
