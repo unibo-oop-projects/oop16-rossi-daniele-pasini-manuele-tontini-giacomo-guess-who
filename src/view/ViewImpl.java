@@ -30,6 +30,7 @@ import javax.swing.border.EmptyBorder;
 import controller.Controller;
 import model.Character;
 import model.Question;
+import utilities.ResourceLoader;
 
 /**
  * Definisce i metodi per mostrare gli stati del gioco ed interagire con
@@ -48,7 +49,7 @@ public class ViewImpl implements View {
     private static final int BTN_DIM = 65;
     private static final int GRID_WIDTH = 6;
     private static final int DEFAULT_GRID_HEIGHT = 4;
-    private static final String IMAGE_PATH = "resources/images/";
+    private static final String IMAGE_PATH = "/images/";
     private static final int BL_RGAP = 20;
     private static final int BL_LGAP = 16;
     private static final int GRID_HGAP = 4;
@@ -79,14 +80,14 @@ public class ViewImpl implements View {
      */
     public ViewImpl(final Controller observer) {
         this.controller = observer;
-        this.frame = new MyFrame(TITLE, new BorderLayout());
+        this.frame = new MyFrame(TITLE,new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH+"Background.png")),new BorderLayout());
         this.charactersPanel = new JPanel(new GridLayout(getOptimalGridHeight(), GRID_WIDTH, GRID_HGAP, GRID_VGAP));
         this.questionsPanel = new JPanel(new GridBagLayout());
         this.utilityPanel = new JPanel();
         utilityPanel.setBorder(new EmptyBorder(0, BL_LGAP, 0, BL_RGAP));
-        this.playerCharcater = new MyLabel(new ImageIcon(IMAGE_PATH + "charactersBackground.png"));
+        this.playerCharcater = new MyLabel(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "charactersBackground.png")));
         this.questionsCmb = new JComboBox<>();
-        this.logo = new MyLabel(new ImageIcon(IMAGE_PATH + "logo.png"));
+        this.logo = new MyLabel(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "logo.png")));
         this.gridContainer = new JScrollPane(charactersPanel);
         this.aiCharactersLeft = new JPanel(new GridLayout(getOptimalGridHeight(), GRID_WIDTH));
         this.buttonToCharacter = new HashMap<>();
@@ -188,7 +189,7 @@ public class ViewImpl implements View {
         });
 
         controller.getAICharactersLeft().entrySet().forEach(a -> {
-            MyLabel tmp = new MyLabel(new ImageIcon(IMAGE_PATH + "AnonymousCharacter.png"));
+            MyLabel tmp = new MyLabel(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AnonymousCharacter.png")));
             aiCharacterToLabel.put(a.getKey(), tmp);
             aiCharactersLeft.add(tmp);
         });
@@ -197,6 +198,11 @@ public class ViewImpl implements View {
         utilityPanel.add(playerCharcater);
         utilityPanel.add(Box.createRigidArea(new Dimension(0, (int) (frame.getHeight() * UTILITYSPACE_HEIGHTPROP))));
         utilityPanel.add(aiCharactersLeft);
+        utilityPanel.setOpaque(false);
+        questionsPanel.setOpaque(false);
+        charactersPanel.setOpaque(false);
+        gridContainer.setOpaque(false);
+        aiCharactersLeft.setOpaque(false);
         frame.getMainPanel().add(gridContainer, BorderLayout.CENTER);
         frame.getMainPanel().add(utilityPanel, BorderLayout.EAST);
         frame.getMainPanel().add(questionsPanel, BorderLayout.SOUTH);
@@ -279,7 +285,7 @@ public class ViewImpl implements View {
     private void rePaintAiCharacters() {
         controller.getAICharactersLeft().entrySet().forEach(x -> {
             if (!x.getValue()) {
-                aiCharacterToLabel.get(x.getKey()).addOverlayImage(new ImageIcon(IMAGE_PATH + "cross.png"));
+                aiCharacterToLabel.get(x.getKey()).addOverlayImage(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "cross.png")));
             }
         });
         frame.getMainPanel().revalidate();

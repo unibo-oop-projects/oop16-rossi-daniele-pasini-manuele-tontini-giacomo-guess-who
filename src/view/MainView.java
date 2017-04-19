@@ -2,19 +2,24 @@ package view;
 
 import java.awt.BorderLayout;
 import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.GraphicsEnvironment;
 import java.awt.Rectangle;
 
+import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import controller.Controller;
+import utilities.ResourceLoader;
 
 /***/
 public class MainView {
     private static final String TITLE = "Guess Who?";
+    private static final int VGAP=35;
     private final MyFrame frame;
     private final JPanel contentPane;
     private final MyLabel logo;
@@ -28,10 +33,12 @@ public class MainView {
      * @return
      */
     public MainView(final Controller observer) {
-        frame = new MyFrame(TITLE, new BorderLayout());
-        logo = new MyLabel(new ImageIcon("resources/images/logo.png"));
-        logo.setAlignmentX(Component.CENTER_ALIGNMENT);
+        frame = new MyFrame(TITLE,new ImageIcon(ResourceLoader.loadImage("/images/Background.png")), new BorderLayout());
+        JOptionPane.showMessageDialog(frame,ResourceLoader.class.getResource("/images/Background.png").getPath());
+        logo = new MyLabel(new ImageIcon(ResourceLoader.loadImage("/images/logo.png")));
         btn = new JButton("Avvia");
+        logo.setAlignmentX(Component.CENTER_ALIGNMENT);
+        btn.setAlignmentX(Component.CENTER_ALIGNMENT);
         this.screen = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
         cmbSelectPack = new JComboBox<>();
         contentPane = new JPanel();
@@ -44,8 +51,11 @@ public class MainView {
             frame.dispose();
         });
         contentPane.add(logo);
+        contentPane.add(Box.createRigidArea(new Dimension(0, VGAP)));
         contentPane.add(cmbSelectPack);
+        contentPane.add(Box.createRigidArea(new Dimension(0, VGAP)));
         contentPane.add(btn);
+        contentPane.add(Box.createRigidArea(new Dimension(0, VGAP)));
         frame.getMainPanel().add(contentPane, BorderLayout.CENTER);
         frame.pack();
         frame.setLocation((int) (screen.width - frame.getWidth()) / 2, (int) (screen.height - frame.getHeight()) / 2);
