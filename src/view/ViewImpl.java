@@ -3,8 +3,10 @@ package view;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.GraphicsEnvironment;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
+import java.awt.Rectangle;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.HashMap;
@@ -69,6 +71,7 @@ public class ViewImpl implements View {
     private final Controller controller;
     private final JButton jbtnAsk;
     private final JPanel aiCharactersLeft;
+    private final Rectangle screen;
 
     /**
      * @param observer
@@ -94,6 +97,7 @@ public class ViewImpl implements View {
         this.jbtnAsk.setBorderPainted(false);
         this.jbtnAsk.setOpaque(false);
         this.jbtnAsk.setContentAreaFilled(false);
+        this.screen = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
         try {
             for (LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
@@ -197,6 +201,7 @@ public class ViewImpl implements View {
         frame.getMainPanel().add(utilityPanel, BorderLayout.EAST);
         frame.getMainPanel().add(questionsPanel, BorderLayout.SOUTH);
         frame.pack();
+        frame.setLocation((int) (screen.width - frame.getWidth()) / 2, (int) (screen.height - frame.getHeight()) / 2);
         frame.setVisible(true);
     }
 
@@ -257,9 +262,9 @@ public class ViewImpl implements View {
     public void showMessage(final String message) {
         JOptionPane.showMessageDialog(frame, message);
         rePaintHumanCharacters();
-        }
+    }
 
-   // @Override
+    // @Override
     private void rePaintHumanCharacters() {
         controller.getHumanCharactersLeft().entrySet().forEach(x -> {
             if (!x.getValue()) {
@@ -270,7 +275,7 @@ public class ViewImpl implements View {
         frame.getMainPanel().repaint();
     }
 
-   // @Override
+    // @Override
     private void rePaintAiCharacters() {
         controller.getAICharactersLeft().entrySet().forEach(x -> {
             if (!x.getValue()) {

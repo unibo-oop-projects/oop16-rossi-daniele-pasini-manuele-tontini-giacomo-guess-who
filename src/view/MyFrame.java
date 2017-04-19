@@ -18,6 +18,8 @@ public class MyFrame extends JFrame {
     private static final double X_PROPORTION = 0.8;
     private static final double Y_PROPORTION = 0.9;
 
+    private final Rectangle screen;
+
     /**
      * @param title
      *            è il titolo della finestra
@@ -26,12 +28,11 @@ public class MyFrame extends JFrame {
      */
     public MyFrame(final String title, final LayoutManager lm) {
         super(title);
-        final Rectangle screen = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
+        screen = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
         final Dimension d = new Dimension((int) (screen.width * X_PROPORTION), (int) (screen.height * Y_PROPORTION));
         this.setResizable(false);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setSize(d);
-        this.setLocation((int) (screen.width - this.getWidth()) / 2, (int) (screen.height - this.getHeight()) / 2);
         this.getContentPane().add(new JPanel(lm));
     }
 
@@ -41,5 +42,4 @@ public class MyFrame extends JFrame {
     public JPanel getMainPanel() {
         return (JPanel) this.getContentPane().getComponent(0);
     }
-
 }
