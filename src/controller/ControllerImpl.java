@@ -35,6 +35,7 @@ import model.Character;
 public class ControllerImpl implements Controller {
 
     private static final String PACK_PATH = "resources/json/";
+    private static final int EXT = 5;
     private Model myModel;
     private View myView;
 
@@ -121,7 +122,7 @@ public class ControllerImpl implements Controller {
 
     @Override
     public void loadPack(final String s) {
-        this.myModel = new ModelImpl(this.getStartingCharacters(PACK_PATH + s));
+        this.myModel = new ModelImpl(this.getStartingCharacters(PACK_PATH + s + ".json"));
         myView = new ViewImpl(this);
         this.startGame();
     }
@@ -162,7 +163,7 @@ public class ControllerImpl implements Controller {
         if (packs != null) {
             for (File f : packs) {
                 if (f.isFile()) {
-                    packList.add(f.getName());
+                    packList.add(f.getName().substring(0, f.getName().length() - EXT));
                 }
             }
         }
