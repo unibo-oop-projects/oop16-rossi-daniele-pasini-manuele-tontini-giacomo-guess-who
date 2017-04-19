@@ -86,12 +86,14 @@ public class ModelImpl implements Model {
 
     @Override
     public boolean humanWon() {
-        return human.getCharacters().entrySet().stream().filter(x -> x.getValue()).count() == 1;
+        gameStarted = (human.getCharacters().entrySet().stream().filter(x -> x.getValue()).count() == 1) ^ true;
+        return gameStarted ^ true;
     }
 
     @Override
     public boolean aiWon() {
-        return computer.getCharacters().entrySet().stream().filter(x -> x.getValue()).count() == 1;
+        gameStarted = (computer.getCharacters().entrySet().stream().filter(x -> x.getValue()).count() == 1) ^ true;
+        return gameStarted ^ true;
     }
 
     // SETTER
@@ -132,7 +134,9 @@ public class ModelImpl implements Model {
 
     @Override
     public boolean askToAI(final Question q) {
-        if (!isHumanTurn()) {
+        if (!gameStarted) {
+            throw new IllegalStateException("Gioco non iniziato");
+        } else if (!isHumanTurn()) {
             throw new IllegalStateException("Non è il turno del giocatore umano");
         }
         boolean answer = computer.answerQuestion(q);
@@ -166,8 +170,7 @@ public class ModelImpl implements Model {
     public void humanAnswered(final Question q, final boolean answer) throws UserLiedException {
         if (!gameStarted) {
             throw new IllegalStateException("Gioco non iniziato");
-        }
-        if (isHumanTurn()) {
+        } else if (isHumanTurn()) {
             throw new IllegalStateException("Non è il turno del giocatore umano");
         }
 
