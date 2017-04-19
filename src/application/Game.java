@@ -2,7 +2,9 @@ package application;
 
 import controller.ControllerImpl;
 
-/***/
+/**
+ * 
+ **/
 public final class Game {
 
     private Game() {
@@ -10,7 +12,7 @@ public final class Game {
 
     /**
      * @param args
-     *            .
+     *            . .
      */
     public static void main(final String[] args) {
         new ControllerImpl();

@@ -29,7 +29,7 @@ import model.AttemptException;
 import model.Character;
 
 /**
- * Gestisce l'interfacciamento tra Model e View.
+ * This class manages the game and interactions between model and view.
  *
  */
 public class ControllerImpl implements Controller {
@@ -40,7 +40,7 @@ public class ControllerImpl implements Controller {
     private View myView;
 
     /**
-     * Istanzia le variabili necessarie a svolgere il suo compito.
+     * Launches a new window where the player can choose his favourite pack.
      */
     public ControllerImpl() {
         new MainView(this);
@@ -71,19 +71,19 @@ public class ControllerImpl implements Controller {
     @Override
     public void askQuestion(final Question q) {
         if (this.myModel.askToAI(q)) {
-            this.myView.showMessage(q.getText() + "SI");
+            this.myView.showMessage(q.getText() + " SI");
         } else {
-            this.myView.showMessage(q.getText() + "NO");
+            this.myView.showMessage(q.getText() + " NO");
         }
         this.turnManager();
     }
 
-    /**
-     * @param question
-     *            La domanda a cui il giocatore umano deve rispondere.
-     * @param answer
-     *            la risposta data dall'umano.
-     */
+    @Override
+    public void newGame() {
+        new MainView(this);
+    }
+
+    @Override
     public void humanAnswered(final Question question, final boolean answer) {
         try {
             this.myModel.humanAnswered(question, answer);
@@ -92,6 +92,21 @@ public class ControllerImpl implements Controller {
             this.myView.showMessage("Hai mentito!");
             this.myView.showQuestion(question);
         }
+        this.turnManager();
+    }
+
+    @Override
+    public List<String> getPackList() {
+        File[] packs = new File(PACK_PATH).listFiles();
+        List<String> packList = new LinkedList<String>();
+        if (packs != null) {
+            for (File f : packs) {
+                if (f.isFile()) {
+                    packList.add(f.getName().substring(0, f.getName().length() - EXT));
+                }
+            }
+        }
+        return packList;
     }
 
     @Override
@@ -99,12 +114,11 @@ public class ControllerImpl implements Controller {
         try {
             this.myModel.humanTryToGuess(choosen);
             if (!myModel.humanWon()) {
-                myView.showMessage("Peccato, il personaggio dell'avversario non è " + choosen.getName());
+                myView.showMessage("Peccato, il personaggio dell'avversario non e' " + choosen.getName());
             }
         } catch (AttemptException e) {
             this.myView.showMessage("Non hai piu' tentativi!");
         }
-        // test
         this.turnManager();
     }
 
@@ -135,7 +149,8 @@ public class ControllerImpl implements Controller {
     /* Utility Methods */
 
     /**
-     * Gestore dei turni, controlla a chi tocca giocare e se qualcuno ha vinto.
+     * Turn's handler, understand whose turn is and lets him play. Basically the
+     * heart of this class.
      */
     private void turnManager() {
         if (!this.checkWin()) {
@@ -153,36 +168,23 @@ public class ControllerImpl implements Controller {
                 }
             }
         }
-
-    }
-
-    @Override
-    public List<String> getPackList() {
-        File[] packs = new File(PACK_PATH).listFiles();
-        List<String> packList = new LinkedList<String>();
-        if (packs != null) {
-            for (File f : packs) {
-                if (f.isFile()) {
-                    packList.add(f.getName().substring(0, f.getName().length() - EXT));
-                }
-            }
-        }
-        return packList;
     }
 
     /**
-     * Controlla se qualcuno ha vinto la partita
+     * Checks if someone won the game
      * 
-     * @return true se ha vinto qualcuno, false altrimenti
+     * @return true if someone won, false otherwise
      */
 
     private boolean checkWin() {
         if (this.myModel.humanWon()) {
-            this.myView.showWinMessage("<html> Hai vinto!<br></br> Il personaggio dell'avversario era:</html>",
+            this.myView.showWinMessage(
+                    "<html> Hai vinto!<br></br> Il personaggio dell'avversario era:| Vuoi iniziare una nuova partita?</html>",
                     getAIPic());
             return true;
         } else if (this.myModel.aiWon()) {
-            this.myView.showWinMessage("<html>Hai perso...<br></br> Il personaggio dell'avversario era:</html>",
+            this.myView.showWinMessage(
+                    "<html>Hai perso...<br></br> Il personaggio dell'avversario era:| Vuoi iniziare una nuova partita?</html>",
                     getAIPic());
             return true;
         }
@@ -191,15 +193,19 @@ public class ControllerImpl implements Controller {
 
     /**
      * 
-     * @return l'immagine del personaggio scelto dal computer
+     * @return the image of AI's choosen character to be shown when someone wins
+     *         the game
      */
     private ImageIcon getAIPic() {
         return this.myModel.getAIchoosenCharacter().getPic();
     }
 
     /**
-     * @return Lista iniziale di tutti i possibili caratteri
+     * Loads a list of characters from a json specified by the player.
+     * 
+     * @return List of characters
      */
+
     private List<Character> getStartingCharacters(final String path) {
         Character[] characters;
         try (BufferedReader reader = new BufferedReader(new FileReader(path))) {
