@@ -8,84 +8,92 @@ import model.Character;
 import model.Question;
 
 /**
- * Interfaccia del Controller.
+ * Controller's interface.
  *
  */
 
 public interface Controller {
 
     /**
-     * @return Mappa di personaggi rimasti tra cui l'utente deve indovinare
-     *         quello dell'avversario.
+     * @return A map of remaining characters in which the opponent's character
+     *         is hidden
+     * 
      */
     Map<Character, Boolean> getHumanCharactersLeft();
 
     /**
+     * Loads characters contained in the choosen pack.
      * 
      * @param s
-     *            choosen pack to be loaded
+     *            the choosen pack to be loaded
      */
     void loadPack(String s);
 
     /**
      * 
-     * @return la mappa dei personaggi del giocatore umano tra cui l'AI deve
-     *         indovinare.
+     * @return A map containing all the characters in which the Player character
+     *         is hidden
      */
     Map<Character, Boolean> getAICharactersLeft();
 
     /**
+     * Asks the human question to AI.
+     * 
      * @param q
-     *            la domanda che si vuole porre all'AI
+     *            the question the player wants to ask to AI
      */
     void askQuestion(Question q);
 
     /**
+     * 
+     * AI tries to guess player's character.
+     * 
      * @param c
-     *            a
+     *            the character AI thinks has been choosen by the player
      * @param answer
-     *            a
+     *            player's answer to that question.
      */
     void aiGuessed(Character c, boolean answer);
 
     /**
-     * Setta il personaggio scelto dal giocatore.
+     * Sets the player's choosen character.
      * 
      * @param c
-     *            il personaggio scelto dal giocatore tramite GUI
+     *            the character choosen by the player.
      */
     void setHumanCharacter(Character c);
 
     /**
+     * Checks if human lied to AI's last question.
+     * 
      * @param q
-     *            La domanda a cui il giocatore umano ha risposto
+     *            The question the player has answered
      * @param answer
-     *            la risposta data dal giocatore.
+     *            the answer given to that question.
      */
     void humanAnswered(Question q, boolean answer);
 
     /**
-     * @return Le domande che l'utente non ha ancora posto all'AI
+     * @return list of questions that the player still hasn't asked to AI.
      */
     Set<Question> getAvailableQuestions();
 
     /**
      * 
-     * @return All possible packages to be choosen
+     * @return All possible packages to be choosen.
      */
     List<String> getPackList();
 
     /**
-     * Permette di far iniziare il gioco.
+     * Allows the controller to start the game.
      */
     void startGame();
 
     /**
-     * Permette al giocatore di provare ad indovinare il personaggio scelto.
-     * dall'AI
+     * Allows the player to try and guess AI's choosen character.
      * 
      * @param choosen
-     *            Il personaggio che l'umano creda sia scelto dall'AI
+     *            player's character guess.
      */
     void tryToGuess(Character choosen);
 
