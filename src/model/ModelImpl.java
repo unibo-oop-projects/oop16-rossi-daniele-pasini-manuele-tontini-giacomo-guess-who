@@ -19,10 +19,12 @@ import utilities.Log;
 public class ModelImpl implements Model {
 
     private boolean humanTurn;
-    private final Player human;
-    private final Player computer;
+    private Player human;
+    private Player computer;
     private boolean gameStarted;
     private final Log log;
+
+    private final List<Character> inizialCharacter;
 
     /**
      * 
@@ -32,13 +34,20 @@ public class ModelImpl implements Model {
      */
     public ModelImpl(final List<Character> characters) {
         super();
+        this.log = Log.getSingleton();
+        this.inizialCharacter = characters;
+        resetGame();
+    }
+
+    @Override
+    public void resetGame() {
         final Random r = new Random();
         this.humanTurn = r.nextBoolean();
         final Set<Question> questions = initializeAnswers();
-        this.human = new Human(characters, questions);
-        this.computer = new AI(characters, questions);
+        this.human = new Human(inizialCharacter, questions);
+        this.computer = new AI(inizialCharacter, questions);
         this.gameStarted = false;
-        this.log = Log.getSingleton();
+
         log.write("STATUS: Nuova partita");
     }
 
@@ -118,7 +127,7 @@ public class ModelImpl implements Model {
         humanTurn ^= true;
         log.write("UMANO: prova ad indovinare: " + c.getName());
         log.write("COMPUTER: " + answer);
-        log.write("STATUS" + (this.isHumanTurn() ? "turno umano" : "turno computer"));
+        log.write("STATUS: " + (this.isHumanTurn() ? "turno umano" : "turno computer"));
     }
 
     @Override
@@ -171,7 +180,7 @@ public class ModelImpl implements Model {
             humanTurn ^= true;
             log.write("COMPUTER: " + q.getText());
             log.write("UMANO: " + answer);
-            log.write("STATUS" + (this.isHumanTurn() ? "turno umano" : "turno computer"));
+            log.write("STATUS: " + (this.isHumanTurn() ? "turno umano" : "turno computer"));
         }
     }
 
@@ -192,7 +201,7 @@ public class ModelImpl implements Model {
                humanTurn ^= true;
                log.write("COMPUTER: prova ad indovinare: " + c.getName());
                log.write("UMANO: " + answer);
-               log.write("STATUS" + (this.isHumanTurn() ? "turno umano" : "turno computer"));
+               log.write("STATUS: " + (this.isHumanTurn() ? "turno umano" : "turno computer"));
         }
     }
 
