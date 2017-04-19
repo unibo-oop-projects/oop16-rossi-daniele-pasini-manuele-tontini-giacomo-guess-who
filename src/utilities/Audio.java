@@ -1,9 +1,9 @@
 package utilities;
 
-import java.io.File;
-
+import java.io.InputStream;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
 
 /***/
 public final class Audio {
@@ -19,18 +19,18 @@ public final class Audio {
         /***/
         BUTTON_CLICK("button_click.wav");
 
-        private final File file;
+        private final InputStream is;
 
         Song(final String path) {
-            this.file = new File(ResourceLoader.load(DEFAULT_PATH + path));
+            this.is = ResourceLoader.load(DEFAULT_PATH + path);
         }
 
         /**
          * 
          * @return .
          */
-        public File getFile() {
-            return this.file;
+        public InputStream getStream() {
+            return this.is;
         }
     }
 
@@ -40,8 +40,8 @@ public final class Audio {
     public static synchronized void playSound(final Audio.Song song) {
 
         try {
-          javax.sound.sampled.Clip clip = AudioSystem.getClip();
-          AudioInputStream inputStream = AudioSystem.getAudioInputStream(song.getFile());
+          Clip clip = AudioSystem.getClip();
+          AudioInputStream inputStream = AudioSystem.getAudioInputStream(song.getStream());
           clip.open(inputStream);
           clip.start();
         } catch (Exception e) {
