@@ -56,13 +56,13 @@ public interface View {
      * Ridisegna la lista dei personaggi rimasti al giocatore,barrando con una x
      * i personaggi eliminati.
      */
-    void rePaintHumanCharacters();
+   // void rePaintHumanCharacters();
 
     /**
      * Ridisegna la lista dei personaggi rimasti all'ai,barrando con una x i
      * personaggi eliminati.
      */
-    void rePaintAiCharacters();
+   // void rePaintAiCharacters(); 
 
 
 }
