@@ -77,7 +77,6 @@ public class ControllerImpl implements Controller {
         } else {
             this.myView.showMessage(q.getText() + "NO");
         }
-        this.myView.rePaintHumanCharacters();
         this.turnManager();
     }
 
@@ -90,8 +89,7 @@ public class ControllerImpl implements Controller {
     public void humanAnswered(final Question question, final boolean answer) {
         try {
             this.myModel.humanAnswered(question, answer);
-            this.myView.rePaintAiCharacters();
-            this.turnManager();
+
         } catch (UserLiedException e) {
             this.myView.showMessage("Hai mentito!");
             this.myView.showQuestion(question);
@@ -102,10 +100,26 @@ public class ControllerImpl implements Controller {
     public void tryToGuess(final Character choosen) {
         try {
             this.myModel.humanTryToGuess(choosen);
+            if (!myModel.humanWon()) {
+                myView.showMessage("Peccato, il personaggio dell'avversario non è " + choosen.getName());
+            }
         } catch (AttemptException e) {
             this.myView.showMessage("Non hai piu' tentativi!");
         }
+
         this.turnManager();
+    }
+
+    @Override
+    public void aiGuessed(final Character c, final boolean answer) {
+        try {
+            this.myModel.humanAnswered(c, answer);
+            turnManager();
+        } catch (UserLiedException e) {
+            this.myView.showMessage("Hai mentito!");
+            this.myView.showQuestion(c);
+        }
+
     }
 
     @Override
@@ -130,7 +144,7 @@ public class ControllerImpl implements Controller {
                 } catch (NoMoreQuestionAvailableException e) {
                     e.printStackTrace();
                 } catch (PendingAIGuessingCharacter e) {
-                    this.myView.showQuestion(this.myModel.getAIcharacterGuess());
+                    this.myView.showQuestion(this.myModel.getAIcharacterGuess().get());
                 }
             }
         }
@@ -167,7 +181,7 @@ public class ControllerImpl implements Controller {
     /**
      * @return Lista iniziale di tutti i possibili caratteri
      */
-    private List<Character> getStartingCharacters(String path) {
+    private List<Character> getStartingCharacters(final String path) {
         Character[] characters;
         try (BufferedReader reader = new BufferedReader(new FileReader(path))) {
             Gson gson = new GsonBuilder().create();
@@ -177,18 +191,6 @@ public class ControllerImpl implements Controller {
             ex.printStackTrace();
         }
         return Collections.emptyList();
-    }
-
-    @Override
-    public void aiGuessed(Character c, boolean answer) {
-        try {
-            this.myModel.humanAnswered(c, answer);
-            turnManager();
-        } catch (UserLiedException e) {
-            this.myView.showMessage("Hai mentito!");
-            this.myView.showQuestion(c, answer);
-        }
-
     }
 
 }
