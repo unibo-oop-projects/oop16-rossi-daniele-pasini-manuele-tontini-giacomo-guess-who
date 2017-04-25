@@ -1,5 +1,6 @@
 package utilities;
 
+import java.io.BufferedInputStream;
 import java.io.InputStream;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
@@ -17,12 +18,13 @@ public final class Audio {
     /***/
     public enum Song {
         /***/
-        BUTTON_CLICK("button_click.wav");
+        BACKGROUND("background.wav"), BUTTON_CLICK("button_click.wav");
 
-        private final InputStream is;
+
+        private final String path;
 
         Song(final String path) {
-            this.is = ResourceLoader.load(DEFAULT_PATH + path);
+            this.path = path;
         }
 
         /**
@@ -30,23 +32,26 @@ public final class Audio {
          * @return .
          */
         public InputStream getStream() {
-            return this.is;
+            return ResourceLoader.load(DEFAULT_PATH + path);
         }
     }
 
     /**
      * @param song  .
+     * @param loop .
      */
-    public static synchronized void playSound(final Audio.Song song) {
+    public static synchronized void playSound(final Audio.Song song, final boolean loop) {
 
         try {
           Clip clip = AudioSystem.getClip();
-          AudioInputStream inputStream = AudioSystem.getAudioInputStream(song.getStream());
+          AudioInputStream inputStream = AudioSystem.getAudioInputStream(new BufferedInputStream(song.getStream()));
           clip.open(inputStream);
+          if (loop) {
+              clip.loop(Clip.LOOP_CONTINUOUSLY);
+          }
           clip.start();
         } catch (Exception e) {
           System.err.println(e.getMessage());
         }
- 
     }
 }
