@@ -20,7 +20,7 @@ public final class Audio {
     private static boolean enabled;
 
     private Audio() {
-        enabled = false;
+        enabled = true;
     }
 
     /**
