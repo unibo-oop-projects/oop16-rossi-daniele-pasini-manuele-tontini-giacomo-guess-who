@@ -52,7 +52,9 @@ public final class Audio {
      * @param loop true if the song should be looped.
      */
     public static synchronized void playSound(final Audio.Song song, final boolean loop) {
-
+        if (!enabled) {
+            return;
+        }
         try {
           final Clip clip = AudioSystem.getClip();
           final AudioInputStream inputStream = AudioSystem.getAudioInputStream(new BufferedInputStream(song.getStream()));
