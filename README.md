@@ -1,5 +1,5 @@
 # Guess who? #
 
-Daniele Rossi
-Manuele Pasini
-Giacomo Tontini
+* Giacomo Tontini (MODEL)
+* Daniele Rossi (VIEW)
+* Manuele Pasini (CONTROLLER)
