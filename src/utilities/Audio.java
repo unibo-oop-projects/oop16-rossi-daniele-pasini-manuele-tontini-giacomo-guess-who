@@ -17,10 +17,10 @@ import javax.sound.sampled.Mixer;
 public final class Audio {
 
     static final String DEFAULT_PATH = "/audio/";
-    private static boolean enabled;
+    private static boolean enabled = true;
 
     private Audio() {
-        enabled = true;
+
     }
 
     /**
