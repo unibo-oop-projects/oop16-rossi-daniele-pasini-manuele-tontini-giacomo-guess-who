@@ -1,7 +1,7 @@
 package utilities;
 
-import java.io.BufferedInputStream;
-import java.io.InputStream;
+import java.net.URL;
+
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.BooleanControl;
@@ -41,8 +41,8 @@ public final class Audio {
          * 
          * @return .
          */
-        public InputStream getStream() {
-            return ResourceLoader.load(DEFAULT_PATH + path);
+        public URL getURL() {
+            return ResourceLoader.getURL(DEFAULT_PATH + path);
         }
     }
 
@@ -57,7 +57,7 @@ public final class Audio {
         }
         try {
           final Clip clip = AudioSystem.getClip();
-          final AudioInputStream inputStream = AudioSystem.getAudioInputStream(new BufferedInputStream(song.getStream()));
+          final AudioInputStream inputStream = AudioSystem.getAudioInputStream(song.getURL());
           clip.open(inputStream);
           if (loop) {
               clip.loop(Clip.LOOP_CONTINUOUSLY);
