@@ -17,9 +17,10 @@ import javax.sound.sampled.Mixer;
 public final class Audio {
 
     static final String DEFAULT_PATH = "/audio/";
+    private static boolean enabled;
 
     private Audio() {
-
+        enabled = false;
     }
 
     /**
@@ -81,7 +82,7 @@ public final class Audio {
      * @param enabled true enabled, false disabled.
      */
     public static void enableSound(final boolean enabled) {
-        new Runnable() {
+        new Thread() {
             @Override
             public void run() {
                 final Mixer.Info[] infos = AudioSystem.getMixerInfo();
@@ -95,6 +96,14 @@ public final class Audio {
                     }
                 }
             }
-        }.run();
+        }.start();
+        Audio.enabled = enabled;
+    }
+
+    /**
+     * @return true if the sound is currently enabled, false otherwise.
+     */
+    public static boolean isEnabled() {
+        return Audio.enabled;
     }
 }
