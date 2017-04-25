@@ -27,10 +27,14 @@ import javax.swing.UIManager;
 import javax.swing.UIManager.LookAndFeelInfo;
 import javax.swing.border.EmptyBorder;
 
+import com.sun.corba.se.impl.util.PackagePrefixChecker;
+
 import controller.Controller;
 import model.Character;
 import model.Question;
+import utilities.Audio;
 import utilities.ResourceLoader;
+import utilities.Audio.Song;
 
 /**
  * Definisce i metodi per mostrare gli stati del gioco ed interagire con
@@ -47,6 +51,7 @@ public class ViewImpl implements View {
     private static final double QUESTIONPAN_WSPACEPROP = 0.05;
     private static final double QUESTIONPAN_HEIGHTPROP = 0.12;
     private static final int BTN_DIM = 65;
+    private static final int BTNAUDIO_DIM=35;
     private static final int GRID_WIDTH = 6;
     private static final int DEFAULT_GRID_HEIGHT = 4;
     private static final String IMAGE_PATH = "/images/";
@@ -71,6 +76,7 @@ public class ViewImpl implements View {
     private final JScrollPane gridContainer;
     private final Controller controller;
     private final JButton jbtnAsk;
+    private final JButton jbtnAudio;
     private final JPanel aiCharactersLeft;
     private final Rectangle screen;
 
@@ -80,12 +86,14 @@ public class ViewImpl implements View {
      */
     public ViewImpl(final Controller observer) {
         this.controller = observer;
-        this.frame = new MyFrame(TITLE,new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH+"Background.png")),new BorderLayout());
+        this.frame = new MyFrame(TITLE, new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "Background.png")),
+                new BorderLayout());
         this.charactersPanel = new JPanel(new GridLayout(getOptimalGridHeight(), GRID_WIDTH, GRID_HGAP, GRID_VGAP));
         this.questionsPanel = new JPanel(new GridBagLayout());
         this.utilityPanel = new JPanel();
         utilityPanel.setBorder(new EmptyBorder(0, BL_LGAP, 0, BL_RGAP));
-        this.playerCharcater = new MyLabel(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "charactersBackground.png")));
+        this.playerCharcater = new MyLabel(
+                new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "charactersBackground.png")));
         this.questionsCmb = new JComboBox<>();
         this.logo = new MyLabel(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "logo.png")));
         this.gridContainer = new JScrollPane(charactersPanel);
@@ -98,6 +106,11 @@ public class ViewImpl implements View {
         this.jbtnAsk.setBorderPainted(false);
         this.jbtnAsk.setOpaque(false);
         this.jbtnAsk.setContentAreaFilled(false);
+        this.jbtnAudio = new JButton();
+        this.jbtnAudio.setBorderPainted(false);
+        this.jbtnAudio.setOpaque(false);
+        this.jbtnAudio.setContentAreaFilled(false);
+        this.jbtnAudio.setFocusPainted(false);
         this.screen = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
         try {
             for (LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
@@ -124,6 +137,7 @@ public class ViewImpl implements View {
         playerCharcater.setPreferredSize(
                 new Dimension(utilityPanelImageWidth, (int) (frame.getSize().getHeight() * UTILITYCOMP_HEIGHTPROP)));
         logo.setAlignmentX(Component.CENTER_ALIGNMENT);
+        jbtnAudio.setAlignmentX(Component.CENTER_ALIGNMENT);
         aiCharactersLeft.setMaximumSize(
                 new Dimension(utilityPanelImageWidth, (int) (frame.getHeight() * UTILITYCOMP_HEIGHTPROP)));
         aiCharactersLeft.setPreferredSize(
@@ -131,9 +145,14 @@ public class ViewImpl implements View {
         playerCharcater.setAlignmentX(Component.CENTER_ALIGNMENT);
         utilityPanel.setLayout(new BoxLayout(utilityPanel, BoxLayout.Y_AXIS));
         jbtnAsk.setPreferredSize(new Dimension(BTN_DIM, BTN_DIM));
-        ImageScaler.scaleButtonImage(jbtnAsk, new ImageIcon(IMAGE_PATH + "AskButton.png").getImage());
+        jbtnAudio.setPreferredSize(new Dimension(BTNAUDIO_DIM,BTNAUDIO_DIM));
+        ImageScaler.scaleButtonImage(jbtnAsk,
+                new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AskButton.png")).getImage());
+        ImageScaler.scaleButtonImage(jbtnAudio,
+                new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AudioEnabled.png")).getImage());
         controller.getHumanCharactersLeft().keySet().forEach(a -> {
-            final CharacterButton btn = new CharacterButton(a.getPic(), new ImageIcon(IMAGE_PATH + "cross.png"),
+            final CharacterButton btn = new CharacterButton(a.getPic(),
+                    new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "cross.png")),
                     charactersPanel.getPreferredSize(), GRID_WIDTH, DEFAULT_GRID_HEIGHT);
             buttonToCharacter.put(btn, a);
             characterToButton.put(a, btn);
@@ -141,6 +160,7 @@ public class ViewImpl implements View {
         });
         ActionListener possibleAICharacter = new ActionListener() {
             public void actionPerformed(final ActionEvent e) {
+                Audio.playSound(Song.BUTTON_CLICK, false);
                 JButton jb = (JButton) e.getSource();
                 String characterName = buttonToCharacter.get(jb).getName();
                 int res = JOptionPane.showConfirmDialog(frame,
@@ -155,6 +175,7 @@ public class ViewImpl implements View {
 
         ActionListener selectCharacter = new ActionListener() {
             public void actionPerformed(final ActionEvent e) {
+                Audio.playSound(Song.BUTTON_CLICK, false);
                 JButton jb = (JButton) e.getSource();
                 String characterName = buttonToCharacter.get(jb).getName();
 
@@ -176,7 +197,19 @@ public class ViewImpl implements View {
                 }
             }
         };
+        jbtnAudio.addActionListener(l -> {
+            if (Audio.isEnabled()) {
+                ImageScaler.scaleButtonImage(jbtnAudio,
+                        new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AudioDisabled.png")).getImage());
+                Audio.enableSound(false);
+            } else {
+                ImageScaler.scaleButtonImage(jbtnAudio,
+                        new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AudioEnabled.png")).getImage());
+                Audio.enableSound(true);
+            }
+        });
         jbtnAsk.addActionListener(a -> {
+            Audio.playSound(Song.BUTTON_CLICK, false);
             controller.askQuestion(textToQuestion.get(questionsCmb.getSelectedItem().toString()));
             questionsCmb.removeAllItems();
             controller.getAvailableQuestions().forEach(x -> questionsCmb.addItem(x.getText()));
@@ -193,6 +226,7 @@ public class ViewImpl implements View {
             aiCharacterToLabel.put(a.getKey(), tmp);
             aiCharactersLeft.add(tmp);
         });
+        utilityPanel.add(jbtnAudio);
         utilityPanel.add(logo);
         utilityPanel.add(Box.createRigidArea(new Dimension(0, (int) (frame.getHeight() * UTILITYSPACE_HEIGHTPROP))));
         utilityPanel.add(playerCharcater);
@@ -215,8 +249,11 @@ public class ViewImpl implements View {
     public void showWinMessage(final String message, final ImageIcon aiCharacter) {
         JDialog jdMessage = new JDialog();
         JLabel lblMessage = new JLabel();
-        JButton jbClose = new JButton("ok");
+        JButton jbClose = new JButton("no");
+        JButton jbPlay = new JButton("si");
         JPanel contentPanel = new JPanel();
+        JPanel buttonsPanel = new JPanel();
+        JPanel rePlayPanel = new JPanel(new BorderLayout());
         contentPanel.setLayout(new BoxLayout(contentPanel, BoxLayout.Y_AXIS));
         lblMessage.setAlignmentX(Component.CENTER_ALIGNMENT);
         jbClose.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -229,12 +266,19 @@ public class ViewImpl implements View {
         jdMessage.setLocation((frame.getWidth() - jdMessage.getWidth()) / 2,
                 (frame.getHeight() - jdMessage.getHeight()) / 2);
         jbClose.addActionListener(e -> {
-            jdMessage.setVisible(false);
             jdMessage.dispose();
+            frame.dispose();
+        });
+        jbPlay.addActionListener(e -> {
+           controller.restartGame();
         });
         contentPanel.add(lblMessage);
         contentPanel.add(Box.createRigidArea(new Dimension(0, DIALOG_HEIGHT_GAP)));
-        contentPanel.add(jbClose);
+        buttonsPanel.add(jbPlay);
+        buttonsPanel.add(jbClose);
+        rePlayPanel.add(new JLabel("Desideri iniziare una nuova partita?"), BorderLayout.NORTH);
+        rePlayPanel.add(buttonsPanel, BorderLayout.CENTER);
+        contentPanel.add(rePlayPanel);
         jdMessage.add(contentPanel);
         jdMessage.pack();
         jdMessage.setVisible(true);
@@ -285,7 +329,8 @@ public class ViewImpl implements View {
     private void rePaintAiCharacters() {
         controller.getAICharactersLeft().entrySet().forEach(x -> {
             if (!x.getValue()) {
-                aiCharacterToLabel.get(x.getKey()).addOverlayImage(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "cross.png")));
+                aiCharacterToLabel.get(x.getKey())
+                        .addOverlayImage(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "cross.png")));
             }
         });
         frame.getMainPanel().revalidate();
