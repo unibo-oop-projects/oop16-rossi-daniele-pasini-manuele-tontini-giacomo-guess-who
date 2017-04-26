@@ -75,11 +75,6 @@ public class ControllerImpl implements Controller {
     }
 
     @Override
-    public void newGame() {
-        new MainView(this);
-    }
-
-    @Override
     public void humanAnswered(final Question question, final boolean answer) {
         try {
             this.myModel.humanAnswered(question, answer);
@@ -94,19 +89,17 @@ public class ControllerImpl implements Controller {
     @Override
     public List<String> getPackList() {
         List<String> filenames = new ArrayList<>();
-        filenames.addAll(ResourceLoader.listResourceFiles(JSONS_PATH));
-        filenames = filenames.stream().map(x-> x.substring(0, x.length() - JSON_EXT_LENGTH)).collect(Collectors.toList());
-        filenames.add("pack1");
+        filenames = ResourceLoader.listResourceFiles(JSONS_PATH).stream()
+                .map(x -> x.substring(0, x.length() - JSON_EXT_LENGTH)).collect(Collectors.toList());
         return filenames;
     }
-
 
     @Override
     public void tryToGuess(final Character choosen) {
         try {
             this.myModel.humanTryToGuess(choosen);
-            if (!myModel.humanWon()) {
-                myView.showMessage("Peccato, il personaggio dell'avversario non e' " + choosen.getName());
+            if (!this.myModel.humanWon()) {
+                this.myView.showMessage("Peccato, il personaggio dell'avversario non e' " + choosen.getName());
             }
         } catch (AttemptException e) {
             this.myView.showMessage("Non hai piu' tentativi!");
@@ -118,7 +111,7 @@ public class ControllerImpl implements Controller {
     public void aiGuessed(final Character c, final boolean answer) {
         try {
             this.myModel.humanAnswered(c, answer);
-            turnManager();
+            this.turnManager();
         } catch (UserLiedException e) {
             this.myView.showMessage("Hai mentito!");
             this.myView.showQuestion(c);
@@ -129,7 +122,7 @@ public class ControllerImpl implements Controller {
     @Override
     public void loadPack(final String s) {
         this.myModel = new ModelImpl(this.getStartingCharacters(JSONS_PATH + "/" + s + ".json"));
-        myView = new ViewImpl(this);
+        this.myView = new ViewImpl(this);
         this.startGame();
     }
 
@@ -142,7 +135,7 @@ public class ControllerImpl implements Controller {
     public void restartGame() {
         this.myModel.resetGame();
         this.myView = new ViewImpl(this);
-        myView.showView();
+        this.myView.showView();
     }
 
     /* Utility Methods */
@@ -158,7 +151,7 @@ public class ControllerImpl implements Controller {
 
             } else {
                 try {
-                    Question q = this.myModel.getAInextQuestion();
+                    final Question q = this.myModel.getAInextQuestion();
                     this.myView.showQuestion(q);
                 } catch (NoMoreQuestionAvailableException e) {
                     e.printStackTrace();
@@ -177,14 +170,12 @@ public class ControllerImpl implements Controller {
 
     private boolean checkWin() {
         if (this.myModel.humanWon()) {
-            this.myView.showWinMessage(
-                    "<html> Hai vinto!<br></br> Il personaggio dell'avversario era: </html>",
-                    getAIPic());
+            this.myView.showWinMessage("<html> Hai vinto!<br></br> Il personaggio dell'avversario era: </html>",
+                    this.getAIPic());
             return true;
         } else if (this.myModel.aiWon()) {
-            this.myView.showWinMessage(
-                    "<html>Hai perso...<br></br> Il personaggio dell'avversario era: </html>",
-                    getAIPic());
+            this.myView.showWinMessage("<html>Hai perso...<br></br> Il personaggio dell'avversario era: </html>",
+                    this.getAIPic());
             return true;
         }
         return false;
@@ -200,7 +191,7 @@ public class ControllerImpl implements Controller {
     }
 
     /**
-     * Loads a list of characters from a json specified by the player.
+     * Loads a list of characters from a pack specified by the player.
      * 
      * @return List of characters
      */
@@ -208,7 +199,9 @@ public class ControllerImpl implements Controller {
     private List<Character> getStartingCharacters(final String path) {
         final Character[] characters;
         final Gson gson = new GsonBuilder().create();
-        characters = gson.fromJson(new JsonReader(new InputStreamReader(ControllerImpl.class.getResourceAsStream(path))), Character[].class);
+        characters = gson.fromJson(
+                new JsonReader(new InputStreamReader(ControllerImpl.class.getResourceAsStream(path))),
+                Character[].class);
         return Arrays.asList(characters);
     }
 

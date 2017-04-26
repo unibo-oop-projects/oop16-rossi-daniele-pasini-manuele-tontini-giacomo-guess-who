@@ -86,13 +86,20 @@ public class ModelImpl implements Model {
 
     @Override
     public boolean humanWon() {
-        gameStarted = (human.getCharacters().entrySet().stream().filter(x -> x.getValue()).count() == 1) ^ true;
-        return gameStarted ^ true;
+        return wonCheck(this.human, STATUS + "UMANO VINCE");
     }
 
     @Override
     public boolean aiWon() {
-        gameStarted = (computer.getCharacters().entrySet().stream().filter(x -> x.getValue()).count() == 1) ^ true;
+        return wonCheck(this.computer, STATUS + "COMPUTER VINCE");
+    }
+
+    private boolean wonCheck(final Player player, final String log) {
+        final boolean oldState = gameStarted;
+        gameStarted = (player.getCharacters().entrySet().stream().filter(x -> x.getValue()).count() == 1) ^ true;
+        if (oldState && !gameStarted) {
+            LOG.write(log);
+        }
         return gameStarted ^ true;
     }
 
@@ -194,9 +201,9 @@ public class ModelImpl implements Model {
         if (!gameStarted) {
             throw new IllegalStateException("Gioco non iniziato");
         } else if (shouldBeHumanTurn && !isHumanTurn()) {
-            throw new IllegalStateException("Non � il turno del giocatore umano");
+            throw new IllegalStateException("Non e' il turno del giocatore umano");
         } else if (shouldBeHumanTurn ^ true && isHumanTurn()) {
-            throw new IllegalStateException("Non � il turno del giocatore umano");
+            throw new IllegalStateException("Non e' il turno del giocatore umano");
         }
     }
 

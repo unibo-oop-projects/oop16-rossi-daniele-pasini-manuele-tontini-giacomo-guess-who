@@ -31,7 +31,7 @@ public final class Audio {
      */
     public enum Song {
         /***/
-        BACKGROUND("background.wav"), BUTTON_CLICK("button_click.wav");
+        BACKGROUND("background.wav"), BUTTON_CLICK("button_click.wav"), END_MATCH("win.wav");
 
 
         private final String path;

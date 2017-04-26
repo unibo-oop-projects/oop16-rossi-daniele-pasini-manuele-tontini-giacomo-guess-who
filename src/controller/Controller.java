@@ -74,11 +74,6 @@ public interface Controller {
     void humanAnswered(Question q, boolean answer);
 
     /**
-     * Allows controller to start a new game once one is ended.
-     */
-    void newGame();
-
-    /**
      * @return list of questions that the player still hasn't asked to AI.
      */
     Set<Question> getAvailableQuestions();
