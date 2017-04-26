@@ -3,12 +3,15 @@ package view;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.FontFormatException;
 import java.awt.GraphicsEnvironment;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Rectangle;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -45,6 +48,7 @@ public class ViewImpl implements View {
     private static final double UTILITYIMG_WIDTHPROP = 0.30;
     private static final double UTILITYCOMP_HEIGHTPROP = 0.25;
     private static final double UTILITYSPACE_HEIGHTPROP = 0.020;
+    private static final double FONT_PROP = 0.2;
     private static final double LOGO_HEIGHTPROP = 0.15;
     private static final double QUESTIONPAN_WSPACEPROP = 0.05;
     private static final double QUESTIONPAN_HEIGHTPROP = 0.12;
@@ -53,6 +57,7 @@ public class ViewImpl implements View {
     private static final int GRID_WIDTH = 6;
     private static final int DEFAULT_GRID_HEIGHT = 4;
     private static final String IMAGE_PATH = "/images/";
+    private static final String FONT = "/font/DoctorJekyllNF.ttf";
     private static final int BL_RGAP = 20;
     private static final int BL_LGAP = 16;
     private static final int GRID_HGAP = 4;
@@ -117,13 +122,14 @@ public class ViewImpl implements View {
         aiCharactersLeft.setOpaque(false);
         this.screen = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
         try {
-            for (LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
+            for (final LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
                     UIManager.setLookAndFeel(info.getClassName());
                     break;
                 }
             }
         } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
@@ -148,13 +154,13 @@ public class ViewImpl implements View {
 
     @Override
     public void showWinMessage(final String message, final ImageIcon aiCharacter) {
-        JDialog jdMessage = new JDialog();
-        JLabel lblMessage = new JLabel();
-        JButton jbClose = new JButton("no");
-        JButton jbPlay = new JButton("si");
-        JPanel contentPanel = new JPanel();
-        JPanel buttonsPanel = new JPanel();
-        JPanel rePlayPanel = new JPanel(new BorderLayout());
+        final JDialog jdMessage = new JDialog();
+        final JLabel lblMessage = new JLabel();
+        final JButton jbClose = new JButton("no");
+        final JButton jbPlay = new JButton("si");
+        final JPanel contentPanel = new JPanel();
+        final JPanel buttonsPanel = new JPanel();
+        final JPanel rePlayPanel = new JPanel(new BorderLayout());
         contentPanel.setLayout(new BoxLayout(contentPanel, BoxLayout.Y_AXIS));
         lblMessage.setAlignmentX(Component.CENTER_ALIGNMENT);
         jbClose.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -191,7 +197,7 @@ public class ViewImpl implements View {
         do {
             res = JOptionPane.showConfirmDialog(frame, question.getText(), "", JOptionPane.YES_NO_OPTION);
         } while (res == -1);
-        boolean response = res == 0 ? true : false;
+        final boolean response = res == 0 ? true : false;
         controller.humanAnswered(question, response);
         rePaintAiCharacters();
 
@@ -200,11 +206,11 @@ public class ViewImpl implements View {
     @Override
     public void showQuestion(final Character character) {
         int res;
-        String question = character.getName() + " è il tuo personaggio?";
+        final String question = character.getName() + " è il tuo personaggio?";
         do {
             res = JOptionPane.showConfirmDialog(frame, question, "", JOptionPane.YES_NO_OPTION);
         } while (res == -1);
-        boolean response = res == 0 ? true : false;
+        final boolean response = res == 0 ? true : false;
         controller.aiGuessed(character, response);
         rePaintAiCharacters();
     }
@@ -241,9 +247,9 @@ public class ViewImpl implements View {
     }
 
     private void setComponentsSize() {
-        int utilityPanelWidth = (int) (frame.getSize().getWidth() * UTILITYPAN_WIDTHPROP);
-        int utilityPanelImageWidth = (int) (frame.getSize().getWidth() * UTILITYIMG_WIDTHPROP);
-        int questionsPanelHeight = (int) (frame.getSize().getHeight() * QUESTIONPAN_HEIGHTPROP);
+        final int utilityPanelWidth = (int) (frame.getSize().getWidth() * UTILITYPAN_WIDTHPROP);
+        final int utilityPanelImageWidth = (int) (frame.getSize().getWidth() * UTILITYIMG_WIDTHPROP);
+        final int questionsPanelHeight = (int) (frame.getSize().getHeight() * QUESTIONPAN_HEIGHTPROP);
         gridContainer.setPreferredSize(
                 new Dimension((frame.getWidth() - utilityPanelWidth), (frame.getHeight() - questionsPanelHeight)));
         questionsPanel.setPreferredSize(new Dimension((frame.getWidth()), questionsPanelHeight));
@@ -264,10 +270,16 @@ public class ViewImpl implements View {
                 new Dimension((int) (questionsPanelHeight * BTNASK_PROP), (int) (questionsPanelHeight * BTNASK_PROP)));
         jbtnAudio.setPreferredSize(new Dimension((int) (utilityPanelImageWidth * BTNAUDIO_PROP),
                 (int) (utilityPanelImageWidth * BTNAUDIO_PROP)));
-
     }
 
     private void inizializeComponents() {
+        final double fontSize = questionsPanel.getPreferredSize().getHeight() * FONT_PROP;
+        try {
+            final Font font = Font.createFont(Font.TRUETYPE_FONT, ResourceLoader.load(FONT)).deriveFont((float) fontSize);
+            questionsCmb.setFont(font);
+        } catch (FontFormatException | IOException ex) {
+            questionsCmb.setFont(new Font("Times New Roman", Font.PLAIN, (int) fontSize));
+        }
         ImageScaler.scaleButtonImage(jbtnAsk,
                 new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AskButton.png")).getImage());
         ImageScaler.scaleButtonImage(jbtnAudio,
@@ -275,8 +287,8 @@ public class ViewImpl implements View {
         /* Inizialize characters buttons */
         controller.getHumanCharactersLeft().keySet().forEach(character -> {
             final CharacterButton btn = new CharacterButton(character.getPic(),
-                    new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "cross.png")),
-                    gridContainer.getPreferredSize(), GRID_WIDTH, DEFAULT_GRID_HEIGHT);
+                    new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "cross.png")), gridContainer.getPreferredSize(),
+                    GRID_WIDTH, DEFAULT_GRID_HEIGHT);
             buttonToCharacter.put(btn, character);
             characterToButton.put(character, btn);
             charactersPanel.add(btn);
@@ -288,7 +300,8 @@ public class ViewImpl implements View {
         });
         /* Inizialize AI characters left grid */
         controller.getAICharactersLeft().entrySet().forEach(a -> {
-            MyLabel tmp = new MyLabel(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AnonymousCharacter.png")));
+            final MyLabel tmp = new MyLabel(
+                    new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AnonymousCharacter.png")));
             aiCharacterToLabel.put(a.getKey(), tmp);
             aiCharactersLeft.add(tmp);
         });
@@ -297,7 +310,7 @@ public class ViewImpl implements View {
          * dialog appears,if the user confirm is choice the controller is
          * notified
          */
-        ActionListener possibleAICharacter = new ActionListener() {
+        final ActionListener possibleAICharacter = new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 Audio.playSound(Song.BUTTON_CLICK, false);
@@ -317,7 +330,7 @@ public class ViewImpl implements View {
          * confirm dialog appears,if the user confirm is choice the controller
          * is notified and the GUI is refreshed
          */
-        ActionListener selectCharacter = new ActionListener() {
+        final ActionListener selectCharacter = new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 Audio.playSound(Song.BUTTON_CLICK, false);
@@ -346,7 +359,7 @@ public class ViewImpl implements View {
          * Create audio button actionlistener: when button is clicked button
          * image and audio state are changed
          */
-        ActionListener audio = new ActionListener() {
+        final ActionListener audio = new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 if (Audio.isEnabled()) {
@@ -365,7 +378,7 @@ public class ViewImpl implements View {
          * question is passed to controller and the question combobox is
          * refreshed
          */
-        ActionListener ask = new ActionListener() {
+        final ActionListener ask = new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 Audio.playSound(Song.BUTTON_CLICK, false);

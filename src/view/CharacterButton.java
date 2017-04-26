@@ -15,6 +15,7 @@ import javax.swing.JButton;
  */
 @SuppressWarnings("serial")
 public class CharacterButton extends JButton {
+    private final static double TOLLERANCE_PROP=0.01;
     private Image image;
     private final ImageObserver imageObserver;
     private final ImageIcon overlayIcon;
@@ -57,7 +58,8 @@ public class CharacterButton extends JButton {
     }
 
     /**
-     * Aggiunge l'icona della croce ad un bottone quando il personaggio viene eliminato.
+     * Aggiunge l'icona della croce ad un bottone quando il personaggio viene
+     * eliminato.
      */
     public void addOverlayImage() {
         ImageIcon defaultImage = new ImageIcon(image);
@@ -80,8 +82,8 @@ public class CharacterButton extends JButton {
 
     private ImageIcon getScaledIcon(final ImageIcon icon, final int containerWidth, final int containerHeight,
             final int imageNumberWidth, final int imageNumberHeight) {
-        int newWidth = (int)(containerWidth / imageNumberWidth - containerWidth*0.01);
-        int newHeight = containerHeight / imageNumberHeight;
+        int newWidth = (int) (containerWidth / imageNumberWidth - containerWidth * TOLLERANCE_PROP);
+        int newHeight = (int) (containerHeight / imageNumberHeight - containerHeight * TOLLERANCE_PROP);
         Image image = icon.getImage().getScaledInstance(newWidth, newHeight, Image.SCALE_DEFAULT);
         return new ImageIcon(image);
     }
