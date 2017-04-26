@@ -1,27 +1,23 @@
 package controller;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
+import java.util.stream.Collectors;
 import javax.swing.ImageIcon;
-
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-
+import com.google.gson.stream.JsonReader;
 import model.Model;
 import model.ModelImpl;
 import model.NoMoreQuestionAvailableException;
 import model.PendingAIGuessingCharacter;
 import model.Question;
 import model.UserLiedException;
+import utilities.ResourceLoader;
 import view.MainView;
 import view.View;
 import view.ViewImpl;
@@ -34,8 +30,8 @@ import model.Character;
  */
 public class ControllerImpl implements Controller {
 
-    private static final String PACK_PATH = "resources/json/";
-    private static final int EXT = 5;
+    private static final String JSONS_PATH = "/json";
+    private static final int JSON_EXT_LENGTH = 5;
     private Model myModel;
     private View myView;
 
@@ -87,27 +83,23 @@ public class ControllerImpl implements Controller {
     public void humanAnswered(final Question question, final boolean answer) {
         try {
             this.myModel.humanAnswered(question, answer);
+            this.turnManager();
 
         } catch (UserLiedException e) {
             this.myView.showMessage("Hai mentito!");
             this.myView.showQuestion(question);
         }
-        this.turnManager();
     }
 
     @Override
     public List<String> getPackList() {
-        File[] packs = new File(PACK_PATH).listFiles();
-        List<String> packList = new LinkedList<String>();
-        if (packs != null) {
-            for (File f : packs) {
-                if (f.isFile()) {
-                    packList.add(f.getName().substring(0, f.getName().length() - EXT));
-                }
-            }
-        }
-        return packList;
+        List<String> filenames = new ArrayList<>();
+        filenames.addAll(ResourceLoader.listResourceFiles(JSONS_PATH));
+        filenames = filenames.stream().map(x-> x.substring(0, x.length() - JSON_EXT_LENGTH)).collect(Collectors.toList());
+        filenames.add("pack1");
+        return filenames;
     }
+
 
     @Override
     public void tryToGuess(final Character choosen) {
@@ -136,7 +128,7 @@ public class ControllerImpl implements Controller {
 
     @Override
     public void loadPack(final String s) {
-        this.myModel = new ModelImpl(this.getStartingCharacters(PACK_PATH + s + ".json"));
+        this.myModel = new ModelImpl(this.getStartingCharacters(JSONS_PATH + "/" + s + ".json"));
         myView = new ViewImpl(this);
         this.startGame();
     }
@@ -144,6 +136,13 @@ public class ControllerImpl implements Controller {
     @Override
     public void startGame() {
         this.myView.showView();
+    }
+
+    @Override
+    public void restartGame() {
+        this.myModel.resetGame();
+        this.myView = new ViewImpl(this);
+        myView.showView();
     }
 
     /* Utility Methods */
@@ -179,12 +178,12 @@ public class ControllerImpl implements Controller {
     private boolean checkWin() {
         if (this.myModel.humanWon()) {
             this.myView.showWinMessage(
-                    "<html> Hai vinto!<br></br> Il personaggio dell'avversario era:| Vuoi iniziare una nuova partita?</html>",
+                    "<html> Hai vinto!<br></br> Il personaggio dell'avversario era: </html>",
                     getAIPic());
             return true;
         } else if (this.myModel.aiWon()) {
             this.myView.showWinMessage(
-                    "<html>Hai perso...<br></br> Il personaggio dell'avversario era:| Vuoi iniziare una nuova partita?</html>",
+                    "<html>Hai perso...<br></br> Il personaggio dell'avversario era: </html>",
                     getAIPic());
             return true;
         }
@@ -207,15 +206,10 @@ public class ControllerImpl implements Controller {
      */
 
     private List<Character> getStartingCharacters(final String path) {
-        Character[] characters;
-        try (BufferedReader reader = new BufferedReader(new FileReader(path))) {
-            Gson gson = new GsonBuilder().create();
-            characters = gson.fromJson(reader, Character[].class);
-            return Arrays.asList(characters);
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
-        return Collections.emptyList();
+        final Character[] characters;
+        final Gson gson = new GsonBuilder().create();
+        characters = gson.fromJson(new JsonReader(new InputStreamReader(ControllerImpl.class.getResourceAsStream(path))), Character[].class);
+        return Arrays.asList(characters);
     }
 
 }
