@@ -92,7 +92,7 @@ public final class ResourceLoader {
         final List<String> filenames = new ArrayList<>();
         try {
             final File jarFile = new File(ResourceLoader.class.getProtectionDomain().getCodeSource().getLocation().toURI().getPath());
-            if (jarFile.isFile()) { // Sei dentro il JAR
+            if (jarFile.isFile()) { // Application executed throw runnable jar
                 final JarFile jar = new JarFile(jarFile);
                 final Enumeration<JarEntry> entries = jar.entries();
                 final String normalizedPath = normalizePath(path);
@@ -106,7 +106,7 @@ public final class ResourceLoader {
                     }
                 }
                 jar.close();
-            } else { // Sei nell'IDE
+            } else { // // Application executed throw IDE
                 filenames.addAll(Arrays.asList(ResourceLoader.loadFile(path).split("\n")));
             }
         } catch (Exception e) {
@@ -115,6 +115,9 @@ public final class ResourceLoader {
         return filenames;
     }
 
+    /**
+     * return a path without the starting filename separator / \
+     */
     private static String normalizePath(final String path) {
         String newPath = "";
         if (path.startsWith(File.separator)) {
