@@ -2,10 +2,12 @@ package utilities;
 
 import java.net.URL;
 
+import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.BooleanControl;
 import javax.sound.sampled.Clip;
+import javax.sound.sampled.DataLine;
 import javax.sound.sampled.Line;
 import javax.sound.sampled.LineEvent;
 import javax.sound.sampled.LineListener;
@@ -56,8 +58,17 @@ public final class Audio {
             return;
         }
         try {
-          final Clip clip = AudioSystem.getClip();
+          final String osName = System.getProperty("os.name");
+          System.out.println(osName);
+          final Clip clip;
           final AudioInputStream inputStream = AudioSystem.getAudioInputStream(song.getURL());
+          if (osName.toUpperCase().contains("WINDOWS")) {
+            clip = AudioSystem.getClip();
+          } else {
+              AudioFormat format = inputStream.getFormat();
+              DataLine.Info info = new DataLine.Info(Clip.class, format);
+              clip = (Clip) AudioSystem.getLine(info);
+          }
           clip.open(inputStream);
           if (loop) {
               clip.loop(Clip.LOOP_CONTINUOUSLY);
