@@ -94,12 +94,10 @@ public class ControllerImpl implements Controller {
     @Override
     public List<String> getPackList() {
         List<String> filenames = new ArrayList<>();
-        filenames.addAll(ResourceLoader.listResourceFiles(JSONS_PATH));
-        filenames = filenames.stream().map(x-> x.substring(0, x.length() - JSON_EXT_LENGTH)).collect(Collectors.toList());
-        filenames.add("pack1");
+        filenames = ResourceLoader.listResourceFiles(JSONS_PATH).stream()
+                .map(x -> x.substring(0, x.length() - JSON_EXT_LENGTH)).collect(Collectors.toList());
         return filenames;
     }
-
 
     @Override
     public void tryToGuess(final Character choosen) {
@@ -158,7 +156,7 @@ public class ControllerImpl implements Controller {
 
             } else {
                 try {
-                    Question q = this.myModel.getAInextQuestion();
+                    final Question q = this.myModel.getAInextQuestion();
                     this.myView.showQuestion(q);
                 } catch (NoMoreQuestionAvailableException e) {
                     e.printStackTrace();
@@ -177,13 +175,11 @@ public class ControllerImpl implements Controller {
 
     private boolean checkWin() {
         if (this.myModel.humanWon()) {
-            this.myView.showWinMessage(
-                    "<html> Hai vinto!<br></br> Il personaggio dell'avversario era: </html>",
+            this.myView.showWinMessage("<html> Hai vinto!<br></br> Il personaggio dell'avversario era: </html>",
                     getAIPic());
             return true;
         } else if (this.myModel.aiWon()) {
-            this.myView.showWinMessage(
-                    "<html>Hai perso...<br></br> Il personaggio dell'avversario era: </html>",
+            this.myView.showWinMessage("<html>Hai perso...<br></br> Il personaggio dell'avversario era: </html>",
                     getAIPic());
             return true;
         }
@@ -208,7 +204,9 @@ public class ControllerImpl implements Controller {
     private List<Character> getStartingCharacters(final String path) {
         final Character[] characters;
         final Gson gson = new GsonBuilder().create();
-        characters = gson.fromJson(new JsonReader(new InputStreamReader(ControllerImpl.class.getResourceAsStream(path))), Character[].class);
+        characters = gson.fromJson(
+                new JsonReader(new InputStreamReader(ControllerImpl.class.getResourceAsStream(path))),
+                Character[].class);
         return Arrays.asList(characters);
     }
 
