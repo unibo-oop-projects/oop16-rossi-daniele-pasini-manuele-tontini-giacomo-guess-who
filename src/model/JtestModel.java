@@ -15,14 +15,13 @@ import utilities.Colors;
 /***/
 public class JtestModel {
 
-    private List<Character> characters;
     private Model model;
 
     /***/
     @Before
     public void initialise() {
-        CharacterBuilder builder = new CharacterBuilder();
-        characters = new ArrayList<>();
+        final CharacterBuilder builder = new CharacterBuilder();
+        final List<Character> characters = new ArrayList<>();
         characters.add(builder.name("Giacomo")
                 .eyeColor(Colors.BROWN)
                 .hairColor(Colors.BROWN)

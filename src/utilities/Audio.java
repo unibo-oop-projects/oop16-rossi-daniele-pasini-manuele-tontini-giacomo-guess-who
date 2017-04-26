@@ -1,6 +1,7 @@
 package utilities;
 
 import java.net.URL;
+import java.util.Locale;
 
 import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioInputStream;
@@ -18,7 +19,7 @@ import javax.sound.sampled.Mixer;
 */
 public final class Audio {
 
-    static final String DEFAULT_PATH = "/audio/";
+    private static final String DEFAULT_PATH = "/audio/";
     private static boolean enabled = true;
 
     private Audio() {
@@ -61,11 +62,11 @@ public final class Audio {
           final String osName = System.getProperty("os.name");
           final Clip clip;
           final AudioInputStream inputStream = AudioSystem.getAudioInputStream(song.getURL());
-          if (osName.toUpperCase().contains("WINDOWS")) {
+          if (osName.toUpperCase(Locale.ENGLISH).contains("WINDOWS")) {
             clip = AudioSystem.getClip();
           } else {
-              AudioFormat format = inputStream.getFormat();
-              DataLine.Info info = new DataLine.Info(Clip.class, format);
+              final AudioFormat format = inputStream.getFormat();
+              final DataLine.Info info = new DataLine.Info(Clip.class, format);
               clip = (Clip) AudioSystem.getLine(info);
           }
           clip.open(inputStream);
@@ -98,8 +99,8 @@ public final class Audio {
             @Override
             public void run() {
                 final Mixer.Info[] infos = AudioSystem.getMixerInfo();
-                for (Mixer.Info info: infos) {
-                    Mixer mixer = AudioSystem.getMixer(info);
+                for (final Mixer.Info info: infos) {
+                    final Mixer mixer = AudioSystem.getMixer(info);
                     for (final Line line: mixer.getSourceLines()) {
                         final BooleanControl bc = (BooleanControl) line.getControl(BooleanControl.Type.MUTE);
                                 if (bc != null) {

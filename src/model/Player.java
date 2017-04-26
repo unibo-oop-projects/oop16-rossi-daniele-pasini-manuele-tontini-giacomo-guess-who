@@ -11,13 +11,13 @@ import java.util.stream.Collectors;
 /**
  * Defines the structure of a generic player.
  */
-public abstract class Player {
+public class Player {
 
     private static final int ATTEMPT = 3;
 
     private Character chosenCharacter;
-    private Map<Character, Boolean> characters;
-    private Set<Question> questionsLeft;
+    private final Map<Character, Boolean> characters;
+    private final Set<Question> questionsLeft;
     private int attemptLeft; //tentativi rimasti per indovinare il personaggio rimasto
 
     /**
@@ -44,7 +44,7 @@ public abstract class Player {
      * @throws NoMoreQuestionAvailableException 
      */
     public Set<Question> getQuestionsLeft() throws NoMoreQuestionAvailableException {
-        if (questionsLeft.size() == 0) {
+        if (questionsLeft.isEmpty()) {
             throw new NoMoreQuestionAvailableException(this.getClass().getName());
         }
         return questionsLeft;
@@ -67,7 +67,7 @@ public abstract class Player {
     }
 
     /**
-     * Answer to a question posed by the oppenent.
+     * Answer to a question posed by the opponent.
      * @param q the question this player should answer
      * @return the answer to the posed question
      */
@@ -82,7 +82,7 @@ public abstract class Player {
      */
     public void questionAsked(final Question q, final boolean answer) {
         questionsLeft.remove(q);
-        if (answer) {   //se la risposta è vera, significa che devo escludere tutti i personaggi che non rispettano il filtro interno alla domanda
+        if (answer) {   //se la risposta ï¿½ vera, significa che devo escludere tutti i personaggi che non rispettano il filtro interno alla domanda
             characters.entrySet().stream().filter(x-> q.getFilter().negate().test(x.getKey())).forEach(y-> characters.replace(y.getKey(), false));
             questionsLeft.removeAll(questionsLeft.stream().filter(x-> x.getType().equals(q.getType())).collect(Collectors.toSet()));
         } else {

@@ -80,7 +80,7 @@ public final class ResourceLoader {
 
     /**
      * List all files within path.
-     * @param path the path tha should be scanned
+     * @param path the path should be scanned
      * @return the list of resources
      */
     public static List<String> listResourceFiles(final String path) {
@@ -88,7 +88,7 @@ public final class ResourceLoader {
         try {
             final File jarFile = new File(ResourceLoader.class.getProtectionDomain().getCodeSource().getLocation().toURI().getPath());
             if (jarFile.isFile()) { // Sei dentro il JAR
-                JarFile jar =  new JarFile(jarFile);
+                final JarFile jar =  new JarFile(jarFile);
                 final Enumeration<JarEntry> entries = jar.entries();
                 while (entries.hasMoreElements()) {
                     final String name = entries.nextElement().getName();

@@ -26,13 +26,6 @@ public class CharacterBuilder {
     private String picPath;
 
     /**
-     * 
-     */
-    public CharacterBuilder() {
-        super();
-    }
-
-    /**
      * @param name .
      * @return .
      */

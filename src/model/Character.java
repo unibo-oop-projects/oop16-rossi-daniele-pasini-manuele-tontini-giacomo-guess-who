@@ -193,7 +193,7 @@ public class Character {
         if (getClass() != obj.getClass()) {
             return false;
         }
-        Character other = (Character) obj;
+        final Character other = (Character) obj;
         if (name == null) {
             if (other.name != null) {
                 return false;

@@ -39,7 +39,6 @@ public class AI extends Player {
      * @throws PendingAIGuessingCharacter if the AI player want to try a guess
      */
     public Question nextQuestion() throws NoMoreQuestionAvailableException, PendingAIGuessingCharacter {
-
         final Map<Question, Double> m = new HashMap<>();
         final Set<Character> charactersLeft = this.getCharacters().entrySet().stream()
                                                                              .filter(x-> x.getValue()).map(x-> x.getKey())
@@ -57,7 +56,7 @@ public class AI extends Player {
                 q-> m.put(q, ((Long) charactersLeft.stream().filter(c -> q.getFilter().test(c)).count()).doubleValue() / charactersLeft.size()));
 
 
-        //Viene prelevata la domanda con il valore corrispondente più vicino al 50% (si utilizza quindi un approccio di distribuzione 50 e 50)
+        //Viene prelevata la domanda con il valore corrispondente piï¿½ vicino al 50% (si utilizza quindi un approccio di distribuzione 50 e 50)
         return m.entrySet().stream().sorted((e1, e2) -> ((Double) (Math.abs(0.5 - e1.getValue()))).compareTo((Double) (Math.abs(0.5 - e2.getValue()))))
        .map(x-> x.getKey())
                 .findFirst()
@@ -76,7 +75,8 @@ public class AI extends Player {
 
     private void chooseGuessCharacter(final Set<Character> set) {
         if (!pendingCharacter.isPresent()) {
-            pendingCharacter = Optional.of((Character) set.toArray()[set.size() -  1]);
+            final Random r = new Random();
+            pendingCharacter = Optional.of((Character) set.toArray()[r.nextInt(set.size())]);
         }
     }
 }
