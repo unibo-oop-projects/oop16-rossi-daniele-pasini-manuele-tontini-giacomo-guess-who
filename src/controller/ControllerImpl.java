@@ -94,9 +94,9 @@ public class ControllerImpl implements Controller {
     @Override
     public List<String> getPackList() {
         List<String> filenames = new ArrayList<>();
-        filenames.addAll(ResourceLoader.listResourceFiles(JSONS_PATH));
-        filenames = filenames.stream().map(x-> x.substring(0, x.length() - JSON_EXT_LENGTH)).collect(Collectors.toList());
-        filenames.add("pack1");
+        filenames = ResourceLoader.listResourceFiles(JSONS_PATH).stream()
+                .map(x-> x.substring(0, x.length() - JSON_EXT_LENGTH))
+                .collect(Collectors.toList());
         return filenames;
     }
 
