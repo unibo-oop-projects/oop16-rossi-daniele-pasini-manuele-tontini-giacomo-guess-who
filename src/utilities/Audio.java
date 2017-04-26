@@ -59,7 +59,6 @@ public final class Audio {
         }
         try {
           final String osName = System.getProperty("os.name");
-          System.out.println(osName);
           final Clip clip;
           final AudioInputStream inputStream = AudioSystem.getAudioInputStream(song.getURL());
           if (osName.toUpperCase().contains("WINDOWS")) {
