@@ -38,7 +38,7 @@ public interface Model {
      * 
      * @return the character chosen by the AI
      */
-    Character getAIchoosenCharacter();
+    Character getAIchosenCharacter();
 
     /**
      * Allow to understand who the turn is.
@@ -62,7 +62,7 @@ public interface Model {
      * Set the character chosen by the human.
      * @param c the chosen character
      */
-    void humanHasChoosenCharacter(Character c);
+    void humanHasChosenCharacter(Character c);
 
     /**
      * Allow the human player to ask a question to AI player (in case it's his turn).

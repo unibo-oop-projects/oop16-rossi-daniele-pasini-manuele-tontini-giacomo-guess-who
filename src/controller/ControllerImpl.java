@@ -59,7 +59,7 @@ public class ControllerImpl implements Controller {
 
     @Override
     public void setHumanCharacter(final Character c) {
-        this.myModel.humanHasChoosenCharacter(c);
+        this.myModel.humanHasChosenCharacter(c);
         this.turnManager();
 
     }
@@ -196,7 +196,7 @@ public class ControllerImpl implements Controller {
      *         the game
      */
     private ImageIcon getAIPic() {
-        return this.myModel.getAIchoosenCharacter().getPic();
+        return this.myModel.getAIchosenCharacter().getPic();
     }
 
     /**

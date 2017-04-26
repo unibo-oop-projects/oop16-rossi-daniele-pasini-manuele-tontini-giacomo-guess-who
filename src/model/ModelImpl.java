@@ -24,7 +24,7 @@ public class ModelImpl implements Model {
     private boolean gameStarted;
     private final Log log;
 
-    private final List<Character> inizialCharacter;
+    private final List<Character> initialCharacter;
 
     /**
      * @param characters all the character that must be used for this match
@@ -32,7 +32,7 @@ public class ModelImpl implements Model {
     public ModelImpl(final List<Character> characters) {
         super();
         this.log = Log.getSingleton();
-        this.inizialCharacter = characters;
+        this.initialCharacter = characters;
         resetGame();
     }
 
@@ -41,8 +41,8 @@ public class ModelImpl implements Model {
         final Random r = new Random();
         this.humanTurn = r.nextBoolean();
         final Set<Question> questions = initializeAnswers();
-        this.human = new Human(inizialCharacter, questions);
-        this.computer = new AI(inizialCharacter, questions);
+        this.human = new Human(initialCharacter, questions);
+        this.computer = new AI(initialCharacter, questions);
         this.gameStarted = false;
 
         log.write("STATUS: Nuova partita");
@@ -70,7 +70,7 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public Character getAIchoosenCharacter() {
+    public Character getAIchosenCharacter() {
         return computer.getChosenCharacter();
     }
 
@@ -96,7 +96,7 @@ public class ModelImpl implements Model {
     // SETTER
 
     @Override
-    public void humanHasChoosenCharacter(final Character c) {
+    public void humanHasChosenCharacter(final Character c) {
         if (!gameStarted) {
             human.setChosenCharacter(c);
             gameStarted = true;
@@ -105,7 +105,7 @@ public class ModelImpl implements Model {
             log.write("Inizia la partita");
         } else {
             throw new IllegalStateException(
-                    "Non è possibile impostare il personaggio una volta che il gioco è iniziato");
+                    "Non ï¿½ possibile impostare il personaggio una volta che il gioco ï¿½ iniziato");
         }
     }
 
@@ -191,9 +191,9 @@ public class ModelImpl implements Model {
         if (!gameStarted) {
             throw new IllegalStateException("Gioco non iniziato");
         } else if (shouldBeHumanTurn && !isHumanTurn()) {
-            throw new IllegalStateException("Non è il turno del giocatore umano");
+            throw new IllegalStateException("Non ï¿½ il turno del giocatore umano");
         } else if (shouldBeHumanTurn ^ true && isHumanTurn()) {
-            throw new IllegalStateException("Non è il turno del giocatore umano");
+            throw new IllegalStateException("Non ï¿½ il turno del giocatore umano");
         }
     }
 

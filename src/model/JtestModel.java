@@ -39,7 +39,7 @@ public class JtestModel {
                 .build());
 
         model = new ModelImpl(characters);
-        model.humanHasChoosenCharacter(characters.get(0));
+        model.humanHasChosenCharacter(characters.get(0));
     }
 
     /***/
