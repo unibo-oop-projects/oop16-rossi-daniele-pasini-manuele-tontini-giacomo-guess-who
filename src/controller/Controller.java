@@ -102,4 +102,9 @@ public interface Controller {
      */
     void tryToGuess(Character choosen);
 
+    /**
+     * Allow to start a new match with the older configuration.
+     */
+    void restartGame();
+
 }
