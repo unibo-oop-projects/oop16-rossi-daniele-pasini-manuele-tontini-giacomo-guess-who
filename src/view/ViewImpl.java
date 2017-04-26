@@ -112,6 +112,7 @@ public class ViewImpl implements View {
         utilityPanel.setOpaque(false);
         questionsPanel.setOpaque(false);
         charactersPanel.setOpaque(false);
+        gridContainer.getViewport().setOpaque(false);
         gridContainer.setOpaque(false);
         aiCharactersLeft.setOpaque(false);
         this.screen = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
@@ -243,7 +244,7 @@ public class ViewImpl implements View {
         int utilityPanelWidth = (int) (frame.getSize().getWidth() * UTILITYPAN_WIDTHPROP);
         int utilityPanelImageWidth = (int) (frame.getSize().getWidth() * UTILITYIMG_WIDTHPROP);
         int questionsPanelHeight = (int) (frame.getSize().getHeight() * QUESTIONPAN_HEIGHTPROP);
-        charactersPanel.setPreferredSize(
+        gridContainer.setPreferredSize(
                 new Dimension((frame.getWidth() - utilityPanelWidth), (frame.getHeight() - questionsPanelHeight)));
         questionsPanel.setPreferredSize(new Dimension((frame.getWidth()), questionsPanelHeight));
         utilityPanel.setPreferredSize(new Dimension(utilityPanelWidth, frame.getHeight() - questionsPanelHeight));
@@ -275,7 +276,7 @@ public class ViewImpl implements View {
         controller.getHumanCharactersLeft().keySet().forEach(character -> {
             final CharacterButton btn = new CharacterButton(character.getPic(),
                     new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "cross.png")),
-                    charactersPanel.getPreferredSize(), GRID_WIDTH, DEFAULT_GRID_HEIGHT);
+                    gridContainer.getPreferredSize(), GRID_WIDTH, DEFAULT_GRID_HEIGHT);
             buttonToCharacter.put(btn, character);
             characterToButton.put(character, btn);
             charactersPanel.add(btn);
