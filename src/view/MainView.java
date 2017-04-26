@@ -66,8 +66,8 @@ public class MainView {
         contentPane.add(Box.createRigidArea(new Dimension(0, VGAP)));
         frame.getMainPanel().add(contentPane, BorderLayout.CENTER);
         frame.pack();
-        frame.setLocation(ScreenResolution.getScreenWidth() - frame.getWidth() / 2,
-                ScreenResolution.getScreenHeight() - frame.getHeight() / 2);
+        frame.setLocation((ScreenResolution.getScreenWidth() - frame.getWidth()) / 2,
+                (ScreenResolution.getScreenHeight() - frame.getHeight()) / 2);
         frame.setVisible(true);
     }
 }

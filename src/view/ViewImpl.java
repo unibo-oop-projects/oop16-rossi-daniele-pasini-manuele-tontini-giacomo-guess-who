@@ -148,8 +148,8 @@ public class ViewImpl implements View {
         frame.getMainPanel().add(utilityPanel, BorderLayout.EAST);
         frame.getMainPanel().add(questionsPanel, BorderLayout.SOUTH);
         frame.pack();
-        frame.setLocation(ScreenResolution.getScreenWidth() - frame.getWidth() / 2,
-                ScreenResolution.getScreenHeight() - frame.getHeight() / 2);
+        frame.setLocation((ScreenResolution.getScreenWidth() - frame.getWidth()) / 2,
+                (ScreenResolution.getScreenHeight() - frame.getHeight()) / 2);
         frame.setVisible(true);
     }
 
