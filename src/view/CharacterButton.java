@@ -80,8 +80,8 @@ public class CharacterButton extends JButton {
 
     private ImageIcon getScaledIcon(final ImageIcon icon, final int containerWidth, final int containerHeight,
             final int imageNumberWidth, final int imageNumberHeight) {
-        int newWidth = containerWidth / imageNumberWidth - 4;
-        int newHeight = containerHeight / imageNumberHeight - 4;
+        int newWidth = (int)(containerWidth / imageNumberWidth - containerWidth*0.01);
+        int newHeight = containerHeight / imageNumberHeight;
         Image image = icon.getImage().getScaledInstance(newWidth, newHeight, Image.SCALE_DEFAULT);
         return new ImageIcon(image);
     }
