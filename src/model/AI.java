@@ -9,8 +9,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
- * Definisce il giocatore dotato di intelligenza artificiale.
- *
+ * Defines the player with artificial intelligence.
  */
 public class AI extends Player {
 
@@ -19,8 +18,8 @@ public class AI extends Player {
     private Optional<Character> pendingCharacter;
 
     /**
-     * @param characters L'insieme dei personaggi del gioco.
-     * @param questions Le domande disponibili per la partita corrente.
+     * @param characters The set of characters for the current match.
+     * @param questions Questions available for the current match.
      */
     public AI(final List<Character> characters, final Set<Question> questions) {
         super(characters, questions);
@@ -30,14 +29,14 @@ public class AI extends Player {
 
     private void chooseCharacter() {
         final int r = new Random().nextInt(this.getCharacters().keySet().size());
-        this.setChoosenCharacter((Character) this.getCharacters().keySet().toArray()[r]); 
+        this.setChosenCharacter((Character) this.getCharacters().keySet().toArray()[r]); 
     }
 
     /**
-     * Determina la prossima domanda che verrà posta al giocatore umano (O notifica che si vuole provare ad indovinare un personaggio).
-     * @return la domanda scelta dalla AI
-     * @throws NoMoreQuestionAvailableException 
-     * @throws PendingAIGuessingCharacter 
+     * Determines the next question that will be asked to the human player (or throws an exception in case the AI want to try the human player character).
+     * @return the question chosen by the AI player
+     * @throws NoMoreQuestionAvailableException in case AI finished his questions (match should be already ended).
+     * @throws PendingAIGuessingCharacter if the AI player want to try a guess
      */
     public Question nextQuestion() throws NoMoreQuestionAvailableException, PendingAIGuessingCharacter {
 
@@ -67,7 +66,7 @@ public class AI extends Player {
 
     /**
      * 
-     * @return se c'è, il personaggio che l'ai pensa sia quello dell'avversario
+     * @return the character that AI player believes is chosen by the opponent
      */
     public Optional<Character> getAIpendingGuess() {
         final Optional<Character> c = pendingCharacter;

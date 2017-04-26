@@ -3,7 +3,7 @@ package model;
 import java.util.function.Predicate;
 
 /**
- *  Rappresenta le domande che vengono poste all'interno del gioco fra il giocatore umano e l'AI.
+ *  It represents the questions that are used inside the game between the human player and the AI.
  */
 public class Question {
 
@@ -12,9 +12,9 @@ public class Question {
     private final Question.TYPE type;
 
     /**
-     * @param text testo della domanda
-     * @param filter filtro della domanda
-     * @param type classe di appartenenza della domanda
+     * @param text question's text
+     * @param filter question's filter
+     * @param type question's type
      */
     public Question(final String text, final Predicate<Character> filter, final TYPE type) {
         this.text = text;
@@ -23,28 +23,28 @@ public class Question {
     }
 
     /**
-     * @return Testo della domanda.
+     * @return the question's text
      */
     public String getText() {
         return text;
     }
 
     /**
-     * @return Il filtro necessario per ottenere i personaggi che rispecchiano le caratteristiche fisiche volute.
+     * @return The filter needed to get the characters that reflect the desired physical characteristics.
      */
     public Predicate<Character> getFilter() {
         return filter;
     }
 
     /**
-     * @return la classe di appartenenza della domanda.
+     * @return the question type
      */
     public TYPE getType() { 
         return this.type;
     }
 
     /**
-     * Definisce le classi di appartenenza delle domande, viene utilizzato per escludere le domande che hanno relazioni fra loro.
+     * It defines the question types, it is used to exclude question that have relationships with each other.
      */
     public enum TYPE {
         /***/

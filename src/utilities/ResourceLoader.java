@@ -17,7 +17,7 @@ import java.util.jar.JarFile;
 import javax.imageio.ImageIO;
 
 /**
- * Effettua il caricamento di varie tipologie di file a runtime incluse in .jar  .
+ * Allow to load resources from a given path (even if the application is run throw a jar file).
  * 
 */
 public final class ResourceLoader {
@@ -27,7 +27,7 @@ public final class ResourceLoader {
     }
 
     /** 
-     * Ritorna un inputStream relativo al file indicato nel parametro path.
+     * Returns an inputStream relative to the file specified in the path parameter.
      * @param path .
      * @return .
      */
@@ -36,7 +36,7 @@ public final class ResourceLoader {
     }
 
     /** 
-     * Ritorna l'URL relativo al file indicato nel parametro path.
+     * Returns an URL relative to the file specified in the path parameter.
      * @param path .
      * @return .
      */
@@ -45,7 +45,7 @@ public final class ResourceLoader {
     }
 
     /**
-     * Carica un file immagine.
+     * Returns a BufferedImage relative to the file specified in the path parameter.
      * @param path .
      * @return .
      */
@@ -59,7 +59,7 @@ public final class ResourceLoader {
     }
 
     /**
-     * Carica un file testuale e lo restituisce sotto forma di stringa.
+     * Returns the content of a text file specified in the path parameter.
      * @param path .
      * @return .
      */
@@ -84,10 +84,9 @@ public final class ResourceLoader {
      * @return the list of resources
      */
     public static List<String> listResourceFiles(final String path) {
-        List<String> filenames = new ArrayList<>();
+        final List<String> filenames = new ArrayList<>();
         try {
-            final File jarFile = new File(ResourceLoader.class.getProtectionDomain().getCodeSource().getLocation().getPath());
-            System.out.println("satana" + jarFile.getPath());
+            final File jarFile = new File(ResourceLoader.class.getProtectionDomain().getCodeSource().getLocation().toURI().getPath());
             if (jarFile.isFile()) { // Sei dentro il JAR
                 JarFile jar =  new JarFile(jarFile);
                 final Enumeration<JarEntry> entries = jar.entries();

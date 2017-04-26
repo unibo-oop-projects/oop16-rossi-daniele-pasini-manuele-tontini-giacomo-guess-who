@@ -7,7 +7,7 @@ import model.Character.Hair;
 import utilities.Colors;
 
 /**
- * Builder per la classe Characters.
+ * Builder for the Character class.
  */
 public class CharacterBuilder {
 
@@ -152,8 +152,8 @@ public class CharacterBuilder {
     }
 
     /**
-     * @return Il personaggio con tutte le proprietà necessarie.
-     * @throws IllegalStateException Lanciata nel caso in cui i parametri non siano corretti.
+     * @return The character with all properties setted
+     * @throws IllegalStateException thrown when parameters are not properly setted
      */
     public Character build() throws IllegalStateException {
         if (name == null || eyeColor == null || skinColor == null || hairType == null || dressType == null || picPath == null) {

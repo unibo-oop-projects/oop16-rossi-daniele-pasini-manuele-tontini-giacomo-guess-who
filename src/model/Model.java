@@ -5,106 +5,106 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * Espone i metodi per il controllo e l'avanzamento del gioco.
+ * Exposes the methods for controlling and advancing the game.
  */
 public interface Model {
 
     /**
-     * Permette di iniziare una nuova partita con la stessa configurazione precedente.
+     * Allows to start a new game with the same previous configuration (same character pack).
      */
     void resetGame();
 
     /**
-     * Definisce quali personaggi sono rimasti al giocatore umano e quali sono già stati scartati per effetto di 
-     * domande precedentemente poste.
-     * @return una mappa in cui ad ogni personaggio è associato true se il personaggio è ancora potenzialmente vincitore, false altrimenti
+     * Defines which characters are left to the human player and which have already been discarded as a result of previously placed questions.
+     * @return a map in which each character is associated true if the character is still the one potentially chosen by the opponent, 
+     * false otherwise
      */
     Map<Character, Boolean> getHumanCharacters();
 
     /**
-     * Raccolta delle domande rimaste al giocatore umano.
-     * @return l'insieme delle domande rimaste al giocatore umano 
+     * Get a set of question left by uman character.
+     * @return a set of question left by uman character
      */
     Set<Question> getHumanQuestions();
 
     /**
-    * Definisce quali personaggi sono rimasti al computer e quali sono già stati scartati per effetto di 
-    * domande precedentemente poste.
-    * @return una mappa in cui ad ogni personaggio è associato true se il personaggio è ancora potenzialmente vincitore, false altrimenti
+    * Defines which characters are left to the AI player and which have already been discarded as a result of previously placed questions.
+    * @return a map in which each character is associated true if the character is still the one potentially chosen by the opponent, 
+    * false otherwise
     */
     Map<Character, Boolean> getAICharacters();
 
     /**
      * 
-     * @return il personaggio scelto dall'AI
+     * @return the character chosen by the AI
      */
     Character getAIchoosenCharacter();
 
     /**
-     * E' il turno del giocatore umano?
-     * @return true se attualmente è il turno del giocatore umano
+     * Allow to understand who the turn is.
+     * @return true if its the human turn
      */
     boolean isHumanTurn();
 
     /**
-     * 
-     * @return true se il giocatore umano ha vinto
+     * Allow to understand if the human won.
+     * @return true if human won, false otherwise
      */
     boolean humanWon();
 
     /**
-     * 
-     * @return true se il computer ha vinto
+     * Allow to understand if the AI player won.
+     * @return true if AI player won, false otherwise
      */
     boolean aiWon();
 
     /**
-     * Imposta il personaggio scelto dal player umano.
-     * @param c il personaggio scelto
+     * Set the character chosen by the human.
+     * @param c the chosen character
      */
     void humanHasChoosenCharacter(Character c);
 
     /**
-     * Consente di porre una domanda al computer (nel caso sia il proprio turno).
-     * @param q La domanda da porre al computer
-     * @return La risposta alla domanda posta
+     * Allow the human player to ask a question to AI player (in case it's his turn).
+     * @param q the question to ask
+     * @return the answer to that question
      */
     boolean askToAI(Question q);
 
     /**
-     * Permette al giocatore umano di provare ad indovinare il personaggio dell'avversario.
-     * @param c il personaggio che il giocatore umano ritiene sia stato scelto dal computer
-     * @throws AttemptException 
+     * Allow the human player to try to guess the AI's chosen character.
+     * @param c the character that human player belives it's chosen by the AI
+     * @throws AttemptException in case human player has no more attempt
      */
     void humanTryToGuess(Character c) throws AttemptException;
 
     /**
-     * Permette di conoscere la domanda che il computer vuole porre al giocatore umano.
-     * @return la prossima domanda che il computer vuole porre all'utente
-     * @throws NoMoreQuestionAvailableException 
-     * @throws PendingAIGuessingCharacter 
+     * Allow to know the question that AI wants to ask to the human player.
+     * @return the next question of AI player
+     * @throws NoMoreQuestionAvailableException (the game should be already ended)
+     * @throws PendingAIGuessingCharacter  (AI want to try a guess)
      */
     Question getAInextQuestion() throws NoMoreQuestionAvailableException, PendingAIGuessingCharacter;
 
     /**
-     * 
-     * @return il personaggio che l'AI ritiene sia stato scelto dal giocatore umano
+     * Allow to know the character AI think is chosen by human player.
+     * @return the character that AI think it's chosen by the human player
      */
     Optional<Character> getAIcharacterGuess();
 
     /**
-     * Permette di notificare al player computer la risposta alla domanda da lui posta al player umano.
-     * @param q la domanda alla quale l'utente ha risposto.
-     * @param answer la risposta alla domanda posta dal computer(AI)
-     * @throws UserLiedException nel caso in cui l'utente menta
+     * Allows to notify the computer player the answer to the question he has sent to the human player before.
+     * @param q the question to which the human player answered.
+     * @param answer the answer given by the human player
+     * @throws UserLiedException if the user lied
      */
     void humanAnswered(Question q, boolean answer) throws UserLiedException;
 
     /**
-     * Fornisce la risposta da parte del giocatore umano all'AI relativamente al suo tentativo di indovinamento.
-     * @param c il personaggio che l'AI ritiene sia stato scelto dal giocatore umano
-     * @param answer la risposta fornita dal giocatore umano
-     * @throws UserLiedException 
+     * Allows to notify the computer player the answer to the guessing question he has sent to the human player before.
+     * @param c the character that AI think it's chosen by the human player
+     * @param answer the answer given by the human player
+     * @throws UserLiedException if the user lied
      */
     void humanAnswered(Character c, boolean answer) throws UserLiedException;
 }

@@ -8,8 +8,7 @@ import utilities.Colors;
 import utilities.ResourceLoader;
 
 /**
- * Rappresenta i vari personaggi del gioco.
- *
+ * Represent the properties of the character used in the game.
  */
 public class Character {
     private final String name;
@@ -27,7 +26,7 @@ public class Character {
     private final String picPath;
 
     /**
-     * Tipi di capelli.
+     * Possible type of hair.
      */
     public enum Hair {
         /***/
@@ -35,7 +34,7 @@ public class Character {
     }
 
     /**
-     * Tipo di vestiti.
+     * Possible types of clothes.
      */
     public enum Dress {
         /***/
@@ -77,28 +76,28 @@ public class Character {
     }
 
     /**
-     * @return il nome del personaggio
+     * @return the name of the character
      */
     public String getName() {
         return name;
     }
 
     /**
-     * @return true se maschio
+     * @return true if the character is a male
      */
     public boolean isMale() {
         return isMale;
     }
 
     /**
-     * @return il colore deglio occhi
+     * @return the eye color of the character
      */
     public Colors getEyeColor() {
         return eyeColor;
     }
 
     /**
-     * @return il colore della pelle
+     * @return the skin color of the character
      */
     public Colors getSkinColor() {
         return skinColor;
@@ -106,7 +105,7 @@ public class Character {
 
 
     /**
-     * @return il colore dei capelli
+     * @return the hair color of the character
      */
     public Optional<Colors> getHairColor() {
         return hairColor;
@@ -114,56 +113,56 @@ public class Character {
 
 
     /**
-     * @return il colore della barba
+     * @return the beard color of the character (if its present)
      */
     public Optional<Colors> getBeardColor() {
         return beardColor;
     }
 
     /**
-     * @return il colore dei baffi
+     * @return the mustache color of the character (if its present)
      */
     public Optional<Colors> getMustacheColor() {
         return mustacheColor;
     }
 
     /**
-     * @return true se ha il cappello
+     * @return true if this character has hat
      */
     public boolean hasHat() {
         return hasHat;
     }
 
     /**
-     * @return true se ha gli orecchini
+     * @return true if the character has earrings
      */
     public boolean hasEarrings() {
         return hasEarrings;
     }
 
     /**
-     * @return true se ha gli occhiali
+     * @return true if this character has glasses
      */
     public boolean hasGlasses() {
         return hasGlasses;
     }
 
     /**
-     * @return il tipo di capelli
+     * @return the type of hair of the character
      */
     public Hair getHairType() {
         return hairType;
     }
 
     /**
-     * @return il tipo di vestito
+     * @return the clothe type of the character
      */
     public Dress getDressType() {
         return dressType;
     }
 
     /**
-     * @return l'immagine che rappresenta il personaggio.
+     * @return the images that represent the character
      */
     public ImageIcon getPic() {
         return new ImageIcon(ResourceLoader.loadImage(picPath));

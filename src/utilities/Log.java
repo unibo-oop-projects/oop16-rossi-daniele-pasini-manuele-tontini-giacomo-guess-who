@@ -12,7 +12,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/***/
+/**
+ * Allow to write log messages along various stream and get the game event history.
+*/
 public final class Log {
 
     private static final String LOG_PATH = "log.txt";
@@ -33,10 +35,10 @@ public final class Log {
     }
 
     /**
-     * Permette di scrivere un messaggio di log in vari stream.
+     * Allow to write log messages along various stream.
      * 
      * @param msg
-     *            il messaggio che si vuole scrivere nei log
+     *            the message tha should be written
      */
     public void write(final String msg) {
         ps.stream().forEach(x -> x.println(getCurrentTime() + " " + msg));
@@ -44,14 +46,14 @@ public final class Log {
 
     /**
      * 
-     * @return lo storico di tutto quello avvenuto nel gioco
+     * @return a list of events that occurred in the game
      */
     public List<String> getHistory() {
         return Collections.unmodifiableList(history);
     }
 
     /**
-     * @return l'istanza singleton di questa classe
+     * @return the singleton istance of this class
      */
     public static Log getSingleton() {
         return Log.SINGLETON;

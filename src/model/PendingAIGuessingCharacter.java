@@ -1,7 +1,7 @@
 package model;
 
 /**
- * Viene lanciata nel momento in cui l'intelligenza artificiale vuole tentare di indovinare anzichè porre una domanda.
+ * Thrown when AI player attempts to guess instead of asking a question.
  */
 public class PendingAIGuessingCharacter extends Exception {
 

@@ -14,7 +14,7 @@ import utilities.Colors;
 import utilities.Log;
 
 /**
- * Definisce i meccanismi di gioco e i metodi per colloquiare col controller.
+ * Defines the gaming mechanisms and methods to talk to the controller.
  */
 public class ModelImpl implements Model {
 
@@ -27,10 +27,7 @@ public class ModelImpl implements Model {
     private final List<Character> inizialCharacter;
 
     /**
-     * 
-     * @param characters
-     *            costituisce l'insieme dei personaggi con i quali si vuole
-     *            giocare
+     * @param characters all the character that must be used for this match
      */
     public ModelImpl(final List<Character> characters) {
         super();
@@ -74,7 +71,7 @@ public class ModelImpl implements Model {
 
     @Override
     public Character getAIchoosenCharacter() {
-        return computer.getChoosenCharacter();
+        return computer.getChosenCharacter();
     }
 
     // MATCH STATE CHECK
@@ -101,10 +98,10 @@ public class ModelImpl implements Model {
     @Override
     public void humanHasChoosenCharacter(final Character c) {
         if (!gameStarted) {
-            human.setChoosenCharacter(c);
+            human.setChosenCharacter(c);
             gameStarted = true;
             log.write("Umano ha scelto " + c.getName());
-            log.write("Computer ha scelto " + computer.getChoosenCharacter().getName());
+            log.write("Computer ha scelto " + computer.getChosenCharacter().getName());
             log.write("Inizia la partita");
         } else {
             throw new IllegalStateException(
@@ -121,7 +118,7 @@ public class ModelImpl implements Model {
             throw new AttemptException();
         }
 
-        boolean answer = computer.getChoosenCharacter().equals(c);
+        boolean answer = computer.getChosenCharacter().equals(c);
         human.triedToGuess(c, answer);
         humanTurn ^= true;
         log.write("UMANO: prova ad indovinare: " + c.getName());
@@ -177,7 +174,7 @@ public class ModelImpl implements Model {
     public void humanAnswered(final Character c, final boolean answer) throws UserLiedException {
         checkGameStatus(false);
 
-        boolean answerCheck = human.getChoosenCharacter().equals(c);
+        boolean answerCheck = human.getChosenCharacter().equals(c);
         if (answerCheck != answer) { // l'utente ha mentito!
             log.write("STATUS: Utente ha mentito");
             throw new UserLiedException(c.getName());

@@ -1,7 +1,7 @@
 package model;
 
 /**
- * Costituisce l'eccezione generata nel caso in cui l'utente risponda in maniera non corretta ad una domanda posta dall'intelligenza artificiale.
+ * Thrown when uman player lie to a question posed by the AI player.
  */
 public class UserLiedException extends Exception {
 
@@ -9,7 +9,7 @@ public class UserLiedException extends Exception {
     private static final long serialVersionUID = 1597238098820152648L;
 
     /**
-     * @param msg Il testo della domanda alla quale l'utente ha mentito
+     * @param msg the text of the question to which the user has lied
      */
     public UserLiedException(final String msg) {
         super("[L'utente ha mentito alla domanda: '" + msg + "']");

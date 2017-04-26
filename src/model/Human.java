@@ -4,14 +4,14 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Definisce il giocatore umano.
+ * Define the human player.
  *
  */
 public class Human extends Player {
 
     /**
-     * @param characters Tutti i personaggi del gioco.
-     * @param questionsLeft Tutte le domande possibili inizialmente.
+     * @param characters all the player available for this match
+     * @param questionsLeft all the question available at match start.
      */
     public Human(final List<Character> characters, final Set<Question> questionsLeft) {
         super(characters, questionsLeft);

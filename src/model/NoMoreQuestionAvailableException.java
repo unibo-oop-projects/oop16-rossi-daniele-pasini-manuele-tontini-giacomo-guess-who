@@ -1,8 +1,7 @@
 package model;
 
 /**
- * Eccezione generata nel caso in cui vengano richieste le domande rimaste ad un giocatore quando in 
- * realtà non ne ha più (gioco terminato).
+ * Exception thrown when questions left to a player are requested but they are no longer available(finish the game).
  */
 public class NoMoreQuestionAvailableException extends Exception {
 

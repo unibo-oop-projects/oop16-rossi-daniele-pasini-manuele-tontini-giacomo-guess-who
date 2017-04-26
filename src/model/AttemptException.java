@@ -1,7 +1,7 @@
 package model;
 
 /**
- * Eccezione lanciata quando un giocatore prova ad indovinare direttamente il personaggio avversario ma non dispone più di tentativi.
+ * Exception thrown when a player tries to guess the opponent's character directly but has no more attempts.
  */
 public class AttemptException extends Exception {
 

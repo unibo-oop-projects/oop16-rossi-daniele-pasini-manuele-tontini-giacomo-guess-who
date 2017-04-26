@@ -9,20 +9,20 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
- * Definisce la struttura di un giocatore generico.
+ * Defines the structure of a generic player.
  */
 public abstract class Player {
 
     private static final int ATTEMPT = 3;
 
-    private Character choosenCharacter;
+    private Character chosenCharacter;
     private Map<Character, Boolean> characters;
     private Set<Question> questionsLeft;
     private int attemptLeft; //tentativi rimasti per indovinare il personaggio rimasto
 
     /**
-     * @param characters L'insieme dei personaggi del gioco.
-     * @param questions Le domande disponibili per la partita corrente.
+     * @param characters the character used for this match by this player
+     * @param questions the question used by this player for the current match
      */
     public Player(final List<Character> characters, final Set<Question> questions) {
         super();
@@ -33,14 +33,14 @@ public abstract class Player {
     }
 
     /**
-     * @return L'insieme dei personaggi che non sono stati esclusi tramite le precedenti domande
+     * @return a map in which every character has a corrisponding marker (true if it's stil a potenzial AI's chosen character, false otherwise)
      */
     public Map<Character, Boolean> getCharacters() {
         return Collections.unmodifiableMap(characters);
     }
 
     /**
-     * @return L'insieme delle domande che non sono ancora state fatte
+     * @return the set of question that could be posed to the opponent by this player
      * @throws NoMoreQuestionAvailableException 
      */
     public Set<Question> getQuestionsLeft() throws NoMoreQuestionAvailableException {
@@ -51,32 +51,34 @@ public abstract class Player {
     }
 
     /**
-     * @return Il personaggio scelto dal giocatore
+     * Get the character chosen by this player.
+     * @return the character chosen by this player
      */
-    public Character getChoosenCharacter() {
-        return choosenCharacter;
+    public Character getChosenCharacter() {
+        return chosenCharacter;
     }
 
     /**
-     * @param choosenCharacter Il personaggio scelto dal giocatore
+     * Set the character chosen by this player.
+     * @param chosenCharacter the character chosen by this player
      */
-    protected void setChoosenCharacter(final Character choosenCharacter) {
-        this.choosenCharacter = choosenCharacter;
+    protected void setChosenCharacter(final Character chosenCharacter) {
+        this.chosenCharacter = chosenCharacter;
     }
 
     /**
-     * 
-     * @param q Costituisce la domanda posta
-     * @return La risposta alla domanda passata come argomento
+     * Answer to a question posed by the oppenent.
+     * @param q the question this player should answer
+     * @return the answer to the posed question
      */
     public boolean answerQuestion(final Question q) {
-        return q.getFilter().test(choosenCharacter);
+        return q.getFilter().test(chosenCharacter);
     }
 
     /**
-     * Elimina i potenziali personaggi dell'avversario in base alla risposta relativa alla domanda passata come argomento.
-     * @param q La domanda posta dal player
-     * @param answer La risposta fornita alla domanda dal player avversario
+     * Eliminates potential opponent characters based on the response to the question passed as argument.
+     * @param q the question that this player asked
+     * @param answer the answer of the question q gaved by the opponent
      */
     public void questionAsked(final Question q, final boolean answer) {
         questionsLeft.remove(q);
@@ -89,9 +91,9 @@ public abstract class Player {
     }
 
     /**
-     * Un giocatore ha provato ad indovinare direttamente il personaggio scelto dall'avversario.
-     * @param c il personaggio che si pensava fosse quello scelto dall'avversario
-     * @param wasHim il personaggio indicato era effettivamente quello scelto?
+     * Put in place the characters left to this player based on the success of guessing attempt.
+     * @param c the character that this player though to be chosen by the opponent
+     * @param wasHim was the character c the character chosen by the opponent?
      */
     public void triedToGuess(final Character c, final boolean wasHim) {
         if (wasHim) {
@@ -104,7 +106,7 @@ public abstract class Player {
 
     /**
      * 
-     * @return il numero di tentativi rimasti
+     * @return the number of guessing attempt left by this player
      */
     public int getAttemptLeft() {
         return this.attemptLeft;
