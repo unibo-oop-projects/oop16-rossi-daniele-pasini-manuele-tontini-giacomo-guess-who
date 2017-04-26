@@ -8,8 +8,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 
 /**
- * Rappresenta una label contenente un testo opzionale e un'immagine gestendo il
- * ridimensionamento di quest'ultima.
+ * Represents label with image and his manage resize.
  *
  */
 @SuppressWarnings("serial")
@@ -20,29 +19,27 @@ public class MyLabel extends JLabel {
 
     /**
      * @param icon
-     *            icona della label
+     *            label icon
      */
     public MyLabel(final ImageIcon icon) {
         super();
         this.setIcon(icon);
         myimage = icon.getImage();
         this.imageObserver = icon.getImageObserver();
-        this.setHorizontalTextPosition(JLabel.CENTER);
-        this.setVerticalTextPosition(JLabel.TOP);
     }
 
     /**
      * @param image
-     *            l'immagine da sovrapporre
+     *            overlayimage
      */
     public void addOverlayImage(final ImageIcon image) {
-        ImageIcon defaultImage = new ImageIcon(myimage);
-        ImageIcon img = new ImageIcon(
+        final ImageIcon defaultImage = new ImageIcon(myimage);
+        final ImageIcon img = new ImageIcon(
                 image.getImage().getScaledInstance((int) (defaultImage.getIconWidth() * SCALEIMAGE_PROP),
                         (int) (defaultImage.getIconHeight() * SCALEIMAGE_PROP), Image.SCALE_DEFAULT));
-        BufferedImage combined = new BufferedImage(defaultImage.getIconWidth(), defaultImage.getIconHeight(),
+        final BufferedImage combined = new BufferedImage(defaultImage.getIconWidth(), defaultImage.getIconHeight(),
                 BufferedImage.TYPE_INT_ARGB);
-        Graphics g = combined.getGraphics();
+        final Graphics g = combined.getGraphics();
         g.drawImage(defaultImage.getImage(), 0, 0, null);
         g.drawImage(img.getImage(), (defaultImage.getIconWidth() - img.getIconWidth()) / 2,
                 (defaultImage.getIconHeight() - img.getIconHeight()) / 2, null);
@@ -51,7 +48,7 @@ public class MyLabel extends JLabel {
 
     /**
      * @param g
-     *            il grafico rappresentante il bottone
+     *            label graphic
      */
     @Override
     public void paint(final Graphics g) {

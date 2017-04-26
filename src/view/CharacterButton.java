@@ -4,88 +4,57 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.image.BufferedImage;
-import java.awt.image.ImageObserver;
-
 import javax.swing.ImageIcon;
-import javax.swing.JButton;
 
 /**
- * Rappresenta i bottoni conteneti le immagini per la selezione del personaggio.
+ * Represents the buttons used to select character.
  *
  */
 @SuppressWarnings("serial")
-public class CharacterButton extends JButton {
-    private final static double TOLLERANCE_PROP=0.01;
-    private Image image;
-    private final ImageObserver imageObserver;
+public class CharacterButton extends MyButton {
+    private static final double TOLLERANCE_PROP = 0.01;
     private final ImageIcon overlayIcon;
 
     /**
      * @param imgIcon
-     *            l'icona del bottone
+     *            The button icon
      * @param overlayIcon
-     *            l'icona da sovrapporre al bottone
+     *            the overlay icon
      * @param containerDim
-     *            la dimensione della grid di bottoni (utile per il calcolo
-     *            della dimensione dell'icona)
+     *            the dimension of buttons grid (used for calculate characters
+     *            icon dimension)
      * @param imageNumberWidth
-     *            numero di immagini per riga (utile per il calcolo della
-     *            dimensione dell'icona)
+     *            number of images in a row (used for calculate characters icon
+     *            dimension)
      * @param imageNumberHeight
-     *            numero di immagini per colonna (utile per il calcolo della
-     *            dimensione dell'icona)
+     *            number of images in a column (used for calculate characters
+     *            icon dimension)
      */
     public CharacterButton(final ImageIcon imgIcon, final ImageIcon overlayIcon, final Dimension containerDim,
             final int imageNumberWidth, final int imageNumberHeight) {
         super();
-        ImageIcon icon = getScaledIcon(imgIcon, (int) containerDim.getWidth(), (int) containerDim.getHeight(),
-                imageNumberWidth, imageNumberHeight);
-        image = icon.getImage();
-        imageObserver = icon.getImageObserver();
+        final int newWidth = (int) (containerDim.getWidth() / imageNumberWidth
+                - containerDim.getWidth() * TOLLERANCE_PROP);
+        final int newHeight = (int) (containerDim.getHeight() / imageNumberHeight
+                - containerDim.getHeight() * TOLLERANCE_PROP);
+        final ImageIcon icon = getScaledIcon(imgIcon, newWidth, newHeight);
+        setPreferredSize(new Dimension(newWidth, newHeight));
+        setIcon(icon);
         this.overlayIcon = new ImageIcon(overlayIcon.getImage().getScaledInstance(icon.getIconWidth(),
                 icon.getIconHeight(), Image.SCALE_DEFAULT));
-        setPreferredSize(new Dimension(icon.getIconWidth(), icon.getIconHeight()));
-        setBorderPainted(false);
-        setOpaque(false);
-        setContentAreaFilled(false);
     }
 
     /**
-     * @return l'immagine contenuta nel bottone
-     */
-    public Image getImage() {
-        return this.image;
-    }
-
-    /**
-     * Aggiunge l'icona della croce ad un bottone quando il personaggio viene
-     * eliminato.
+     * Adds cross icon to a button when the character is deleted.
      */
     public void addOverlayImage() {
-        ImageIcon defaultImage = new ImageIcon(image);
-        BufferedImage combined = new BufferedImage(defaultImage.getIconWidth(), defaultImage.getIconHeight(),
+        final ImageIcon defaultImage = (ImageIcon) getIcon();
+        final BufferedImage combined = new BufferedImage(defaultImage.getIconWidth(), defaultImage.getIconHeight(),
                 BufferedImage.TYPE_INT_ARGB);
-        Graphics g = combined.getGraphics();
+        final Graphics g = combined.getGraphics();
         g.drawImage(defaultImage.getImage(), 0, 0, null);
         g.drawImage(overlayIcon.getImage(), 0, 0, null);
-        this.image = combined;
-    }
-
-    /**
-     * @param g
-     *            il grafico rappresentante il bottone
-     */
-    public void paint(final Graphics g) {
-        super.paintComponent(g);
-        g.drawImage(image, 0, 0, this.getWidth(), this.getHeight(), imageObserver);
-    }
-
-    private ImageIcon getScaledIcon(final ImageIcon icon, final int containerWidth, final int containerHeight,
-            final int imageNumberWidth, final int imageNumberHeight) {
-        int newWidth = (int) (containerWidth / imageNumberWidth - containerWidth * TOLLERANCE_PROP);
-        int newHeight = (int) (containerHeight / imageNumberHeight - containerHeight * TOLLERANCE_PROP);
-        Image image = icon.getImage().getScaledInstance(newWidth, newHeight, Image.SCALE_DEFAULT);
-        return new ImageIcon(image);
+        setIcon(new ImageIcon(combined));
     }
 
 }

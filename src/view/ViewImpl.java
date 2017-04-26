@@ -5,15 +5,14 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FontFormatException;
-import java.awt.GraphicsEnvironment;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
-import java.awt.Rectangle;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -35,11 +34,12 @@ import model.Character;
 import model.Question;
 import utilities.Audio;
 import utilities.ResourceLoader;
+import utilities.ScreenResolution;
 import utilities.Audio.Song;
 
 /**
- * Definisce i metodi per mostrare gli stati del gioco ed interagire con
- * l'utente.
+ * 
+ * Defines methods to show the game states and interact with the user.
  *
  */
 public class ViewImpl implements View {
@@ -78,10 +78,12 @@ public class ViewImpl implements View {
     private final MyLabel logo;
     private final JScrollPane gridContainer;
     private final Controller controller;
-    private final JButton jbtnAsk;
-    private final JButton jbtnAudio;
+    private final ComponentButton jbtnAsk;
+    private final ComponentButton jbtnAudio;
     private final JPanel aiCharactersLeft;
-    private final Rectangle screen;
+    private final int utilityPanelWidth;
+    private final int utilityPanelImageWidth;
+    private final int questionsPanelHeight;
 
     /**
      * @param observer
@@ -89,8 +91,12 @@ public class ViewImpl implements View {
      */
     public ViewImpl(final Controller observer) {
         this.controller = observer;
-        this.frame = new MyFrame(TITLE, new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "Background.png")),
+        this.frame = new MyFrame(TITLE,
+                Optional.of(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "Background.png"))),
                 new BorderLayout());
+        this.utilityPanelWidth = (int) (frame.getSize().getWidth() * UTILITYPAN_WIDTHPROP);
+        this.utilityPanelImageWidth = (int) (frame.getSize().getWidth() * UTILITYIMG_WIDTHPROP);
+        this.questionsPanelHeight = (int) (frame.getSize().getHeight() * QUESTIONPAN_HEIGHTPROP);
         this.charactersPanel = new JPanel(new GridLayout(getOptimalGridHeight(), GRID_WIDTH, GRID_HGAP, GRID_VGAP));
         this.questionsPanel = new JPanel(new GridBagLayout());
         this.utilityPanel = new JPanel();
@@ -105,22 +111,16 @@ public class ViewImpl implements View {
         this.characterToButton = new HashMap<>();
         this.textToQuestion = new HashMap<>();
         this.aiCharacterToLabel = new HashMap<>();
-        this.jbtnAsk = new JButton();
-        this.jbtnAsk.setBorderPainted(false);
-        this.jbtnAsk.setOpaque(false);
-        this.jbtnAsk.setContentAreaFilled(false);
-        this.jbtnAudio = new JButton();
-        this.jbtnAudio.setBorderPainted(false);
-        this.jbtnAudio.setOpaque(false);
-        this.jbtnAudio.setContentAreaFilled(false);
-        this.jbtnAudio.setFocusPainted(false);
+        this.jbtnAsk = new ComponentButton(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AskButton.png")),
+                (int) (questionsPanelHeight * BTNASK_PROP), (int) (questionsPanelHeight * BTNASK_PROP));
+        this.jbtnAudio = new ComponentButton(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AudioEnabled.png")),
+                (int) (utilityPanelImageWidth * BTNAUDIO_PROP), (int) (utilityPanelImageWidth * BTNAUDIO_PROP));
         utilityPanel.setOpaque(false);
         questionsPanel.setOpaque(false);
         charactersPanel.setOpaque(false);
         gridContainer.getViewport().setOpaque(false);
         gridContainer.setOpaque(false);
         aiCharactersLeft.setOpaque(false);
-        this.screen = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
         try {
             for (final LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
@@ -148,7 +148,8 @@ public class ViewImpl implements View {
         frame.getMainPanel().add(utilityPanel, BorderLayout.EAST);
         frame.getMainPanel().add(questionsPanel, BorderLayout.SOUTH);
         frame.pack();
-        frame.setLocation((int) (screen.width - frame.getWidth()) / 2, (int) (screen.height - frame.getHeight()) / 2);
+        frame.setLocation(ScreenResolution.getScreenWidth() - frame.getWidth() / 2,
+                ScreenResolution.getScreenHeight() - frame.getHeight() / 2);
         frame.setVisible(true);
     }
 
@@ -173,11 +174,12 @@ public class ViewImpl implements View {
         jdMessage.setLocation((frame.getWidth() - jdMessage.getWidth()) / 2,
                 (frame.getHeight() - jdMessage.getHeight()) / 2);
         jbClose.addActionListener(e -> {
-            jdMessage.dispose();
-            frame.dispose();
+            System.exit(0);
         });
         jbPlay.addActionListener(e -> {
-            // controller.restartGame();
+            jdMessage.dispose();
+            controller.restartGame();
+            frame.dispose();
         });
         contentPanel.add(lblMessage);
         contentPanel.add(Box.createRigidArea(new Dimension(0, DIALOG_HEIGHT_GAP)));
@@ -188,6 +190,7 @@ public class ViewImpl implements View {
         contentPanel.add(rePlayPanel);
         jdMessage.add(contentPanel);
         jdMessage.pack();
+        Audio.playSound(Song.END_MATCH, false);
         jdMessage.setVisible(true);
     }
 
@@ -247,9 +250,6 @@ public class ViewImpl implements View {
     }
 
     private void setComponentsSize() {
-        final int utilityPanelWidth = (int) (frame.getSize().getWidth() * UTILITYPAN_WIDTHPROP);
-        final int utilityPanelImageWidth = (int) (frame.getSize().getWidth() * UTILITYIMG_WIDTHPROP);
-        final int questionsPanelHeight = (int) (frame.getSize().getHeight() * QUESTIONPAN_HEIGHTPROP);
         gridContainer.setPreferredSize(
                 new Dimension((frame.getWidth() - utilityPanelWidth), (frame.getHeight() - questionsPanelHeight)));
         questionsPanel.setPreferredSize(new Dimension((frame.getWidth()), questionsPanelHeight));
@@ -266,24 +266,17 @@ public class ViewImpl implements View {
                 new Dimension(utilityPanelImageWidth, (int) (frame.getHeight() * UTILITYCOMP_HEIGHTPROP)));
         playerCharcater.setAlignmentX(Component.CENTER_ALIGNMENT);
         utilityPanel.setLayout(new BoxLayout(utilityPanel, BoxLayout.Y_AXIS));
-        jbtnAsk.setPreferredSize(
-                new Dimension((int) (questionsPanelHeight * BTNASK_PROP), (int) (questionsPanelHeight * BTNASK_PROP)));
-        jbtnAudio.setPreferredSize(new Dimension((int) (utilityPanelImageWidth * BTNAUDIO_PROP),
-                (int) (utilityPanelImageWidth * BTNAUDIO_PROP)));
     }
 
     private void inizializeComponents() {
         final double fontSize = questionsPanel.getPreferredSize().getHeight() * FONT_PROP;
         try {
-            final Font font = Font.createFont(Font.TRUETYPE_FONT, ResourceLoader.load(FONT)).deriveFont((float) fontSize);
+            final Font font = Font.createFont(Font.TRUETYPE_FONT, ResourceLoader.load(FONT))
+                    .deriveFont((float) fontSize);
             questionsCmb.setFont(font);
         } catch (FontFormatException | IOException ex) {
             questionsCmb.setFont(new Font("Times New Roman", Font.PLAIN, (int) fontSize));
         }
-        ImageScaler.scaleButtonImage(jbtnAsk,
-                new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AskButton.png")).getImage());
-        ImageScaler.scaleButtonImage(jbtnAudio,
-                new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AudioEnabled.png")).getImage());
         /* Inizialize characters buttons */
         controller.getHumanCharactersLeft().keySet().forEach(character -> {
             final CharacterButton btn = new CharacterButton(character.getPic(),
@@ -363,12 +356,10 @@ public class ViewImpl implements View {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 if (Audio.isEnabled()) {
-                    ImageScaler.scaleButtonImage(jbtnAudio,
-                            new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AudioDisabled.png")).getImage());
+                    jbtnAudio.changeIcon(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AudioDisabled.png")));
                     Audio.enableSound(false);
                 } else {
-                    ImageScaler.scaleButtonImage(jbtnAudio,
-                            new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AudioEnabled.png")).getImage());
+                    jbtnAudio.changeIcon(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AudioEnabled.png")));
                     Audio.enableSound(true);
                 }
             }

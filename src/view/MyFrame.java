@@ -1,19 +1,19 @@
 package view;
 
-import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.GraphicsEnvironment;
 import java.awt.Image;
 import java.awt.LayoutManager;
 import java.awt.Rectangle;
+import java.util.Optional;
 
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 /**
- * Rappresenta la finestra pricipale.
+ * Represents the main window.
  *
  */
 public class MyFrame extends JFrame {
@@ -22,38 +22,43 @@ public class MyFrame extends JFrame {
     private static final double X_PROPORTION = 0.8;
     private static final double Y_PROPORTION = 0.9;
 
-    private final Rectangle screen;
-
     /**
      * @param title
-     *            è il titolo della finestra
+     *            the window title
      * @param lm
-     *            è il layout della finestra
+     *            the window layout
      * @param background
+     *            the background image
      * 
      */
 
-    public MyFrame(final String title, final ImageIcon background, final LayoutManager lm) {
+    @SuppressWarnings("serial")
+    public MyFrame(final String title, final Optional<ImageIcon> background, final LayoutManager lm) {
         super(title);
-        screen = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
+        final Rectangle screen = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
         final Dimension d = new Dimension((int) (screen.width * X_PROPORTION), (int) (screen.height * Y_PROPORTION));
         this.setResizable(false);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setSize(d);
-        JPanel bgPanel = new JPanel() {
-            Image image = background.getImage();
-
-            @Override
-            public void paintComponent(Graphics g) {
-                g.drawImage(image, 0, 0, this);
-            }
-        };
+        this.setMaximumSize(d);
+        JPanel bgPanel;
+        if (background.isPresent()) {
+            bgPanel = new JPanel() {
+                private Image image = background.get().getImage();
+                @Override
+                public void paintComponent(final Graphics g) {
+                    g.drawImage(image, 0, 0, this);
+                }
+            };
+        } else {
+            bgPanel = new JPanel();
+        }
         bgPanel.setLayout(lm);
         this.setContentPane(bgPanel);
     }
 
     /**
-     * @return il pannello principale della finestra
+     * @return the window main panel
      */
     public JPanel getMainPanel() {
         return (JPanel) this.getContentPane();
