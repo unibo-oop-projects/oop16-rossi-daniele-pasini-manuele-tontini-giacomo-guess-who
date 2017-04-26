@@ -30,9 +30,8 @@ public final class ResourceLoader {
      * Returns an inputStream relative to the file specified in the path
      * parameter.
      * 
-     * @param path
-     *            .
-     * @return .
+     * @param path the path relative to the resource needed
+     * @return an inputStream relative to the file specified in the path
      */
     public static InputStream load(final String path) {
         return ResourceLoader.class.getResourceAsStream(path);
@@ -41,21 +40,18 @@ public final class ResourceLoader {
     /**
      * Returns an URL relative to the file specified in the path parameter.
      * 
-     * @param path
-     *            .
-     * @return .
+     * @param path the path relative to the resource needed
+     * @return an URL relative to the file specified in the path
      */
     public static URL getURL(final String path) {
         return ResourceLoader.class.getResource(path);
     }
 
     /**
-     * Returns a BufferedImage relative to the file specified in the path
-     * parameter.
+     * Returns a BufferedImage relative to the file specified in the path parameter.
      * 
-     * @param path
-     *            .
-     * @return .
+     * @param path path the path relative to the resource needed
+     * @return a BufferedImage relative to the file specified in the path
      */
     public static BufferedImage loadImage(final String path) {
         try {
@@ -68,10 +64,8 @@ public final class ResourceLoader {
 
     /**
      * Returns the content of a text file specified in the path parameter.
-     * 
-     * @param path
-     *            .
-     * @return .
+     * @param path the path of the file that should be listed
+     * @return the content of the file read
      */
     public static String loadFile(final String path) {
         final StringBuilder file = new StringBuilder();
@@ -91,8 +85,7 @@ public final class ResourceLoader {
     /**
      * List all files within path.
      * 
-     * @param path
-     *            the path should be scanned
+     * @param path the path that should be scanned
      * @return the list of resources
      */
     public static List<String> listResourceFiles(final String path) {
@@ -124,7 +117,7 @@ public final class ResourceLoader {
 
     private static String normalizePath(final String path) {
         String newPath = "";
-        if (path.startsWith("/")) {
+        if (path.startsWith(File.separator)) {
             newPath = path.substring(1);
         }
         return newPath;
