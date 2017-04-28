@@ -19,6 +19,7 @@ public abstract class MyButton extends JButton {
         setBorderPainted(false);
         setOpaque(false);
         setContentAreaFilled(false);
+        setFocusPainted(false);
     }
 
     /**

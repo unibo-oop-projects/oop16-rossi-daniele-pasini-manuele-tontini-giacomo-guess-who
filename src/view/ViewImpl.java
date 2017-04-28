@@ -50,9 +50,9 @@ public class ViewImpl implements View {
     private static final double UTILITYSPACE_HEIGHTPROP = 0.020;
     private static final double FONT_PROP = 0.2;
     private static final double LOGO_HEIGHTPROP = 0.15;
-    private static final double QUESTIONPAN_WSPACEPROP = 0.05;
+    private static final double QUESTIONPAN_WSPACEPROP = 0.03;
     private static final double QUESTIONPAN_HEIGHTPROP = 0.12;
-    private static final double BTNASK_PROP = 0.40;
+    private static final double BTNASK_PROP = 0.50;
     private static final double BTNAUDIO_PROP = 0.09;
     private static final int GRID_WIDTH = 6;
     private static final int DEFAULT_GRID_HEIGHT = 4;
@@ -100,7 +100,7 @@ public class ViewImpl implements View {
         this.charactersPanel = new JPanel(new GridLayout(getOptimalGridHeight(), GRID_WIDTH, GRID_HGAP, GRID_VGAP));
         this.questionsPanel = new JPanel(new GridBagLayout());
         this.utilityPanel = new JPanel();
-        utilityPanel.setBorder(new EmptyBorder(0, BL_LGAP, 0, BL_RGAP));
+        this.utilityPanel.setBorder(new EmptyBorder(0, BL_LGAP, 0, BL_RGAP));
         this.playerCharcater = new MyLabel(
                 new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "charactersBackground.png")));
         this.questionsCmb = new JComboBox<>();
@@ -115,12 +115,13 @@ public class ViewImpl implements View {
                 (int) (questionsPanelHeight * BTNASK_PROP), (int) (questionsPanelHeight * BTNASK_PROP));
         this.jbtnAudio = new ComponentButton(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AudioEnabled.png")),
                 (int) (utilityPanelImageWidth * BTNAUDIO_PROP), (int) (utilityPanelImageWidth * BTNAUDIO_PROP));
-        utilityPanel.setOpaque(false);
-        questionsPanel.setOpaque(false);
-        charactersPanel.setOpaque(false);
-        gridContainer.getViewport().setOpaque(false);
-        gridContainer.setOpaque(false);
-        aiCharactersLeft.setOpaque(false);
+        this.utilityPanel.setOpaque(false);
+        this.questionsPanel.setOpaque(false);
+        this.charactersPanel.setOpaque(false);
+        this.gridContainer.setBorder(null);
+        this.gridContainer.getViewport().setOpaque(false);
+        this.gridContainer.setOpaque(false);
+        this.aiCharactersLeft.setOpaque(false);
         try {
             for (final LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
@@ -177,9 +178,20 @@ public class ViewImpl implements View {
             System.exit(0);
         });
         jbPlay.addActionListener(e -> {
+            buttonToCharacter.keySet().forEach(button -> {
+                button.resetIconImg();
+                button.removeActionListener(button.getActionListeners()[0]);
+            });
+            setSelectCharacterAL();
+            jbtnAudio.changeIcon(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AudioEnabled.png")));
+            playerCharcater.resetIcon();
+            aiCharacterToLabel.values().forEach(lbl -> lbl.resetIcon());
+            frame.getMainPanel().revalidate();
+            frame.getMainPanel().repaint();
+            Audio.enableSound(true);
             jdMessage.dispose();
             controller.restartGame();
-            frame.dispose();
+            // frame.dispose();
         });
         contentPanel.add(lblMessage);
         contentPanel.add(Box.createRigidArea(new Dimension(0, DIALOG_HEIGHT_GAP)));
@@ -190,6 +202,7 @@ public class ViewImpl implements View {
         contentPanel.add(rePlayPanel);
         jdMessage.add(contentPanel);
         jdMessage.pack();
+        jdMessage.setLocationRelativeTo(frame);
         Audio.playSound(Song.END_MATCH, false);
         jdMessage.setVisible(true);
     }
@@ -299,56 +312,6 @@ public class ViewImpl implements View {
             aiCharactersLeft.add(tmp);
         });
         /*
-         * Create try to guess actionlistener: when button is clicked confirm
-         * dialog appears,if the user confirm is choice the controller is
-         * notified
-         */
-        final ActionListener possibleAICharacter = new ActionListener() {
-            @Override
-            public void actionPerformed(final ActionEvent e) {
-                Audio.playSound(Song.BUTTON_CLICK, false);
-                JButton jb = (JButton) e.getSource();
-                String characterName = buttonToCharacter.get(jb).getName();
-                int res = JOptionPane.showConfirmDialog(frame,
-                        "Pensi che " + characterName + " sia il personaggio dell'avversario?", "",
-                        JOptionPane.YES_NO_OPTION);
-                if (res == 0) {
-                    controller.tryToGuess(buttonToCharacter.get(jb));
-                }
-
-            }
-        };
-        /*
-         * Create select character actionlistener: when button is clicked
-         * confirm dialog appears,if the user confirm is choice the controller
-         * is notified and the GUI is refreshed
-         */
-        final ActionListener selectCharacter = new ActionListener() {
-            @Override
-            public void actionPerformed(final ActionEvent e) {
-                Audio.playSound(Song.BUTTON_CLICK, false);
-                JButton jb = (JButton) e.getSource();
-                String characterName = buttonToCharacter.get(jb).getName();
-
-                int res = JOptionPane.showConfirmDialog(frame,
-                        "Vuoi utilizzare " + characterName + " come personaggio per la partita?", "",
-                        JOptionPane.YES_NO_OPTION);
-                if (res == 0) {
-                    playerCharcater.addOverlayImage(buttonToCharacter.get(jb).getPic());
-                    buttonToCharacter.keySet().forEach(a -> a.removeActionListener(this));
-                    buttonToCharacter.keySet().forEach(f -> f.addActionListener(possibleAICharacter));
-                    questionsPanel.add(questionsCmb);
-                    questionsPanel.add(Box.createRigidArea(
-                            new Dimension((int) (frame.getSize().getWidth() * QUESTIONPAN_WSPACEPROP), 0)));
-                    questionsPanel.add(jbtnAsk);
-                    frame.getMainPanel().revalidate();
-                    frame.getMainPanel().repaint();
-                    SwingUtilities.updateComponentTreeUI(questionsPanel);
-                    controller.setHumanCharacter(buttonToCharacter.get(jb));
-                }
-            }
-        };
-        /*
          * Create audio button actionlistener: when button is clicked button
          * image and audio state are changed
          */
@@ -379,9 +342,68 @@ public class ViewImpl implements View {
             }
         };
         /* Add actionlisteners to buttons */
+        setSelectCharacterAL();
         jbtnAudio.addActionListener(audio);
         jbtnAsk.addActionListener(ask);
+
+    }
+
+    private void setSelectCharacterAL() {
+        /*
+         * Create select character actionlistener: when button is clicked
+         * confirm dialog appears,if the user confirm is choice the controller
+         * is notified and the GUI is refreshed
+         */
+        final ActionListener selectCharacter = new ActionListener() {
+            @Override
+            public void actionPerformed(final ActionEvent e) {
+                Audio.playSound(Song.BUTTON_CLICK, false);
+                JButton jb = (JButton) e.getSource();
+                String characterName = buttonToCharacter.get(jb).getName();
+
+                int res = JOptionPane.showConfirmDialog(frame,
+                        "Vuoi utilizzare " + characterName + " come personaggio per la partita?", "",
+                        JOptionPane.YES_NO_OPTION);
+                if (res == 0) {
+                    playerCharcater.addOverlayImage(buttonToCharacter.get(jb).getPic());
+                    buttonToCharacter.keySet().forEach(a -> a.removeActionListener(this));
+                    setPossibleAICharacterAL();
+                    questionsPanel.add(questionsCmb);
+                    questionsPanel.add(Box.createRigidArea(
+                            new Dimension((int) (frame.getSize().getWidth() * QUESTIONPAN_WSPACEPROP), 0)));
+                    questionsPanel.add(jbtnAsk);
+                    frame.getMainPanel().revalidate();
+                    frame.getMainPanel().repaint();
+                    SwingUtilities.updateComponentTreeUI(questionsPanel);
+                    controller.setHumanCharacter(buttonToCharacter.get(jb));
+                }
+            }
+        };
         buttonToCharacter.keySet().forEach(button -> button.addActionListener(selectCharacter));
+    }
+
+    private void setPossibleAICharacterAL() {
+        /*
+         * Create try to guess actionlistener: when button is clicked confirm
+         * dialog appears,if the user confirm is choice the controller is
+         * notified
+         */
+        final ActionListener possibleAICharacter = new ActionListener() {
+            @Override
+            public void actionPerformed(final ActionEvent e) {
+                Audio.playSound(Song.BUTTON_CLICK, false);
+                JButton jb = (JButton) e.getSource();
+                String characterName = buttonToCharacter.get(jb).getName();
+                int res = JOptionPane.showConfirmDialog(frame,
+                        "Pensi che " + characterName + " sia il personaggio dell'avversario?", "",
+                        JOptionPane.YES_NO_OPTION);
+                if (res == 0) {
+                    controller.tryToGuess(buttonToCharacter.get(jb));
+                }
+
+            }
+        };
+        buttonToCharacter.keySet().forEach(f -> f.addActionListener(possibleAICharacter));
     }
 
 }

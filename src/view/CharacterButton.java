@@ -14,6 +14,7 @@ import javax.swing.ImageIcon;
 public class CharacterButton extends MyButton {
     private static final double TOLLERANCE_PROP = 0.01;
     private final ImageIcon overlayIcon;
+    private final ImageIcon defaultIconImg;
 
     /**
      * @param imgIcon
@@ -38,6 +39,7 @@ public class CharacterButton extends MyButton {
         final int newHeight = (int) (containerDim.getHeight() / imageNumberHeight
                 - containerDim.getHeight() * TOLLERANCE_PROP);
         final ImageIcon icon = getScaledIcon(imgIcon, newWidth, newHeight);
+        this.defaultIconImg = icon;
         setPreferredSize(new Dimension(newWidth, newHeight));
         setIcon(icon);
         this.overlayIcon = new ImageIcon(overlayIcon.getImage().getScaledInstance(icon.getIconWidth(),
@@ -55,6 +57,13 @@ public class CharacterButton extends MyButton {
         g.drawImage(defaultImage.getImage(), 0, 0, null);
         g.drawImage(overlayIcon.getImage(), 0, 0, null);
         setIcon(new ImageIcon(combined));
+    }
+
+    /**
+     * 
+     */
+    public void resetIconImg() {
+        setIcon(defaultIconImg);
     }
 
 }

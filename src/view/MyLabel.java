@@ -15,6 +15,7 @@ import javax.swing.JLabel;
 public class MyLabel extends JLabel {
     private static final double SCALEIMAGE_PROP = 0.65;
     private Image myimage;
+    private final Image defaultImg;
     private final ImageObserver imageObserver;
 
     /**
@@ -24,6 +25,7 @@ public class MyLabel extends JLabel {
     public MyLabel(final ImageIcon icon) {
         super();
         this.setIcon(icon);
+        defaultImg = icon.getImage();
         myimage = icon.getImage();
         this.imageObserver = icon.getImageObserver();
     }
@@ -44,6 +46,13 @@ public class MyLabel extends JLabel {
         g.drawImage(img.getImage(), (defaultImage.getIconWidth() - img.getIconWidth()) / 2,
                 (defaultImage.getIconHeight() - img.getIconHeight()) / 2, null);
         myimage = combined;
+    }
+
+    /**
+     * 
+     */
+    public void resetIcon() {
+        myimage = defaultImg;
     }
 
     /**

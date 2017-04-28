@@ -45,6 +45,7 @@ public class MyFrame extends JFrame {
         if (background.isPresent()) {
             bgPanel = new JPanel() {
                 private Image image = background.get().getImage();
+
                 @Override
                 public void paintComponent(final Graphics g) {
                     g.drawImage(image, 0, 0, this);
