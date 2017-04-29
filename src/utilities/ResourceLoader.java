@@ -44,7 +44,7 @@ public final class ResourceLoader {
      * @return an URL relative to the file specified in the path
      */
     public static URL getURL(final String path) {
-        return ResourceLoader.class.getResource(path);
+            return ResourceLoader.class.getResource(path);
     }
 
     /**
@@ -72,10 +72,7 @@ public final class ResourceLoader {
         try (InputStream in = ResourceLoader.load(path);
                 BufferedReader br = new BufferedReader(new InputStreamReader(in))) {
 
-            String line;
-            while ((line = br.readLine()) != null) {
-                file.append(line);
-            }
+            br.lines().forEach(x-> file.append(x));
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -120,7 +117,7 @@ public final class ResourceLoader {
      */
     private static String normalizePath(final String path) {
         String newPath = "";
-        if (path.startsWith(File.separator)) {
+        if (path.startsWith("/") || path.startsWith("\\")) {
             newPath = path.substring(1);
         }
         return newPath;

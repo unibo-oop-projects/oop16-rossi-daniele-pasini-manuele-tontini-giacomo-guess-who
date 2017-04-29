@@ -39,11 +39,9 @@ public class AI extends Player {
      * @throws PendingAIGuessingCharacter if the AI player want to try a guess
      */
     public Question nextQuestion() throws NoMoreQuestionAvailableException, PendingAIGuessingCharacter {
-        final Map<Question, Double> m = new HashMap<>();
         final Set<Character> charactersLeft = this.getCharacters().entrySet().stream()
                                                                              .filter(x-> x.getValue()).map(x-> x.getKey())
                                                                              .collect(Collectors.toSet());
-
         final Random r = new Random();
 
         if (pendingCharacter.isPresent() || getAttemptLeft() >= 0 && charactersLeft.size() < AI.GUESS_LOWER_THRESHOLD && r.nextBoolean()) {
@@ -51,12 +49,14 @@ public class AI extends Player {
             throw new PendingAIGuessingCharacter();
         }
 
+        final Map<Question, Double> m = new HashMap<>();
+
         // Associa ad ogni domanda il rapporto fra i personaggi che corrispondono fisicamente alla domanda sul totale dei personaggi rimasti
         this.getQuestionsLeft().forEach(
                 q-> m.put(q, ((Long) charactersLeft.stream().filter(c -> q.getFilter().test(c)).count()).doubleValue() / charactersLeft.size()));
 
 
-        //Viene prelevata la domanda con il valore corrispondente pi� vicino al 50% (si utilizza quindi un approccio di distribuzione 50 e 50)
+        //Viene prelevata la domanda con il valore corrispondente piu' vicino al 50% (si utilizza quindi un approccio di distribuzione 50 e 50)
         return m.entrySet().stream().sorted((e1, e2) -> ((Double) (Math.abs(0.5 - e1.getValue()))).compareTo((Double) (Math.abs(0.5 - e2.getValue()))))
        .map(x-> x.getKey())
                 .findFirst()
