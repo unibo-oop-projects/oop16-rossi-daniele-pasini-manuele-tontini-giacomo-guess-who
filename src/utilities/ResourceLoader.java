@@ -72,7 +72,7 @@ public final class ResourceLoader {
         try (InputStream in = ResourceLoader.load(path);
                 BufferedReader br = new BufferedReader(new InputStreamReader(in))) {
 
-            br.lines().forEach(x-> file.append(x));
+            br.lines().forEach(x-> file.append(x + System.getProperty("line.separator")));
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -104,7 +104,7 @@ public final class ResourceLoader {
                 }
                 jar.close();
             } else { // // Application executed throw IDE
-                filenames.addAll(Arrays.asList(ResourceLoader.loadFile(path).split("\n")));
+                filenames.addAll(Arrays.asList(ResourceLoader.loadFile(path).split(System.getProperty("line.separator"))));
             }
         } catch (Exception e) {
             e.printStackTrace();
