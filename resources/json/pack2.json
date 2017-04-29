@@ -1,0 +1,418 @@
+[
+  {
+    "name": "Alessandro",
+    "isMale": true,
+    "eyeColor": "BROWN",
+    "skinColor": "PINK",
+    "hairColor": {
+      "value": "BLACK"
+    },
+    "beardColor": {},
+    "mustacheColor": {
+      "value": "BLACK"
+    },
+    "hasHat": false,
+    "hasEarrings": false,
+    "hasGlasses": false,
+    "hairType": "CURLY",
+    "dressType": "TSHIRT",
+    "picPath": "/images/pack2/Alessandro.png"
+  },
+  {
+    "name": "Alfredo",
+    "isMale": true,
+    "eyeColor": "BLUE",
+    "skinColor": "PINK",
+    "hairColor": {
+      "value": "BROWN"
+    },
+    "beardColor": {},
+    "mustacheColor": {
+      "value": "BROWN"
+    },
+    "hasHat": false,
+    "hasEarrings": false,
+    "hasGlasses": false,
+    "hairType": "STRAIGHT",
+    "dressType": "TSHIRT",
+    "picPath": "/images/pack2/Alfredo.png"
+  },
+  {
+    "name": "Anita",
+    "isMale": false,
+    "eyeColor": "BLUE",
+    "skinColor": "PINK",
+    "hairColor": {
+      "value": "YELLOW"
+    },
+    "beardColor": {},
+    "mustacheColor": {},
+    "hasHat": false,
+    "hasEarrings": false,
+    "hasGlasses": false,
+    "hairType": "STRAIGHT",
+    "dressType": "TSHIRT",
+    "picPath": "/images/pack2/Anita.png"
+  },
+  {
+    "name": "Anna",
+    "isMale": false,
+    "eyeColor": "BROWN",
+    "skinColor": "PINK",
+    "hairColor": {
+      "value": "BLACK"
+    },
+    "beardColor": {},
+    "mustacheColor": {},
+    "hasHat": false,
+    "hasEarrings": true,
+    "hasGlasses": false,
+    "hairType": "CURLY",
+    "dressType": "TSHIRT",
+    "picPath": "/images/pack2/Anna.png"
+  },
+  {
+    "name": "Bernardo",
+    "isMale": true,
+    "eyeColor": "BROWN",
+    "skinColor": "PINK",
+    "hairColor": {
+      "value": "BROWN"
+    },
+    "beardColor": {},
+    "mustacheColor": {},
+    "hasHat": true,
+    "hasEarrings": false,
+    "hasGlasses": false,
+    "hairType": "STRAIGHT",
+    "dressType": "TSHIRT",
+    "picPath": "/images/pack2/Bernardo.png"
+  },
+  {
+    "name": "Carlo",
+    "isMale": true,
+    "eyeColor": "BROWN",
+    "skinColor": "PINK",
+    "hairColor": {
+      "value": "YELLOW"
+    },
+    "beardColor": {},
+    "mustacheColor": {
+      "value": "YELLOW"
+    },
+    "hasHat": false,
+    "hasEarrings": false,
+    "hasGlasses": false,
+    "hairType": "STRAIGHT",
+    "dressType": "TSHIRT",
+    "picPath": "/images/pack2/Carlo.png"
+  },
+  {
+    "name": "Chiara",
+    "isMale": false,
+    "eyeColor": "BROWN",
+    "skinColor": "PINK",
+    "hairColor": {
+      "value": "BROWN"
+    },
+    "beardColor": {},
+    "mustacheColor": {},
+    "hasHat": true,
+    "hasEarrings": false,
+    "hasGlasses": true,
+    "hairType": "CURLY",
+    "dressType": "SHIRT",
+    "picPath": "/images/pack2/Chiara.png"
+  },
+  {
+    "name": "Davide",
+    "isMale": true,
+    "eyeColor": "BROWN",
+    "skinColor": "PINK",
+    "hairColor": {
+      "value": "YELLOW"
+    },
+    "beardColor": {
+      "value": "YELLOW"
+    },
+    "mustacheColor": {},
+    "hasHat": false,
+    "hasEarrings": false,
+    "hasGlasses": false,
+    "hairType": "CURLY",
+    "dressType": "TSHIRT",
+    "picPath": "/images/pack2/Davide.png"
+  },
+  {
+    "name": "Ernesto",
+    "isMale": true,
+    "eyeColor": "BROWN",
+    "skinColor": "PINK",
+    "hairColor": {
+      "value": "YELLOW"
+    },
+    "beardColor": {},
+    "mustacheColor": {},
+    "hasHat": true,
+    "hasEarrings": false,
+    "hasGlasses": false,
+    "hairType": "CURLY",
+    "dressType": "TSHIRT",
+    "picPath": "/images/pack2/Ernesto.png"
+  },
+  {
+    "name": "Filippo",
+    "isMale": true,
+    "eyeColor": "BROWN",
+    "skinColor": "PINK",
+    "hairColor": {
+      "value": "BLACK"
+    },
+    "beardColor": {
+      "value": "BLACK"
+    },
+    "mustacheColor": {},
+    "hasHat": false,
+    "hasEarrings": false,
+    "hasGlasses": false,
+    "hairType": "CURLY",
+    "dressType": "SHIRT",
+    "picPath": "/images/pack2/Filippo.png"
+  },
+  {
+    "name": "Giacomo",
+    "isMale": true,
+    "eyeColor": "BROWN",
+    "skinColor": "PINK",
+    "hairColor": {},
+    "beardColor": {},
+    "mustacheColor": {},
+    "hasHat": false,
+    "hasEarrings": false,
+    "hasGlasses": false,
+    "hairType": "BALD",
+    "dressType": "TSHIRT",
+    "picPath": "/images/pack2/Giacomo.png"
+  },
+  {
+    "name": "Giorgio",
+    "isMale": true,
+    "eyeColor": "BROWN",
+    "skinColor": "PINK",
+    "hairColor": {},
+    "beardColor": {},
+    "mustacheColor": {},
+    "hasHat": true,
+    "hasEarrings": false,
+    "hasGlasses": false,
+    "hairType": "BALD",
+    "dressType": "TSHIRT",
+    "picPath": "/images/pack2/Giorgio.png"
+  },
+  {
+    "name": "Giuseppe",
+    "isMale": true,
+    "eyeColor": "BROWN",
+    "skinColor": "PINK",
+    "hairColor": {
+      "value": "YELLOW"
+    },
+    "beardColor": {},
+    "mustacheColor": {},
+    "hasHat": false,
+    "hasEarrings": false,
+    "hasGlasses": true,
+    "hairType": "CURLY",
+    "dressType": "SHIRT",
+    "picPath": "/images/pack2/Giuseppe.png"
+  },
+  {
+    "name": "Guglielmo",
+    "isMale": true,
+    "eyeColor": "BROWN",
+    "skinColor": "PINK",
+    "hairColor": {},
+    "beardColor": {
+      "value": "YELLOW"
+    },
+    "mustacheColor": {},
+    "hasHat": false,
+    "hasEarrings": false,
+    "hasGlasses": false,
+    "hairType": "BALD",
+    "dressType": "TSHIRT",
+    "picPath": "/images/pack2/Guglielmo.png"
+  },
+  {
+    "name": "Manuele",
+    "isMale": true,
+    "eyeColor": "BROWN",
+    "skinColor": "PINK",
+    "hairColor": {
+      "value": "BROWN"
+    },
+    "beardColor": {},
+    "mustacheColor": {
+      "value": "BROWN"
+    },
+    "hasHat": false,
+    "hasEarrings": false,
+    "hasGlasses": false,
+    "hairType": "CURLY",
+    "dressType": "SWEATSHIRT",
+    "picPath": "/images/pack2/Manuele.png"
+  },
+  {
+    "name": "Marco",
+    "isMale": true,
+    "eyeColor": "BROWN",
+    "skinColor": "PINK",
+    "hairColor": {
+      "value": "BROWN"
+    },
+    "beardColor": {},
+    "mustacheColor": {},
+    "hasHat": false,
+    "hasEarrings": false,
+    "hasGlasses": false,
+    "hairType": "CURLY",
+    "dressType": "JACKET",
+    "picPath": "/images/pack2/Marco.png"
+  },
+  {
+    "name": "Maria",
+    "isMale": false,
+    "eyeColor": "BROWN",
+    "skinColor": "PINK",
+    "hairColor": {
+      "value": "BROWN"
+    },
+    "beardColor": {},
+    "mustacheColor": {},
+    "hasHat": true,
+    "hasEarrings": false,
+    "hasGlasses": false,
+    "hairType": "STRAIGHT",
+    "dressType": "TSHIRT",
+    "picPath": "/images/pack2/Maria.png"
+  },
+  {
+    "name": "Paolo",
+    "isMale": true,
+    "eyeColor": "BROWN",
+    "skinColor": "PINK",
+    "hairColor": {
+      "value": "WHITE"
+    },
+    "beardColor": {},
+    "mustacheColor": {},
+    "hasHat": false,
+    "hasEarrings": false,
+    "hasGlasses": true,
+    "hairType": "CURLY",
+    "dressType": "TSHIRT",
+    "picPath": "/images/pack2/Paolo.png"
+  },
+  {
+    "name": "Pietro",
+    "isMale": true,
+    "eyeColor": "BLUE",
+    "skinColor": "PINK",
+    "hairColor": {
+      "value": "WHITE"
+    },
+    "beardColor": {},
+    "mustacheColor": {},
+    "hasHat": false,
+    "hasEarrings": false,
+    "hasGlasses": false,
+    "hairType": "CURLY",
+    "dressType": "TSHIRT",
+    "picPath": "/images/pack2/Pietro.png"
+  },
+  {
+    "name": "Riccardo",
+    "isMale": true,
+    "eyeColor": "BROWN",
+    "skinColor": "PINK",
+    "hairColor": {
+      "value": "BROWN"
+    },
+    "beardColor": {
+      "value": "BROWN"
+    },
+    "mustacheColor": {
+      "value": "BROWN"
+    },
+    "hasHat": false,
+    "hasEarrings": false,
+    "hasGlasses": false,
+    "hairType": "BALD",
+    "dressType": "TSHIRT",
+    "picPath": "/images/pack2/Riccardo.png"
+  },
+  {
+    "name": "Roberto",
+    "isMale": true,
+    "eyeColor": "BLUE",
+    "skinColor": "PINK",
+    "hairColor": {
+      "value": "BROWN"
+    },
+    "beardColor": {},
+    "mustacheColor": {},
+    "hasHat": false,
+    "hasEarrings": false,
+    "hasGlasses": false,
+    "hairType": "STRAIGHT",
+    "dressType": "TSHIRT",
+    "picPath": "/images/pack2/Roberto.png"
+  },
+  {
+    "name": "Samuele",
+    "isMale": true,
+    "eyeColor": "BROWN",
+    "skinColor": "PINK",
+    "hairColor": {},
+    "beardColor": {},
+    "mustacheColor": {},
+    "hasHat": false,
+    "hasEarrings": false,
+    "hasGlasses": true,
+    "hairType": "BALD",
+    "dressType": "SHIRT",
+    "picPath": "/images/pack2/Samuele.png"
+  },
+  {
+    "name": "Susanna",
+    "isMale": false,
+    "eyeColor": "BROWN",
+    "skinColor": "PINK",
+    "hairColor": {
+      "value": "WHITE"
+    },
+    "beardColor": {},
+    "mustacheColor": {},
+    "hasHat": false,
+    "hasEarrings": false,
+    "hasGlasses": false,
+    "hairType": "STRAIGHT",
+    "dressType": "SHIRT",
+    "picPath": "/images/pack2/Susanna.png"
+  },
+  {
+    "name": "Tommaso",
+    "isMale": true,
+    "eyeColor": "BLUE",
+    "skinColor": "PINK",
+    "hairColor": {},
+    "beardColor": {},
+    "mustacheColor": {},
+    "hasHat": false,
+    "hasEarrings": false,
+    "hasGlasses": true,
+    "hairType": "BALD",
+    "dressType": "TSHIRT",
+    "picPath": "/images/pack2/Tommaso.png"
+  }
+]
