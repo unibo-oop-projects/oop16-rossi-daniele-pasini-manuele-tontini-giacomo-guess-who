@@ -182,16 +182,16 @@ public class ViewImpl implements View {
                 button.resetIconImg();
                 button.removeActionListener(button.getActionListeners()[0]);
             });
+            Audio.stopSound(Song.END_MATCH);
+            Audio.resumeSong(Song.BACKGROUND);
             setSelectCharacterAL();
             jbtnAudio.changeIcon(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AudioEnabled.png")));
             playerCharcater.resetIcon();
             aiCharacterToLabel.values().forEach(lbl -> lbl.resetIcon());
             frame.getMainPanel().revalidate();
             frame.getMainPanel().repaint();
-            Audio.enableSound(true);
             jdMessage.dispose();
             controller.restartGame();
-            // frame.dispose();
         });
         contentPanel.add(lblMessage);
         contentPanel.add(Box.createRigidArea(new Dimension(0, DIALOG_HEIGHT_GAP)));
@@ -203,6 +203,7 @@ public class ViewImpl implements View {
         jdMessage.add(contentPanel);
         jdMessage.pack();
         jdMessage.setLocationRelativeTo(frame);
+        Audio.pauseSound(Song.BACKGROUND);
         Audio.playSound(Song.END_MATCH, false);
         jdMessage.setVisible(true);
     }
