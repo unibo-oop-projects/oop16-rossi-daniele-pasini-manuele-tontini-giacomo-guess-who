@@ -86,7 +86,7 @@ public final class Audio {
                 public void update(final LineEvent event) {
                     if (event.getType().equals(LineEvent.Type.STOP)) {
                         clips.remove(song);
-                        clip.close();
+                        //clip.close();
                     }
                 }
             });
@@ -105,6 +105,7 @@ public final class Audio {
         if (clip != null && clip.isRunning()) {
             clip.stop();
             clip.drain();
+            clip.close();
         }
     }
 
