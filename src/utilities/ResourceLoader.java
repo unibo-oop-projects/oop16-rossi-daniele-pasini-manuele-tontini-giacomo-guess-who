@@ -69,10 +69,11 @@ public final class ResourceLoader {
      */
     public static String loadFile(final String path) {
         final StringBuilder file = new StringBuilder();
+        final String lineFeed = System.getProperty("line.separator");
         try (InputStream in = ResourceLoader.load(path);
                 BufferedReader br = new BufferedReader(new InputStreamReader(in))) {
 
-            br.lines().forEach(x-> file.append(x + System.getProperty("line.separator")));
+            br.lines().forEach(x-> file.append(x + lineFeed));
         } catch (IOException e) {
             e.printStackTrace();
         }
