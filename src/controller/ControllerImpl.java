@@ -1,6 +1,5 @@
 package controller;
 
-import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -10,7 +9,6 @@ import java.util.stream.Collectors;
 import javax.swing.ImageIcon;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.google.gson.stream.JsonReader;
 import model.Model;
 import model.ModelImpl;
 import model.NoMoreQuestionAvailableException;
@@ -197,8 +195,7 @@ public class ControllerImpl implements Controller {
     private List<Character> getStartingCharacters(final String path) {
         final Character[] characters;
         final Gson gson = new GsonBuilder().create();
-        characters = gson.fromJson(new JsonReader(new InputStreamReader(ResourceLoader.load(path))), 
-                Character[].class);
+        characters = gson.fromJson(ResourceLoader.loadFile(path), Character[].class);
         return Arrays.asList(characters);
     }
 
