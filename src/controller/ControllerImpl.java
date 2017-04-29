@@ -134,8 +134,6 @@ public class ControllerImpl implements Controller {
     @Override
     public void restartGame() {
         this.myModel.resetGame();
-        this.myView = new ViewImpl(this);
-        this.myView.showView();
     }
 
     /* Utility Methods */
@@ -199,8 +197,7 @@ public class ControllerImpl implements Controller {
     private List<Character> getStartingCharacters(final String path) {
         final Character[] characters;
         final Gson gson = new GsonBuilder().create();
-        characters = gson.fromJson(
-                new JsonReader(new InputStreamReader(ControllerImpl.class.getResourceAsStream(path))),
+        characters = gson.fromJson(new JsonReader(new InputStreamReader(ResourceLoader.load(path))), 
                 Character[].class);
         return Arrays.asList(characters);
     }
