@@ -4,7 +4,6 @@ import java.util.Optional;
 
 import javax.swing.ImageIcon;
 
-import utilities.Colors;
 import utilities.ResourceLoader;
 
 /**
@@ -39,6 +38,14 @@ public class Character {
     public enum Dress {
         /***/
         TSHIRT, SHIRT, SWEATSHIRT, JACKET;
+    }
+
+    /**
+    * All the colors used in the game for character proeperties.
+    */
+    public enum Colors {
+        /***/
+        BLACK, WHITE, ORANGE, BROWN, YELLOW, BLUE, GREEN, RED, PURPLE, PINK;
     }
 
     /**

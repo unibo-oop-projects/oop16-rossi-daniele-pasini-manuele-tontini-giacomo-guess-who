@@ -2,9 +2,9 @@ package model;
 
 import java.util.Optional;
 
+import model.Character.Colors;
 import model.Character.Dress;
 import model.Character.Hair;
-import utilities.Colors;
 
 /**
  * Builder for the Character class.

@@ -8,9 +8,9 @@ import java.util.List;
 import org.junit.Before;
 import org.junit.Test;
 
+import model.Character.Colors;
 import model.Character.Dress;
 import model.Question.TYPE;
-import utilities.Colors;
 
 /***/
 public class JtestModel {

@@ -8,9 +8,9 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
 
+import model.Character.Colors;
 import model.Character.Dress;
 import model.Character.Hair;
-import utilities.Colors;
 import utilities.Logger;
 
 /**

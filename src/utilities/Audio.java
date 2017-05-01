@@ -23,8 +23,8 @@ public final class Audio {
 
     private static final String DEFAULT_PATH = "/audio/";
     private static boolean enabled = true;
-    private static Map<Song, Clip> clips = new HashMap<>();
-    private static Map<Song, Pair<Clip, Long>> resume = new HashMap<>();
+    private static Map<Song, Clip> clips = new HashMap<>();     //keep the clip relative to every song on play state
+    private static Map<Song, Pair<Clip, Long>> resume = new HashMap<>(); //keep the position of tracks on pause state
 
     private Audio() {
 
@@ -68,7 +68,7 @@ public final class Audio {
               final AudioInputStream inputStream = AudioSystem.getAudioInputStream(song.getURL());
               if (osName.toUpperCase(Locale.ENGLISH).contains("WINDOWS")) {
                 clip = AudioSystem.getClip();
-              } else {
+              } else {  //linux require line info
                   final AudioFormat format = inputStream.getFormat();
                   final DataLine.Info info = new DataLine.Info(Clip.class, format);
                   clip = (Clip) AudioSystem.getLine(info);
@@ -122,14 +122,18 @@ public final class Audio {
     }
 
     /**
-     * Allow to resume a song that is currently playing.
+     * Allow to resume a song is currently paused.
      * @param song the song that should be interrupted
+     * @param loop if the song should be looped
      */
-    public static void resumeSong(final Song song) {
+    public static void resumeSong(final Song song, final boolean loop) {
         if (resume.containsKey(song)) {
             final Pair<Clip, Long> clip = resume.get(song);
             clip.getFirst().setMicrosecondPosition(clip.getSecond());
             clip.getFirst().start();
+            if (loop) {
+                clip.getFirst().loop(Clip.LOOP_CONTINUOUSLY);
+            }
             clips.put(song, clip.getFirst());
             resume.remove(song);
         }
