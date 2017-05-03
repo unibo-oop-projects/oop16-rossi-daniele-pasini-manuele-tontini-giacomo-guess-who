@@ -1,4 +1,4 @@
-package model;
+package model.exception;
 
 /**
  * Exception thrown when a player tries to guess the opponent's character directly but has no more attempts.

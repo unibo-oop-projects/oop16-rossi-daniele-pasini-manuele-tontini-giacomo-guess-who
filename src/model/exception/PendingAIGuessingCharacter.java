@@ -1,4 +1,4 @@
-package model;
+package model.exception;
 
 /**
  * Thrown when AI player attempts to guess instead of asking a question.

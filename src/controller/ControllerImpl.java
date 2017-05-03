@@ -11,15 +11,15 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import model.Model;
 import model.ModelImpl;
-import model.NoMoreQuestionAvailableException;
-import model.PendingAIGuessingCharacter;
 import model.Question;
-import model.UserLiedException;
+import model.exception.AttemptException;
+import model.exception.NoMoreQuestionAvailableException;
+import model.exception.PendingAIGuessingCharacter;
+import model.exception.UserLiedException;
 import utilities.ResourceLoader;
 import view.MainView;
 import view.View;
 import view.ViewImpl;
-import model.AttemptException;
 import model.Character;
 
 /**

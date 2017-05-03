@@ -1,4 +1,4 @@
-package model;
+package model.exception;
 
 /**
  * Exception thrown when questions left to a player are requested but they are no longer available(finish the game).

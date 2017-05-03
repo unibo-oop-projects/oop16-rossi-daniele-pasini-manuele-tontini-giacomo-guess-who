@@ -1,4 +1,4 @@
-package model;
+package model.exception;
 
 /**
  * Thrown when uman player lie to a question posed by the AI player.

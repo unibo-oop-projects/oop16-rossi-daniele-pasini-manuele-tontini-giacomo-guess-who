@@ -8,10 +8,13 @@ import java.util.Random;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import model.exception.NoMoreQuestionAvailableException;
+import model.exception.PendingAIGuessingCharacter;
+
 /**
  * Defines the player with artificial intelligence.
  */
-public class AI extends Player {
+public class AI extends PlayerImpl {
 
     private static final int GUESS_LOWER_THRESHOLD = 5;
 

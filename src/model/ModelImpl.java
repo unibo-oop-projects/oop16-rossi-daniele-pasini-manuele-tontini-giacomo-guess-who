@@ -11,6 +11,10 @@ import java.util.Set;
 import model.Character.Colors;
 import model.Character.Dress;
 import model.Character.Hair;
+import model.exception.AttemptException;
+import model.exception.NoMoreQuestionAvailableException;
+import model.exception.PendingAIGuessingCharacter;
+import model.exception.UserLiedException;
 import utilities.Logger;
 
 /**
@@ -44,7 +48,7 @@ public class ModelImpl implements Model {
         final Random r = new Random();
         this.humanTurn = r.nextBoolean();
         final Set<Question> questions = initializeAnswers();
-        this.human = new Player(initialCharacter, questions);
+        this.human = new PlayerImpl(initialCharacter, questions);
         this.computer = new AI(initialCharacter, questions);
         this.gameStarted = false;
 
@@ -108,14 +112,14 @@ public class ModelImpl implements Model {
     @Override
     public void humanHasChosenCharacter(final Character c) {
         if (!gameStarted) {
-            human.setChosenCharacter(c);
+            ((PlayerImpl) human).setChosenCharacter(c);
             gameStarted = true;
             LOG.write("Umano ha scelto " + c.getName());
             LOG.write("Computer ha scelto " + computer.getChosenCharacter().getName());
             LOG.write("Inizia la partita");
         } else {
             throw new IllegalStateException(
-                    "Non � possibile impostare il personaggio una volta che il gioco � iniziato");
+                    "Non e' possibile impostare il personaggio una volta che il gioco e' iniziato");
         }
     }
 

@@ -4,6 +4,11 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
+import model.exception.AttemptException;
+import model.exception.NoMoreQuestionAvailableException;
+import model.exception.PendingAIGuessingCharacter;
+import model.exception.UserLiedException;
+
 /**
  * Exposes the methods for controlling and advancing the game.
  */

@@ -11,6 +11,9 @@ import org.junit.Test;
 import model.Character.Colors;
 import model.Character.Dress;
 import model.Question.TYPE;
+import model.exception.NoMoreQuestionAvailableException;
+import model.exception.PendingAIGuessingCharacter;
+import model.exception.UserLiedException;
 
 /***/
 public class JtestModel {
