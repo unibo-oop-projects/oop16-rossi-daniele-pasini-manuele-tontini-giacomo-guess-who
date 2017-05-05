@@ -1,6 +1,7 @@
 package view;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -156,24 +157,24 @@ public class ViewImpl implements View {
 
     @Override
     public void showWinMessage(final String message, final ImageIcon aiCharacter) {
-        final JDialog jdMessage = new JDialog();
+        Audio.pauseSound(Song.BACKGROUND);
+        Audio.playSound(Song.END_MATCH, false);
+        final JDialog jdMessage = new MyDialog(frame);
         final JLabel lblMessage = new JLabel();
+        final JLabel lblRestartMessage = new JLabel("Vuoi riniziare la partita?");
         final JButton jbClose = new JButton("no");
         final JButton jbPlay = new JButton("si");
-        final JPanel contentPanel = new JPanel();
-        final JPanel buttonsPanel = new JPanel();
-        final JPanel rePlayPanel = new JPanel(new BorderLayout());
-        contentPanel.setLayout(new BoxLayout(contentPanel, BoxLayout.Y_AXIS));
-        lblMessage.setAlignmentX(Component.CENTER_ALIGNMENT);
-        jbClose.setAlignmentX(Component.CENTER_ALIGNMENT);
+        jbPlay.setFont(getFont());
+        jbClose.setFont(getFont());
+        lblMessage.setFont(getFont());
+        lblMessage.setForeground(Color.WHITE);
+        lblRestartMessage.setFont(getFont());
+        lblRestartMessage.setForeground(Color.WHITE);
         lblMessage.setText(message);
         lblMessage.setIconTextGap(ICON_TEXT_GAP);
         lblMessage.setIcon(aiCharacter);
         lblMessage.setHorizontalTextPosition(JLabel.CENTER);
         lblMessage.setVerticalTextPosition(JLabel.TOP);
-        jdMessage.setDefaultCloseOperation(JDialog.DO_NOTHING_ON_CLOSE);
-        jdMessage.setLocation((frame.getWidth() - jdMessage.getWidth()) / 2,
-                (frame.getHeight() - jdMessage.getHeight()) / 2);
         jbClose.addActionListener(e -> {
             System.exit(0);
         });
@@ -183,7 +184,7 @@ public class ViewImpl implements View {
                 button.removeActionListener(button.getActionListeners()[0]);
             });
             Audio.stopSound(Song.END_MATCH);
-            Audio.resumeSong(Song.BACKGROUND);
+            Audio.resumeSong(Song.BACKGROUND,true);
             setSelectCharacterAL();
             jbtnAudio.changeIcon(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AudioEnabled.png")));
             playerCharcater.resetIcon();
@@ -193,18 +194,10 @@ public class ViewImpl implements View {
             jdMessage.dispose();
             controller.restartGame();
         });
-        contentPanel.add(lblMessage);
-        contentPanel.add(Box.createRigidArea(new Dimension(0, DIALOG_HEIGHT_GAP)));
-        buttonsPanel.add(jbPlay);
-        buttonsPanel.add(jbClose);
-        rePlayPanel.add(new JLabel("Desideri iniziare una nuova partita?"), BorderLayout.NORTH);
-        rePlayPanel.add(buttonsPanel, BorderLayout.CENTER);
-        contentPanel.add(rePlayPanel);
-        jdMessage.add(contentPanel);
-        jdMessage.pack();
-        jdMessage.setLocationRelativeTo(frame);
-        Audio.pauseSound(Song.BACKGROUND);
-        Audio.playSound(Song.END_MATCH, false);
+        jdMessage.add(lblMessage);
+        jdMessage.add(lblRestartMessage);
+        jdMessage.add(jbPlay);
+        jdMessage.add(jbClose);
         jdMessage.setVisible(true);
     }
 
@@ -228,7 +221,7 @@ public class ViewImpl implements View {
             res = JOptionPane.showConfirmDialog(frame, question, "", JOptionPane.YES_NO_OPTION);
         } while (res == -1);
         final boolean response = res == 0 ? true : false;
-        controller.aiGuessed(character, response);
+        controller.aiGuessed(character, response); 
         rePaintAiCharacters();
     }
 
@@ -282,15 +275,17 @@ public class ViewImpl implements View {
         utilityPanel.setLayout(new BoxLayout(utilityPanel, BoxLayout.Y_AXIS));
     }
 
-    private void inizializeComponents() {
+    private Font getFont() {
         final double fontSize = questionsPanel.getPreferredSize().getHeight() * FONT_PROP;
         try {
-            final Font font = Font.createFont(Font.TRUETYPE_FONT, ResourceLoader.load(FONT))
-                    .deriveFont((float) fontSize);
-            questionsCmb.setFont(font);
+            return Font.createFont(Font.TRUETYPE_FONT, ResourceLoader.load(FONT)).deriveFont((float) fontSize);
         } catch (FontFormatException | IOException ex) {
-            questionsCmb.setFont(new Font("Times New Roman", Font.PLAIN, (int) fontSize));
+            return new Font("Times New Roman", Font.PLAIN, (int) fontSize);
         }
+    }
+
+    private void inizializeComponents() {
+        questionsCmb.setFont(getFont());
         /* Inizialize characters buttons */
         controller.getHumanCharactersLeft().keySet().forEach(character -> {
             final CharacterButton btn = new CharacterButton(character.getPic(),

@@ -12,6 +12,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 
 import controller.Controller;
 import utilities.Audio;
@@ -44,7 +45,7 @@ public class MainView {
         jlbl = new JLabel("Scegli il pacco di personaggi che vuoi utilizzare:");
         cmbSelectPack = new JComboBox<>();
         jlbl.setAlignmentX(Component.RIGHT_ALIGNMENT);
-        logo.setAlignmentX(Component.CENTER_ALIGNMENT);
+        logo.setAlignmentX(Component.CENTER_ALIGNMENT); 
         btn.setAlignmentX(Component.CENTER_ALIGNMENT);
         contentPane = new JPanel();
         contentPane.setLayout(new BoxLayout(contentPane, BoxLayout.Y_AXIS));
@@ -53,8 +54,13 @@ public class MainView {
         });
         btn.addActionListener(e -> {
             Audio.playSound(Song.BUTTON_CLICK, false);
-            observer.loadPack(cmbSelectPack.getSelectedItem().toString());
             frame.dispose();
+            SwingUtilities.invokeLater(new Runnable() {
+                @Override
+                public void run() {
+                    observer.loadPack(cmbSelectPack.getSelectedItem().toString());
+                }
+            });
             Audio.playSound(Song.BACKGROUND, true);
         });
         contentPane.add(logo);
