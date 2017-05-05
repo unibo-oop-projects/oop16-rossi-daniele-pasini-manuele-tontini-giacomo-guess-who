@@ -19,15 +19,18 @@ public class AI extends PlayerImpl {
     private static final int GUESS_LOWER_THRESHOLD = 5;
 
     private Optional<Character> pendingCharacter;
+    private final DistributionStrategy<Double> ds;
 
     /**
      * @param characters The set of characters for the current match.
      * @param questions Questions available for the current match.
+     * @param ds The distribution that should be used to computer the next question
      */
-    public AI(final List<Character> characters, final Set<Question> questions) {
+    public AI(final List<Character> characters, final Set<Question> questions, final DistributionStrategy<Double> ds) {
         super(characters, questions);
         pendingCharacter = Optional.empty();
         chooseCharacter();
+        this.ds = ds;
     }
 
     private void chooseCharacter() {
@@ -54,15 +57,12 @@ public class AI extends PlayerImpl {
 
         final Map<Question, Double> m = new HashMap<>();
 
-        // Associa ad ogni domanda il rapporto fra i personaggi che corrispondono fisicamente alla domanda sul totale dei personaggi rimasti
+        // Associate each question with the ratio between the number of characters which physically match 
+        // the question filter over the amount of characters left
         this.getQuestionsLeft().forEach(
                 q-> m.put(q, ((Long) charactersLeft.stream().filter(c -> q.getFilter().test(c)).count()).doubleValue() / charactersLeft.size()));
 
-
-        //Viene prelevata la domanda con il valore corrispondente piu' vicino al 50% (si utilizza quindi un approccio di distribuzione 50 e 50)
-        return m.entrySet().stream().sorted((e1, e2) -> ((Double) (Math.abs(0.5 - e1.getValue()))).compareTo((Double) (Math.abs(0.5 - e2.getValue()))))
-       .map(x-> x.getKey())
-                .findFirst()
+        return ds.computeDistribution(m)
                 .orElseThrow(()-> new NoMoreQuestionAvailableException(this.getClass().getName()));
     }
 

@@ -149,10 +149,12 @@ public class CharacterBuilder {
      * @throws IllegalStateException thrown when parameters are not properly setted
      */
     public Character build() throws IllegalStateException {
-        if (name == null || eyeColor == null || skinColor == null || hairType == null || dressType == null || picPath == null) {
+        if (name == null || eyeColor == null || skinColor == null || hairType == null || dressType == null
+                || picPath == null) {
             throw new IllegalArgumentException();
         }
-        return new Character(name, isMale, eyeColor, skinColor, hairColor, beardColor, mustacheColor, hasHat, hasEarrings, hasGlasses, hairType, dressType, picPath);
+        return new Character(name, isMale, eyeColor, skinColor, hairColor, beardColor, mustacheColor, hasHat,
+                hasEarrings, hasGlasses, hairType, dressType, picPath);
     }
 
 }
