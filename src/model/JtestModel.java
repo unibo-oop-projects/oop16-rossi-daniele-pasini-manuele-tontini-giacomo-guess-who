@@ -19,6 +19,7 @@ import model.exception.UserLiedException;
 public class JtestModel {
 
     private Model model;
+    private Character chosenCharacter;
 
     /***/
     @Before
@@ -36,12 +37,27 @@ public class JtestModel {
                 .hasHat(false)
                 .isMale(true)
                 .skinColor(Colors.PINK)
+                .dressType(Dress.TSHIRT)
+                .picPath("")
+                .build());
+        characters.add(builder.name("Daniel")
+                .eyeColor(Colors.BLUE)
+                .hairColor(Colors.BROWN)
+                .hairType(Character.Hair.STRAIGHT)
+                .beardColor(Colors.BLACK)
+                .mustacheColor(Colors.BLACK)
+                .hasEarrings(false)
+                .hasGlasses(true)
+                .hasHat(false)
+                .isMale(true)
+                .skinColor(Colors.PINK)
                 .dressType(Dress.JACKET)
                 .picPath("")
                 .build());
 
         model = new ModelImpl(characters);
-        model.humanHasChosenCharacter(characters.get(0));
+        chosenCharacter = characters.get(0);
+        model.humanHasChosenCharacter(chosenCharacter);
     }
 
     /***/
@@ -73,13 +89,34 @@ public class JtestModel {
      */
     @Test (expected = UserLiedException.class)
     public void testUserLie() throws NoMoreQuestionAvailableException, UserLiedException {
+        final Question q = new Question("Ha gli occhiali?", x-> x.hasGlasses(), TYPE.GLASSES);
         if (!model.isHumanTurn()) {
-            model.humanAnswered(new Question("Ha gli occhiali?", x-> x.hasGlasses(), TYPE.GLASSES), false);
+            model.humanAnswered(q, false);
         } else {
-            model.askToAI(new Question("Ha gli occhiali?", x-> x.hasGlasses(), TYPE.GLASSES));
-            model.humanAnswered(new Question("Ha gli occhiali?", x-> x.hasGlasses(), TYPE.GLASSES), false);
+            model.askToAI(q);
+            model.humanAnswered(q, false);
         }
     }
 
+    /**
+     * @throws UserLiedException 
+     * @throws NoMoreQuestionAvailableException */
+    @Test
+    public void testFilter() throws UserLiedException, NoMoreQuestionAvailableException {
+        if (model.isHumanTurn()) {
+           model.askToAI(new Question("Ha la tshirt", x-> x.getDressType().equals(Dress.TSHIRT), TYPE.DRESS_TYPE));
+           model.getHumanCharacters().values().contains(false);
+        } else {
+            final Character c;
+            try {
+                final Question q = model.getAInextQuestion();
+                model.humanAnswered(q, q.getFilter().test(chosenCharacter));
+            } catch (PendingAIGuessingCharacter e) {
+                c = model.getAIcharacterGuess().get();
+                model.humanAnswered(c, c.equals(chosenCharacter));
+            }
+            model.getAICharacters().values().contains(false);
+        }
+    }
 
 }
