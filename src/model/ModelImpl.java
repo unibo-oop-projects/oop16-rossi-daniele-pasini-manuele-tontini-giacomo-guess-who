@@ -49,7 +49,7 @@ public class ModelImpl implements Model {
         this.humanTurn = r.nextBoolean();
         final Set<Question> questions = initializeAnswers();
         this.human = new PlayerImpl(initialCharacter, questions);
-        this.computer = new AI(initialCharacter, questions);
+        this.computer = new AI(initialCharacter, questions, new FiftyFiftyDistribution());
         this.gameStarted = false;
 
         LOG.write("STATUS: Nuova partita");
