@@ -1,7 +1,6 @@
 package view;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -20,8 +19,6 @@ import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
-import javax.swing.JDialog;
-import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -63,8 +60,6 @@ public class ViewImpl implements View {
     private static final int BL_LGAP = 16;
     private static final int GRID_HGAP = 4;
     private static final int GRID_VGAP = 4;
-    private static final int ICON_TEXT_GAP = 15;
-    private static final int DIALOG_HEIGHT_GAP = 25;
 
     private final MyFrame frame;
     private final JPanel charactersPanel;
@@ -157,71 +152,66 @@ public class ViewImpl implements View {
 
     @Override
     public void showWinMessage(final String message, final ImageIcon aiCharacter) {
+        final WinDialog jdMessage = new WinDialog(frame, message, aiCharacter, getFont());
         Audio.pauseSound(Song.BACKGROUND);
         Audio.playSound(Song.END_MATCH, false);
-        final JDialog jdMessage = new MyDialog(frame);
-        final JLabel lblMessage = new JLabel();
-        final JLabel lblRestartMessage = new JLabel("Vuoi riniziare la partita?");
-        final JButton jbClose = new JButton("no");
-        final JButton jbPlay = new JButton("si");
-        jbPlay.setFont(getFont());
-        jbClose.setFont(getFont());
-        lblMessage.setFont(getFont());
-        lblMessage.setForeground(Color.WHITE);
-        lblRestartMessage.setFont(getFont());
-        lblRestartMessage.setForeground(Color.WHITE);
-        lblMessage.setText(message);
-        lblMessage.setIconTextGap(ICON_TEXT_GAP);
-        lblMessage.setIcon(aiCharacter);
-        lblMessage.setHorizontalTextPosition(JLabel.CENTER);
-        lblMessage.setVerticalTextPosition(JLabel.TOP);
-        jbClose.addActionListener(e -> {
+
+        jdMessage.getCloseButton().addActionListener(e -> {
             System.exit(0);
         });
-        jbPlay.addActionListener(e -> {
-            buttonToCharacter.keySet().forEach(button -> {
-                button.resetIconImg();
-                button.removeActionListener(button.getActionListeners()[0]);
-            });
+        jdMessage.getPlayButton().addActionListener(e -> {
+            resetGUI();
             Audio.stopSound(Song.END_MATCH);
-            Audio.resumeSong(Song.BACKGROUND,true);
-            setSelectCharacterAL();
-            jbtnAudio.changeIcon(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AudioEnabled.png")));
-            playerCharcater.resetIcon();
-            aiCharacterToLabel.values().forEach(lbl -> lbl.resetIcon());
-            frame.getMainPanel().revalidate();
-            frame.getMainPanel().repaint();
+            Audio.resumeSong(Song.BACKGROUND, true);
             jdMessage.dispose();
             controller.restartGame();
         });
-        jdMessage.add(lblMessage);
-        jdMessage.add(lblRestartMessage);
-        jdMessage.add(jbPlay);
-        jdMessage.add(jbClose);
         jdMessage.setVisible(true);
     }
 
     @Override
     public void showQuestion(final Question question) {
-        int res;
-        do {
-            res = JOptionPane.showConfirmDialog(frame, question.getText(), "", JOptionPane.YES_NO_OPTION);
-        } while (res == -1);
-        final boolean response = res == 0 ? true : false;
-        controller.humanAnswered(question, response);
+        /*
+         * int res; do { res = JOptionPane.showConfirmDialog(frame,
+         * question.getText(), "", JOptionPane.YES_NO_OPTION); } while (res ==
+         * -1); final boolean response = res == 0 ? true : false;
+         * controller.humanAnswered(question, response); rePaintAiCharacters();
+         */
+        final ConfirmDialog confDialog = new ConfirmDialog(frame, question.getText(), getFont());
+        confDialog.getYesButton().addActionListener(l -> {
+            controller.humanAnswered(question, true);
+            confDialog.dispose();
+        });
+        confDialog.getNoButton().addActionListener(l -> {
+            controller.humanAnswered(question, false);
+            confDialog.dispose();
+        });
+        confDialog.setVisible(true);
         rePaintAiCharacters();
 
     }
 
     @Override
     public void showQuestion(final Character character) {
-        int res;
+        /*
+         * int res; final String question = character.getName() +
+         * " è il tuo personaggio?"; do { res =
+         * JOptionPane.showConfirmDialog(frame, question, "",
+         * JOptionPane.YES_NO_OPTION); } while (res == -1); final boolean
+         * response = res == 0 ? true : false; controller.aiGuessed(character,
+         * response); rePaintAiCharacters();
+         */
         final String question = character.getName() + " è il tuo personaggio?";
-        do {
-            res = JOptionPane.showConfirmDialog(frame, question, "", JOptionPane.YES_NO_OPTION);
-        } while (res == -1);
-        final boolean response = res == 0 ? true : false;
-        controller.aiGuessed(character, response); 
+        final ConfirmDialog confDialog = new ConfirmDialog(frame, question, getFont());
+        confDialog.getYesButton().addActionListener(l -> {
+            controller.aiGuessed(character, true);
+            confDialog.dispose();
+        });
+        confDialog.getNoButton().addActionListener(l -> {
+            controller.aiGuessed(character, false);
+            confDialog.dispose();
+        });
+        confDialog.setVisible(true);
         rePaintAiCharacters();
     }
 
@@ -400,6 +390,19 @@ public class ViewImpl implements View {
             }
         };
         buttonToCharacter.keySet().forEach(f -> f.addActionListener(possibleAICharacter));
+    }
+
+    private void resetGUI() {
+        buttonToCharacter.keySet().forEach(button -> {
+            button.resetIconImg();
+            button.removeActionListener(button.getActionListeners()[0]);
+        });
+        setSelectCharacterAL();
+        jbtnAudio.changeIcon(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AudioEnabled.png")));
+        playerCharcater.resetIcon();
+        aiCharacterToLabel.values().forEach(lbl -> lbl.resetIcon());
+        frame.getMainPanel().revalidate();
+        frame.getMainPanel().repaint();
     }
 
 }

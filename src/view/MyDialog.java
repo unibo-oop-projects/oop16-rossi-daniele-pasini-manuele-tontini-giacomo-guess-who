@@ -1,14 +1,17 @@
 package view;
 
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Frame;
 import java.awt.Graphics;
 import java.awt.Image;
+import java.awt.event.MouseAdapter;
 
 import javax.swing.Box;
 import javax.swing.ImageIcon;
+import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JPanel;
 
@@ -21,7 +24,7 @@ import utilities.ResourceLoader;
  *
  */
 @SuppressWarnings("serial")
-public class MyDialog extends JDialog {
+public abstract class MyDialog extends JDialog {
     private static final String IMAGE_PATH = "/images/";
     private static final double RIGIDAREA_HEIGHT = 0.18;
 
@@ -29,12 +32,12 @@ public class MyDialog extends JDialog {
 
     /**
      * @param parent
-     *            
+     * 
      */
     public MyDialog(final Frame parent) {
         super(parent, true);
-        final int dialogWidth = (int) (parent.getWidth() * 0.5);
-        final int dialogHeight = (int) (parent.getHeight() * 0.6);
+        final int dialogWidth = (int) getDialogDimension(parent).getWidth();
+        final int dialogHeight = (int) getDialogDimension(parent).getHeight();
         contentPane = new JPanel();
         contentPane.setOpaque(false);
         contentPane.setPreferredSize(new Dimension((int) (dialogWidth * 0.70), (int) (dialogHeight * 0.68)));
@@ -56,7 +59,7 @@ public class MyDialog extends JDialog {
                                              // the panel
         this.setLocation((parent.getWidth() - this.getWidth()) / 2, (parent.getHeight() - this.getHeight()) / 2);
 
-        this.setSize(new Dimension(dialogWidth, dialogHeight));
+        this.setSize(getDialogDimension(parent));
         this.setLocationRelativeTo(parent);
 
     }
@@ -67,4 +70,23 @@ public class MyDialog extends JDialog {
         return component;
 
     }
+
+    protected static void setButtonProperties(JButton btn) {
+        btn.setBorderPainted(false);
+        btn.setOpaque(false);
+        btn.setContentAreaFilled(false);
+        btn.setForeground(Color.WHITE);
+        btn.addMouseListener(new MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btn.setForeground(Color.RED);
+            }
+
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                btn.setForeground(Color.WHITE);
+            }
+        });
+    }
+
+    protected abstract Dimension getDialogDimension(final Frame parent);
+
 }
