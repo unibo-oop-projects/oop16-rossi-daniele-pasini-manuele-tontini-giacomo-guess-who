@@ -1,5 +1,6 @@
 package view;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -25,13 +26,23 @@ import utilities.ResourceLoader;
  */
 @SuppressWarnings("serial")
 public abstract class MyDialog extends JDialog {
+    /**
+     * 
+     */
+    protected static final int UNKNOWN_VALUE = -1;
     private static final String IMAGE_PATH = "/images/";
-    private static final double RIGIDAREA_HEIGHT = 0.18;
+    private static final double RIGIDAREA_HEIGHT_N = 0.18;
+    private static final double RIGIDAREA_HEIGHT_S = 0.13;
+    private static final double RIGIDAREA_WIDTH_R = 0.15;
+    private static final double RIGIDAREA_WIDTH_L = 0.10;
+    private static final double CONTENTPAN_WIDTH = 0.70;
+    private static final double CONTENTPAN_HEIGHT = 0.68;
 
     private final JPanel contentPane;
 
     /**
      * @param parent
+     *            .
      * 
      */
     public MyDialog(final Frame parent) {
@@ -40,7 +51,8 @@ public abstract class MyDialog extends JDialog {
         final int dialogHeight = (int) getDialogDimension(parent).getHeight();
         contentPane = new JPanel();
         contentPane.setOpaque(false);
-        contentPane.setPreferredSize(new Dimension((int) (dialogWidth * 0.70), (int) (dialogHeight * 0.68)));
+        contentPane.setPreferredSize(
+                new Dimension((int) (dialogWidth * CONTENTPAN_WIDTH), (int) (dialogHeight * CONTENTPAN_HEIGHT)));
         setUndecorated(true); // remove system frame
         AWTUtilities.setWindowOpaque(this, false); // enable opacity
         final JPanel backgroundPane = new JPanel() {
@@ -53,12 +65,19 @@ public abstract class MyDialog extends JDialog {
             }
         };
         contentPane.setLayout(new FlowLayout());
-        backgroundPane.add(Box.createRigidArea(new Dimension(dialogWidth, (int) (dialogHeight * RIGIDAREA_HEIGHT))));
-        backgroundPane.add(contentPane);
+        backgroundPane.setLayout(new BorderLayout());
+        backgroundPane.add(contentPane, BorderLayout.CENTER);
+        backgroundPane.add(Box.createRigidArea(new Dimension((int) (dialogWidth * RIGIDAREA_WIDTH_R), dialogHeight)),
+                BorderLayout.EAST);
+        backgroundPane.add(Box.createRigidArea(new Dimension((int) (dialogWidth * RIGIDAREA_WIDTH_L), dialogHeight)),
+                BorderLayout.WEST);
+        backgroundPane.add(Box.createRigidArea(new Dimension(dialogWidth, (int) (dialogHeight * RIGIDAREA_HEIGHT_N))),
+                BorderLayout.NORTH);
+        backgroundPane.add(Box.createRigidArea(new Dimension(dialogWidth, (int) (dialogHeight * RIGIDAREA_HEIGHT_S))),
+                BorderLayout.SOUTH);
         this.setContentPane(backgroundPane); // dialog content is replaced by
                                              // the panel
         this.setLocation((parent.getWidth() - this.getWidth()) / 2, (parent.getHeight() - this.getHeight()) / 2);
-
         this.setSize(getDialogDimension(parent));
         this.setLocationRelativeTo(parent);
 
@@ -71,22 +90,31 @@ public abstract class MyDialog extends JDialog {
 
     }
 
-    protected static void setButtonProperties(JButton btn) {
+    /**
+     * @param btn
+     *            .
+     */
+    protected void setButtonProperties(final JButton btn) {
         btn.setBorderPainted(false);
         btn.setOpaque(false);
         btn.setContentAreaFilled(false);
         btn.setForeground(Color.WHITE);
         btn.addMouseListener(new MouseAdapter() {
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
+            public void mouseEntered(final java.awt.event.MouseEvent evt) {
                 btn.setForeground(Color.RED);
             }
 
-            public void mouseExited(java.awt.event.MouseEvent evt) {
+            public void mouseExited(final java.awt.event.MouseEvent evt) {
                 btn.setForeground(Color.WHITE);
             }
         });
     }
 
-    protected abstract Dimension getDialogDimension(final Frame parent);
+    /**
+     * @param parent
+     *            .
+     * @return .
+     */
+    protected abstract Dimension getDialogDimension(Frame parent);
 
 }

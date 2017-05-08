@@ -19,7 +19,6 @@ import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
@@ -109,6 +108,7 @@ public class ViewImpl implements View {
         this.aiCharacterToLabel = new HashMap<>();
         this.jbtnAsk = new ComponentButton(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AskButton.png")),
                 (int) (questionsPanelHeight * BTNASK_PROP), (int) (questionsPanelHeight * BTNASK_PROP));
+        this.jbtnAsk.setEnabled(false);
         this.jbtnAudio = new ComponentButton(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AudioEnabled.png")),
                 (int) (utilityPanelImageWidth * BTNAUDIO_PROP), (int) (utilityPanelImageWidth * BTNAUDIO_PROP));
         this.utilityPanel.setOpaque(false);
@@ -141,6 +141,10 @@ public class ViewImpl implements View {
         utilityPanel.add(playerCharcater);
         utilityPanel.add(Box.createRigidArea(new Dimension(0, (int) (frame.getHeight() * UTILITYSPACE_HEIGHTPROP))));
         utilityPanel.add(aiCharactersLeft);
+        questionsPanel.add(questionsCmb);
+        questionsPanel.add(
+                Box.createRigidArea(new Dimension((int) (frame.getSize().getWidth() * QUESTIONPAN_WSPACEPROP), 0)));
+        questionsPanel.add(jbtnAsk);
         frame.getMainPanel().add(gridContainer, BorderLayout.CENTER);
         frame.getMainPanel().add(utilityPanel, BorderLayout.EAST);
         frame.getMainPanel().add(questionsPanel, BorderLayout.SOUTH);
@@ -152,72 +156,39 @@ public class ViewImpl implements View {
 
     @Override
     public void showWinMessage(final String message, final ImageIcon aiCharacter) {
-        final WinDialog jdMessage = new WinDialog(frame, message, aiCharacter, getFont());
+
         Audio.pauseSound(Song.BACKGROUND);
         Audio.playSound(Song.END_MATCH, false);
-
-        jdMessage.getCloseButton().addActionListener(e -> {
-            System.exit(0);
-        });
-        jdMessage.getPlayButton().addActionListener(e -> {
+        final int res = WinDialog.showWinDialog(frame, message, aiCharacter, getFont());
+        if (res == 1) {
+            frame.dispose();
+        } else {
             resetGUI();
             Audio.stopSound(Song.END_MATCH);
             Audio.resumeSong(Song.BACKGROUND, true);
-            jdMessage.dispose();
             controller.restartGame();
-        });
-        jdMessage.setVisible(true);
+        }
     }
 
     @Override
     public void showQuestion(final Question question) {
-        /*
-         * int res; do { res = JOptionPane.showConfirmDialog(frame,
-         * question.getText(), "", JOptionPane.YES_NO_OPTION); } while (res ==
-         * -1); final boolean response = res == 0 ? true : false;
-         * controller.humanAnswered(question, response); rePaintAiCharacters();
-         */
-        final ConfirmDialog confDialog = new ConfirmDialog(frame, question.getText(), getFont());
-        confDialog.getYesButton().addActionListener(l -> {
-            controller.humanAnswered(question, true);
-            confDialog.dispose();
-        });
-        confDialog.getNoButton().addActionListener(l -> {
-            controller.humanAnswered(question, false);
-            confDialog.dispose();
-        });
-        confDialog.setVisible(true);
+        final boolean response = ConfirmDialog.showConfirmDialog(frame, question.getText(), getFont()) == 0 ? true
+                : false;
+        controller.humanAnswered(question, response);
         rePaintAiCharacters();
-
     }
 
     @Override
     public void showQuestion(final Character character) {
-        /*
-         * int res; final String question = character.getName() +
-         * " è il tuo personaggio?"; do { res =
-         * JOptionPane.showConfirmDialog(frame, question, "",
-         * JOptionPane.YES_NO_OPTION); } while (res == -1); final boolean
-         * response = res == 0 ? true : false; controller.aiGuessed(character,
-         * response); rePaintAiCharacters();
-         */
         final String question = character.getName() + " è il tuo personaggio?";
-        final ConfirmDialog confDialog = new ConfirmDialog(frame, question, getFont());
-        confDialog.getYesButton().addActionListener(l -> {
-            controller.aiGuessed(character, true);
-            confDialog.dispose();
-        });
-        confDialog.getNoButton().addActionListener(l -> {
-            controller.aiGuessed(character, false);
-            confDialog.dispose();
-        });
-        confDialog.setVisible(true);
+        final boolean response = ConfirmDialog.showConfirmDialog(frame, question, getFont()) == 0 ? true : false;
+        controller.aiGuessed(character, response);
         rePaintAiCharacters();
     }
 
     @Override
     public void showMessage(final String message) {
-        JOptionPane.showMessageDialog(frame, message);
+        MessageDialog.showMessageDialog(frame, message, getFont());
         rePaintHumanCharacters();
     }
 
@@ -346,18 +317,13 @@ public class ViewImpl implements View {
                 Audio.playSound(Song.BUTTON_CLICK, false);
                 JButton jb = (JButton) e.getSource();
                 String characterName = buttonToCharacter.get(jb).getName();
-
-                int res = JOptionPane.showConfirmDialog(frame,
-                        "Vuoi utilizzare " + characterName + " come personaggio per la partita?", "",
-                        JOptionPane.YES_NO_OPTION);
+                int res = ConfirmDialog.showConfirmDialog(frame,
+                        "Vuoi utilizzare " + characterName + " come personaggio per la partita?", getFont());
                 if (res == 0) {
                     playerCharcater.addOverlayImage(buttonToCharacter.get(jb).getPic());
                     buttonToCharacter.keySet().forEach(a -> a.removeActionListener(this));
                     setPossibleAICharacterAL();
-                    questionsPanel.add(questionsCmb);
-                    questionsPanel.add(Box.createRigidArea(
-                            new Dimension((int) (frame.getSize().getWidth() * QUESTIONPAN_WSPACEPROP), 0)));
-                    questionsPanel.add(jbtnAsk);
+                    jbtnAsk.setEnabled(true);
                     frame.getMainPanel().revalidate();
                     frame.getMainPanel().repaint();
                     SwingUtilities.updateComponentTreeUI(questionsPanel);
@@ -380,9 +346,8 @@ public class ViewImpl implements View {
                 Audio.playSound(Song.BUTTON_CLICK, false);
                 JButton jb = (JButton) e.getSource();
                 String characterName = buttonToCharacter.get(jb).getName();
-                int res = JOptionPane.showConfirmDialog(frame,
-                        "Pensi che " + characterName + " sia il personaggio dell'avversario?", "",
-                        JOptionPane.YES_NO_OPTION);
+                int res = ConfirmDialog.showConfirmDialog(frame,
+                        "Pensi che " + characterName + " sia il personaggio dell'avversario?", getFont());
                 if (res == 0) {
                     controller.tryToGuess(buttonToCharacter.get(jb));
                 }
@@ -401,6 +366,7 @@ public class ViewImpl implements View {
         jbtnAudio.changeIcon(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AudioEnabled.png")));
         playerCharcater.resetIcon();
         aiCharacterToLabel.values().forEach(lbl -> lbl.resetIcon());
+        jbtnAsk.setEnabled(false);
         frame.getMainPanel().revalidate();
         frame.getMainPanel().repaint();
     }
