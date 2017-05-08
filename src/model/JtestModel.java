@@ -2,8 +2,8 @@ package model;
 
 import static org.junit.Assert.assertFalse;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -25,38 +25,38 @@ public class JtestModel {
     @Before
     public void initialise() {
         final CharacterBuilder builder = new CharacterBuilder();
-        final List<Character> characters = new ArrayList<>();
-        characters.add(builder.name("Giacomo")
-                .eyeColor(Colors.BROWN)
-                .hairColor(Colors.BROWN)
-                .hairType(Character.Hair.STRAIGHT)
-                .beardColor(Colors.BLACK)
-                .mustacheColor(Colors.BLACK)
-                .hasEarrings(false)
-                .hasGlasses(true)
-                .hasHat(false)
-                .isMale(true)
-                .skinColor(Colors.PINK)
-                .dressType(Dress.TSHIRT)
-                .picPath("")
+        final Set<Character> characters = new HashSet<>();
+        characters.add(builder.setName("Giacomo")
+                .setEyeColor(Colors.BROWN)
+                .setHairColor(Colors.BROWN)
+                .setHairType(Character.Hair.STRAIGHT)
+                .setBeardColor(Colors.BLACK)
+                .setMustacheColor(Colors.BLACK)
+                .setHasEarrings(false)
+                .setHasGlasses(true)
+                .setHasHat(false)
+                .setIsMale(true)
+                .setSkinColor(Colors.PINK)
+                .setDressType(Dress.TSHIRT)
+                .setPicPath("")
                 .build());
-        characters.add(builder.name("Daniel")
-                .eyeColor(Colors.BLUE)
-                .hairColor(Colors.BROWN)
-                .hairType(Character.Hair.STRAIGHT)
-                .beardColor(Colors.BLACK)
-                .mustacheColor(Colors.BLACK)
-                .hasEarrings(false)
-                .hasGlasses(true)
-                .hasHat(false)
-                .isMale(true)
-                .skinColor(Colors.PINK)
-                .dressType(Dress.JACKET)
-                .picPath("")
+        characters.add(builder.setName("Daniel")
+                .setEyeColor(Colors.BLUE)
+                .setHairColor(Colors.BROWN)
+                .setHairType(Character.Hair.STRAIGHT)
+                .setBeardColor(Colors.BLACK)
+                .setMustacheColor(Colors.BLACK)
+                .setHasEarrings(false)
+                .setHasGlasses(true)
+                .setHasHat(false)
+                .setIsMale(true)
+                .setSkinColor(Colors.PINK)
+                .setDressType(Dress.JACKET)
+                .setPicPath("")
                 .build());
 
         model = new ModelImpl(characters);
-        chosenCharacter = characters.get(0);
+        chosenCharacter = (Character) characters.toArray()[0];
         model.humanHasChosenCharacter(chosenCharacter);
     }
 

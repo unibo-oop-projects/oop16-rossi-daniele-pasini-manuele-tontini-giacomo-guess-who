@@ -2,12 +2,11 @@ package model;
 
 import java.util.Collections;
 import java.util.HashSet;
-import java.util.List;
+import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
-
 import model.Character.Colors;
 import model.Character.Dress;
 import model.Character.Hair;
@@ -32,12 +31,12 @@ public class ModelImpl implements Model {
     private Player computer;
     private boolean gameStarted;
 
-    private final List<Character> initialCharacter;
+    private final Set<Character> initialCharacter;
 
     /**
      * @param characters all the character that must be used for this match
      */
-    public ModelImpl(final List<Character> characters) {
+    public ModelImpl(final Set<Character> characters) {
         super();
         this.initialCharacter = characters;
         resetGame();
@@ -65,6 +64,7 @@ public class ModelImpl implements Model {
     @Override
     public Set<Question> getHumanQuestions() {
         try {
+            System.out.println("prova");
             return Collections.unmodifiableSet(human.getQuestionsLeft());
         } catch (NoMoreQuestionAvailableException e) {
             return Collections.emptySet();
@@ -214,7 +214,7 @@ public class ModelImpl implements Model {
     //QUESTION
 
     private Set<Question> initializeAnswers() {
-        final HashSet<Question> questions = new HashSet<>();
+        final HashSet<Question> questions = new LinkedHashSet<>();
 
         // sesso
         questions.add(

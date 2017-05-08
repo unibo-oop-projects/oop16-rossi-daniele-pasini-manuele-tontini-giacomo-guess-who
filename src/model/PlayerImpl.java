@@ -1,9 +1,8 @@
 package model;
 
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
-import java.util.List;
+import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -26,11 +25,11 @@ public class PlayerImpl implements Player {
      * @param characters the character used for this match by this player
      * @param questions the question used by this player for the current match
      */
-    public PlayerImpl(final List<Character> characters, final Set<Question> questions) {
+    public PlayerImpl(final Set<Character> characters, final Set<Question> questions) {
         super();
         this.characters = new LinkedHashMap<>();
         characters.stream().forEach(c -> this.characters.put(c, true));
-        this.questionsLeft = new HashSet<>(questions);
+        this.questionsLeft = new LinkedHashSet<>(questions);
         this.attemptLeft = ATTEMPT;
     }
 

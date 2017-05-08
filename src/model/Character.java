@@ -11,15 +11,15 @@ import utilities.ResourceLoader;
  */
 public class Character {
     private final String name;
-    private final boolean isMale;
+    private final boolean male;
     private final Colors eyeColor;
     private final Colors skinColor;
     private final Optional<Colors> hairColor;
     private final Optional<Colors> beardColor;
     private final Optional<Colors> mustacheColor;
-    private final boolean hasHat;
-    private final boolean hasEarrings;
-    private final boolean hasGlasses;
+    private final boolean hat;
+    private final boolean earrings;
+    private final boolean glasses;
     private final Hair hairType;
     private final Dress dressType;
     private final String picPath;
@@ -50,33 +50,33 @@ public class Character {
 
     /**
      * @param name .
-     * @param isMale .
+     * @param male .
      * @param eyeColor color .
      * @param skinColor .
      * @param hairColor .
      * @param beardColor .
      * @param mustacheColor .
-     * @param hasHat .
-     * @param hasEarrings .
-     * @param hasGlasses .
+     * @param hat .
+     * @param earrings .
+     * @param glasses .
      * @param hairType .
      * @param dressType .
      * @param picPath .
      */
-    public Character(final String name, final boolean isMale, final Colors eyeColor, final Colors skinColor, final Optional<Colors> hairColor,
-            final Optional<Colors> beardColor, final Optional<Colors> mustacheColor, final boolean hasHat, final boolean hasEarrings,
-            final boolean hasGlasses, final Hair hairType, final Dress dressType, final String picPath) {
+    public Character(final String name, final boolean male, final Colors eyeColor, final Colors skinColor, final Optional<Colors> hairColor,
+            final Optional<Colors> beardColor, final Optional<Colors> mustacheColor, final boolean hat, final boolean earrings,
+            final boolean glasses, final Hair hairType, final Dress dressType, final String picPath) {
         super();
         this.name = name;
-        this.isMale = isMale;
+        this.male = male;
         this.eyeColor = eyeColor;
         this.skinColor = skinColor;
         this.hairColor = hairColor;
         this.beardColor = beardColor;
         this.mustacheColor = mustacheColor;
-        this.hasHat = hasHat;
-        this.hasEarrings = hasEarrings;
-        this.hasGlasses = hasGlasses;
+        this.hat = hat;
+        this.earrings = earrings;
+        this.glasses = glasses;
         this.hairType = hairType;
         this.dressType = dressType;
         this.picPath = picPath;
@@ -93,7 +93,7 @@ public class Character {
      * @return true if the character is a male
      */
     public boolean isMale() {
-        return isMale;
+        return male;
     }
 
     /**
@@ -137,21 +137,21 @@ public class Character {
      * @return true if this character has hat
      */
     public boolean hasHat() {
-        return hasHat;
+        return hat;
     }
 
     /**
      * @return true if the character has earrings
      */
     public boolean hasEarrings() {
-        return hasEarrings;
+        return earrings;
     }
 
     /**
      * @return true if this character has glasses
      */
     public boolean hasGlasses() {
-        return hasGlasses;
+        return glasses;
     }
 
     /**

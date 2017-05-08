@@ -29,7 +29,7 @@ public class CharacterBuilder {
      * @param name .
      * @return .
      */
-    public CharacterBuilder name(final String name) {
+    public CharacterBuilder setName(final String name) {
         this.name = name;
         return this;
     }
@@ -38,7 +38,7 @@ public class CharacterBuilder {
      * @param male .
      * @return .
      */
-    public CharacterBuilder isMale(final Boolean male) {
+    public CharacterBuilder setIsMale(final Boolean male) {
         this.isMale = male;
         return this;
     }
@@ -47,7 +47,7 @@ public class CharacterBuilder {
      * @param eyeColor .
      * @return .
      */
-    public CharacterBuilder eyeColor(final Colors eyeColor) {
+    public CharacterBuilder setEyeColor(final Colors eyeColor) {
         this.eyeColor = eyeColor;
         return this;
     }
@@ -56,7 +56,7 @@ public class CharacterBuilder {
      * @param skinColor .
      * @return .
      */
-    public CharacterBuilder skinColor(final Colors skinColor) {
+    public CharacterBuilder setSkinColor(final Colors skinColor) {
         this.skinColor = skinColor;
         return this;
     }
@@ -65,7 +65,7 @@ public class CharacterBuilder {
      * @param hairColor .
      * @return .
      */
-    public CharacterBuilder hairColor(final Colors hairColor) {
+    public CharacterBuilder setHairColor(final Colors hairColor) {
         this.hairColor = Optional.of(hairColor);
         return this;
     }
@@ -75,7 +75,7 @@ public class CharacterBuilder {
      * @param beardColor .
      * @return .
      */
-    public CharacterBuilder beardColor(final Colors beardColor) {
+    public CharacterBuilder setBeardColor(final Colors beardColor) {
         this.beardColor = Optional.of(beardColor);
         return this;
     }
@@ -84,7 +84,7 @@ public class CharacterBuilder {
      * @param mustacheColor .
      * @return .
      */
-    public CharacterBuilder mustacheColor(final Colors mustacheColor) {
+    public CharacterBuilder setMustacheColor(final Colors mustacheColor) {
         this.mustacheColor = Optional.of(mustacheColor);
         return this;
     }
@@ -93,7 +93,7 @@ public class CharacterBuilder {
      * @param hasHat .
      * @return .
      */
-    public CharacterBuilder hasHat(final Boolean hasHat) {
+    public CharacterBuilder setHasHat(final Boolean hasHat) {
         this.hasHat = hasHat;
         return this;
     }
@@ -102,7 +102,7 @@ public class CharacterBuilder {
      * @param hasEarrings .
      * @return .
      */
-    public CharacterBuilder hasEarrings(final Boolean hasEarrings) {
+    public CharacterBuilder setHasEarrings(final Boolean hasEarrings) {
         this.hasEarrings = hasEarrings;
         return this;
     }
@@ -111,7 +111,7 @@ public class CharacterBuilder {
      * @param hasGlasses .
      * @return .
      */
-    public CharacterBuilder hasGlasses(final Boolean hasGlasses) {
+    public CharacterBuilder setHasGlasses(final Boolean hasGlasses) {
         this.hasGlasses = hasGlasses;
         return this;
     }
@@ -120,7 +120,7 @@ public class CharacterBuilder {
      * @param hairType .
      * @return .
      */
-    public CharacterBuilder hairType(final Hair hairType) {
+    public CharacterBuilder setHairType(final Hair hairType) {
         this.hairType = hairType;
         return this;
     }
@@ -130,7 +130,7 @@ public class CharacterBuilder {
      * @param dressType .
      * @return .
      */
-    public CharacterBuilder dressType(final Dress dressType) {
+    public CharacterBuilder setDressType(final Dress dressType) {
         this.dressType = dressType;
         return this;
     }
@@ -139,7 +139,7 @@ public class CharacterBuilder {
      * @param picPath .
      * @return .
      */
-    public CharacterBuilder picPath(final String picPath) {
+    public CharacterBuilder setPicPath(final String picPath) {
         this.picPath = picPath;
         return this;
     }

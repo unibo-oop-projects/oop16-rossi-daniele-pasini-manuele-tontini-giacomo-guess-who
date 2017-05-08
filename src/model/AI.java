@@ -1,7 +1,6 @@
 package model;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
@@ -26,7 +25,7 @@ public class AI extends PlayerImpl {
      * @param questions Questions available for the current match.
      * @param ds The distribution that should be used to computer the next question
      */
-    public AI(final List<Character> characters, final Set<Question> questions, final DistributionStrategy<Double> ds) {
+    public AI(final Set<Character> characters, final Set<Question> questions, final DistributionStrategy<Double> ds) {
         super(characters, questions);
         pendingCharacter = Optional.empty();
         chooseCharacter();
