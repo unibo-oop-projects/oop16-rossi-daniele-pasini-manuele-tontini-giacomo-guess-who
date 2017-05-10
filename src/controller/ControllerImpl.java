@@ -2,6 +2,7 @@ package controller;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -192,11 +193,11 @@ public class ControllerImpl implements Controller {
      * @return List of characters
      */
 
-    private List<Character> getStartingCharacters(final String path) {
+    private Set<Character> getStartingCharacters(final String path) {
         final Character[] characters;
         final Gson gson = new GsonBuilder().create();
         characters = gson.fromJson(ResourceLoader.loadFile(path), Character[].class);
-        return Arrays.asList(characters);
+        return new LinkedHashSet<>(Arrays.asList(characters));
     }
 
 }
