@@ -11,6 +11,8 @@ import java.util.Optional;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.UIManager;
+import javax.swing.UIManager.LookAndFeelInfo;
 
 /**
  * Represents the main window.
@@ -56,6 +58,16 @@ public class MyFrame extends JFrame {
         }
         bgPanel.setLayout(lm);
         this.setContentPane(bgPanel);
+        try {
+            for (final LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (Exception e) {
+                System.out.println("Look and feel error");
+        }
     }
 
     /**

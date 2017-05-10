@@ -1,11 +1,8 @@
 package view;
 
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Frame;
-
-import javax.swing.Box;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 
@@ -18,30 +15,28 @@ public final class MessageDialog extends MyDialog {
     private static final double DIALOG_WITDTHPROP = 0.50;
     private static final double DIALOG_HEIGHTPROP = 0.4;
 
-
     private MessageDialog(final Frame parent) {
         super(parent);
     }
 
     /**
-     * @param parent 
-     * @param message 
-     * @param font 
+     * @param parent
+     * @param message
+     * @param font
      */
-    public static void showMessageDialog(final Frame parent, final String message, final Font font) {
+    public static void showMessageDialog(final Frame parent, final String message) {
         final MyDialog messageDialog = new MessageDialog(parent);
         final JButton jbtnOk = new JButton("Ok");
-        messageDialog.setButtonProperties(jbtnOk);
         final JLabel jlblMessage = new JLabel(message);
-        jlblMessage.setFont(font);
-        jlblMessage.setForeground(Color.WHITE);
-        jbtnOk.setFont(font);
-        messageDialog.add(Box.createRigidArea(new Dimension(0, (int) ((parent.getHeight() * DIALOG_HEIGHTPROP) / 2))));
+        messageDialog.setButtonProperties(jbtnOk);
+        messageDialog.setLabelProperties(jlblMessage);
         jbtnOk.addActionListener(l -> {
             messageDialog.dispose();
         });
         messageDialog.add(jlblMessage);
         messageDialog.add(jbtnOk);
+        messageDialog.pack();
+        messageDialog.setLocationRelativeTo(parent);
         messageDialog.setVisible(true);
     }
 

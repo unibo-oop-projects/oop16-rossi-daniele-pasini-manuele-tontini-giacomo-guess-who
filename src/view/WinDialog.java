@@ -15,9 +15,8 @@ import javax.swing.JLabel;
  */
 @SuppressWarnings("serial")
 public final class WinDialog extends MyDialog {
-    private static final double DIALOG_WITDTHPROP = 0.5;
-    private static final double DIALOG_HEIGHTPROP = 0.6;
-    private static final int ICON_TEXT_GAP = 15;
+    private static final double DIALOG_WITDTHPROP = 0.4;
+    private static final double DIALOG_HEIGHTPROP = 0.4;
     private static final int PLAY_VALUE = 0;
     private static final int CLOSE_VALUE = 1;
     private static int returnValue = UNKNOWN_VALUE;
@@ -28,16 +27,20 @@ public final class WinDialog extends MyDialog {
     }
 
     /**
-     * @param parent .
-     * @param message .
-     * @param aiCharacter .
-     * @param font .
+     * @param parent
+     *            .
+     * @param message
+     *            .
+     * @param aiCharacter
+     *            .
+     * @param font
+     *            .
      * @return .
      */
-    public static int showWinDialog(final Frame parent, final String message, final ImageIcon aiCharacter,
-            final Font font) {
+    public static int showWinDialog(final Frame parent, final String message, final ImageIcon aiCharacter) {
         final MyDialog winDialog = new WinDialog(parent);
-        final JLabel lblMessage = new JLabel();
+        final JLabel lblMessage = new JLabel(message);
+        final JLabel lblImage=new JLabel(aiCharacter);
         final JLabel lblRestartMessage = new JLabel("Vuoi riniziare la partita?");
         final JButton jbClose = new JButton("no");
         final JButton jbPlay = new JButton("si");
@@ -51,21 +54,16 @@ public final class WinDialog extends MyDialog {
         });
         winDialog.setButtonProperties(jbClose);
         winDialog.setButtonProperties(jbPlay);
-        jbClose.setFont(font);
-        jbPlay.setFont(font);
-        lblMessage.setFont(font);
-        lblMessage.setForeground(Color.WHITE);
-        lblRestartMessage.setFont(font);
-        lblRestartMessage.setForeground(Color.WHITE);
-        lblMessage.setText(message);
-        lblMessage.setIconTextGap(ICON_TEXT_GAP);
-        lblMessage.setIcon(aiCharacter);
-        lblMessage.setHorizontalTextPosition(JLabel.CENTER);
-        lblMessage.setVerticalTextPosition(JLabel.TOP);
+        winDialog.setLabelProperties(lblMessage);
+        winDialog.setLabelProperties(lblRestartMessage);
+        winDialog.setLabelProperties(lblImage);
         winDialog.add(lblMessage);
+        winDialog.add(lblImage);
         winDialog.add(lblRestartMessage);
         winDialog.add(jbPlay);
         winDialog.add(jbClose);
+        winDialog.pack();
+        winDialog.setLocationRelativeTo(parent);
         winDialog.setVisible(true);
         return returnValue;
     }

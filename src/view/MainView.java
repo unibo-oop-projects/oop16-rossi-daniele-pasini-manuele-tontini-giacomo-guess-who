@@ -1,8 +1,10 @@
 package view;
 
-import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.event.MouseAdapter;
 import java.util.Optional;
 
 import javax.swing.Box;
@@ -18,12 +20,15 @@ import controller.Controller;
 import utilities.Audio;
 import utilities.ResourceLoader;
 import utilities.Audio.Song;
+import utilities.FontManager;
 import utilities.ScreenResolution;
 
 /***/
 public class MainView {
     private static final String TITLE = "Guess Who?";
     private static final int VGAP = 35;
+    private static final double FRAMEWIDTH_PROP = 0.40;
+    private static final double FRAMEHEIGHT_PROP = 0.40;
 
     /**
      * Represents the main view. Defines the methods for starting the game.
@@ -39,15 +44,21 @@ public class MainView {
         JComboBox<String> cmbSelectPack;
         JLabel jlbl;
         JButton btn;
-        frame = new MyFrame(TITLE, Optional.empty(), new BorderLayout());
+        frame = new MyFrame(TITLE, Optional.empty(), new FlowLayout());
         logo = new MyLabel(new ImageIcon(ResourceLoader.loadImage("/images/logo.png")));
         btn = new JButton("Avvia");
-        jlbl = new JLabel("Scegli il pacco di personaggi che vuoi utilizzare:");
         cmbSelectPack = new JComboBox<>();
-        jlbl.setAlignmentX(Component.RIGHT_ALIGNMENT);
-        logo.setAlignmentX(Component.CENTER_ALIGNMENT); 
+        btn.setOpaque(false);
+        btn.setContentAreaFilled(false);
+        jlbl = new JLabel("Scegli il pacco di personaggi che vuoi utilizzare:");
+        btn.setForeground(Color.WHITE);
+        jlbl.setForeground(Color.WHITE);
+        logo.setAlignmentX(Component.CENTER_ALIGNMENT);
         btn.setAlignmentX(Component.CENTER_ALIGNMENT);
+        jlbl.setAlignmentX(Component.CENTER_ALIGNMENT);
+        cmbSelectPack.setBackground(Color.RED);
         contentPane = new JPanel();
+        contentPane.setOpaque(false);
         contentPane.setLayout(new BoxLayout(contentPane, BoxLayout.Y_AXIS));
         observer.getPackList().forEach(a -> {
             cmbSelectPack.addItem(a);
@@ -63,6 +74,15 @@ public class MainView {
             });
             Audio.playSound(Song.BACKGROUND, true);
         });
+        btn.addMouseListener(new MouseAdapter() {
+            public void mouseEntered(final java.awt.event.MouseEvent evt) {
+                btn.setForeground(Color.BLACK);
+            }
+
+            public void mouseExited(final java.awt.event.MouseEvent evt) {
+                btn.setForeground(Color.WHITE);
+            }
+        });
         contentPane.add(logo);
         contentPane.add(Box.createRigidArea(new Dimension(0, VGAP)));
         contentPane.add(jlbl);
@@ -70,10 +90,14 @@ public class MainView {
         contentPane.add(Box.createRigidArea(new Dimension(0, VGAP)));
         contentPane.add(btn);
         contentPane.add(Box.createRigidArea(new Dimension(0, VGAP)));
-        frame.getMainPanel().add(contentPane, BorderLayout.CENTER);
+        frame.setPreferredSize(new Dimension((int) (ScreenResolution.getScreenWidth() * FRAMEWIDTH_PROP),
+                (int) (ScreenResolution.getScreenHeight() * FRAMEHEIGHT_PROP)));
+        frame.getMainPanel().add(contentPane);
+        frame.getMainPanel().setBackground(new java.awt.Color(208, 72, 72));
         frame.pack();
         frame.setLocation((ScreenResolution.getScreenWidth() - frame.getWidth()) / 2,
                 (ScreenResolution.getScreenHeight() - frame.getHeight()) / 2);
+        FontManager.changeFont(frame);
         frame.setVisible(true);
     }
 }

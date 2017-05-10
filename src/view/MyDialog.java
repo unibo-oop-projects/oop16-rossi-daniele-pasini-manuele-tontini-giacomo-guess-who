@@ -5,19 +5,24 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.Frame;
 import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.event.MouseAdapter;
 
 import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JDialog;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import com.sun.awt.AWTUtilities;
+import com.sun.xml.internal.org.jvnet.fastinfoset.FastInfosetSerializer;
 
+import sun.font.FontManager;
 import utilities.ResourceLoader;
 
 /**
@@ -31,14 +36,9 @@ public abstract class MyDialog extends JDialog {
      */
     protected static final int UNKNOWN_VALUE = -1;
     private static final String IMAGE_PATH = "/images/";
-    private static final double RIGIDAREA_HEIGHT_N = 0.18;
-    private static final double RIGIDAREA_HEIGHT_S = 0.13;
-    private static final double RIGIDAREA_WIDTH_R = 0.15;
-    private static final double RIGIDAREA_WIDTH_L = 0.10;
-    private static final double CONTENTPAN_WIDTH = 0.70;
-    private static final double CONTENTPAN_HEIGHT = 0.68;
 
-    private final JPanel contentPane;
+    private final JPanel messagePane;
+    private final JPanel buttonsPane;
 
     /**
      * @param parent
@@ -49,43 +49,43 @@ public abstract class MyDialog extends JDialog {
         super(parent, true);
         final int dialogWidth = (int) getDialogDimension(parent).getWidth();
         final int dialogHeight = (int) getDialogDimension(parent).getHeight();
-        contentPane = new JPanel();
-        contentPane.setOpaque(false);
-        contentPane.setPreferredSize(
-                new Dimension((int) (dialogWidth * CONTENTPAN_WIDTH), (int) (dialogHeight * CONTENTPAN_HEIGHT)));
+        final FlowLayout btnPaneLayout = new FlowLayout();
+        final BoxLayout messagePaneLayout;
+        btnPaneLayout.setAlignment(FlowLayout.RIGHT);
+        buttonsPane = new JPanel(btnPaneLayout);
+        messagePane = new JPanel();
+        messagePaneLayout = new BoxLayout(messagePane, BoxLayout.Y_AXIS);
+        messagePane.setLayout(messagePaneLayout);
+        buttonsPane.setOpaque(false);
+        messagePane.setOpaque(false);
+        // contentPane.setOpaque(false);
         setUndecorated(true); // remove system frame
         AWTUtilities.setWindowOpaque(this, false); // enable opacity
         final JPanel backgroundPane = new JPanel() {
             private Image image = new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "DialogBackground.png"))
-                    .getImage().getScaledInstance(dialogWidth, dialogHeight, Image.SCALE_DEFAULT);
+                    .getImage();
 
             @Override
             public void paintComponent(final Graphics g) {
-                g.drawImage(image, 0, 0, this);
+                g.drawImage(image, 0, 0, dialogWidth, dialogHeight, this);
             }
         };
-        contentPane.setLayout(new FlowLayout());
         backgroundPane.setLayout(new BorderLayout());
-        backgroundPane.add(contentPane, BorderLayout.CENTER);
-        backgroundPane.add(Box.createRigidArea(new Dimension((int) (dialogWidth * RIGIDAREA_WIDTH_R), dialogHeight)),
-                BorderLayout.EAST);
-        backgroundPane.add(Box.createRigidArea(new Dimension((int) (dialogWidth * RIGIDAREA_WIDTH_L), dialogHeight)),
-                BorderLayout.WEST);
-        backgroundPane.add(Box.createRigidArea(new Dimension(dialogWidth, (int) (dialogHeight * RIGIDAREA_HEIGHT_N))),
-                BorderLayout.NORTH);
-        backgroundPane.add(Box.createRigidArea(new Dimension(dialogWidth, (int) (dialogHeight * RIGIDAREA_HEIGHT_S))),
-                BorderLayout.SOUTH);
+        backgroundPane.add(messagePane, BorderLayout.CENTER);
+        backgroundPane.add(buttonsPane, BorderLayout.SOUTH);
+        this.setPreferredSize(getDialogDimension(parent));
         this.setContentPane(backgroundPane); // dialog content is replaced by
-                                             // the panel
-        this.setLocation((parent.getWidth() - this.getWidth()) / 2, (parent.getHeight() - this.getHeight()) / 2);
-        this.setSize(getDialogDimension(parent));
-        this.setLocationRelativeTo(parent);
+        // the panel
 
     }
 
     @Override
     public Component add(final Component component) {
-        this.contentPane.add(component);
+        if (component instanceof JButton) {
+            this.buttonsPane.add(component);
+        } else {
+            this.messagePane.add(component);
+        }
         return component;
 
     }
@@ -98,16 +98,23 @@ public abstract class MyDialog extends JDialog {
         btn.setBorderPainted(false);
         btn.setOpaque(false);
         btn.setContentAreaFilled(false);
+        btn.setFont(utilities.FontManager.getFont());
         btn.setForeground(Color.WHITE);
         btn.addMouseListener(new MouseAdapter() {
             public void mouseEntered(final java.awt.event.MouseEvent evt) {
-                btn.setForeground(Color.RED);
+                btn.setForeground(Color.BLACK);
             }
 
             public void mouseExited(final java.awt.event.MouseEvent evt) {
                 btn.setForeground(Color.WHITE);
             }
         });
+    }
+
+    protected void setLabelProperties(final JLabel lbl) {
+        lbl.setFont(utilities.FontManager.getFont());
+        lbl.setForeground(Color.WHITE);
+        lbl.setAlignmentX(CENTER_ALIGNMENT);
     }
 
     /**

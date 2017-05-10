@@ -3,13 +3,10 @@ package view;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.FontFormatException;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -45,7 +42,6 @@ public class ViewImpl implements View {
     private static final double UTILITYIMG_WIDTHPROP = 0.30;
     private static final double UTILITYCOMP_HEIGHTPROP = 0.25;
     private static final double UTILITYSPACE_HEIGHTPROP = 0.020;
-    private static final double FONT_PROP = 0.2;
     private static final double LOGO_HEIGHTPROP = 0.15;
     private static final double QUESTIONPAN_WSPACEPROP = 0.03;
     private static final double QUESTIONPAN_HEIGHTPROP = 0.12;
@@ -54,7 +50,7 @@ public class ViewImpl implements View {
     private static final int GRID_WIDTH = 6;
     private static final int DEFAULT_GRID_HEIGHT = 4;
     private static final String IMAGE_PATH = "/images/";
-    private static final String FONT = "/font/DoctorJekyllNF.ttf";
+
     private static final int BL_RGAP = 20;
     private static final int BL_LGAP = 16;
     private static final int GRID_HGAP = 4;
@@ -108,7 +104,6 @@ public class ViewImpl implements View {
         this.aiCharacterToLabel = new HashMap<>();
         this.jbtnAsk = new ComponentButton(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AskButton.png")),
                 (int) (questionsPanelHeight * BTNASK_PROP), (int) (questionsPanelHeight * BTNASK_PROP));
-        this.jbtnAsk.setEnabled(false);
         this.jbtnAudio = new ComponentButton(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AudioEnabled.png")),
                 (int) (utilityPanelImageWidth * BTNAUDIO_PROP), (int) (utilityPanelImageWidth * BTNAUDIO_PROP));
         this.utilityPanel.setOpaque(false);
@@ -118,16 +113,6 @@ public class ViewImpl implements View {
         this.gridContainer.getViewport().setOpaque(false);
         this.gridContainer.setOpaque(false);
         this.aiCharactersLeft.setOpaque(false);
-        try {
-            for (final LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
     }
 
     @Override
@@ -141,10 +126,6 @@ public class ViewImpl implements View {
         utilityPanel.add(playerCharcater);
         utilityPanel.add(Box.createRigidArea(new Dimension(0, (int) (frame.getHeight() * UTILITYSPACE_HEIGHTPROP))));
         utilityPanel.add(aiCharactersLeft);
-        questionsPanel.add(questionsCmb);
-        questionsPanel.add(
-                Box.createRigidArea(new Dimension((int) (frame.getSize().getWidth() * QUESTIONPAN_WSPACEPROP), 0)));
-        questionsPanel.add(jbtnAsk);
         frame.getMainPanel().add(gridContainer, BorderLayout.CENTER);
         frame.getMainPanel().add(utilityPanel, BorderLayout.EAST);
         frame.getMainPanel().add(questionsPanel, BorderLayout.SOUTH);
@@ -159,7 +140,7 @@ public class ViewImpl implements View {
 
         Audio.pauseSound(Song.BACKGROUND);
         Audio.playSound(Song.END_MATCH, false);
-        final int res = WinDialog.showWinDialog(frame, message, aiCharacter, getFont());
+        final int res = WinDialog.showWinDialog(frame, message, aiCharacter);
         if (res == 1) {
             frame.dispose();
         } else {
@@ -172,8 +153,7 @@ public class ViewImpl implements View {
 
     @Override
     public void showQuestion(final Question question) {
-        final boolean response = ConfirmDialog.showConfirmDialog(frame, question.getText(), getFont()) == 0 ? true
-                : false;
+        final boolean response = ConfirmDialog.showConfirmDialog(frame, question.getText()) == 0 ? true : false;
         controller.humanAnswered(question, response);
         rePaintAiCharacters();
     }
@@ -181,14 +161,14 @@ public class ViewImpl implements View {
     @Override
     public void showQuestion(final Character character) {
         final String question = character.getName() + " è il tuo personaggio?";
-        final boolean response = ConfirmDialog.showConfirmDialog(frame, question, getFont()) == 0 ? true : false;
+        final boolean response = ConfirmDialog.showConfirmDialog(frame, question) == 0 ? true : false;
         controller.aiGuessed(character, response);
         rePaintAiCharacters();
     }
 
     @Override
     public void showMessage(final String message) {
-        MessageDialog.showMessageDialog(frame, message, getFont());
+        MessageDialog.showMessageDialog(frame, message);
         rePaintHumanCharacters();
     }
 
@@ -236,17 +216,7 @@ public class ViewImpl implements View {
         utilityPanel.setLayout(new BoxLayout(utilityPanel, BoxLayout.Y_AXIS));
     }
 
-    private Font getFont() {
-        final double fontSize = questionsPanel.getPreferredSize().getHeight() * FONT_PROP;
-        try {
-            return Font.createFont(Font.TRUETYPE_FONT, ResourceLoader.load(FONT)).deriveFont((float) fontSize);
-        } catch (FontFormatException | IOException ex) {
-            return new Font("Times New Roman", Font.PLAIN, (int) fontSize);
-        }
-    }
-
     private void inizializeComponents() {
-        questionsCmb.setFont(getFont());
         /* Inizialize characters buttons */
         controller.getHumanCharactersLeft().keySet().forEach(character -> {
             final CharacterButton btn = new CharacterButton(character.getPic(),
@@ -318,7 +288,7 @@ public class ViewImpl implements View {
                 JButton jb = (JButton) e.getSource();
                 String characterName = buttonToCharacter.get(jb).getName();
                 int res = ConfirmDialog.showConfirmDialog(frame,
-                        "Vuoi utilizzare " + characterName + " come personaggio per la partita?", getFont());
+                        "Vuoi utilizzare " + characterName + " come personaggio per la partita?");
                 if (res == 0) {
                     playerCharcater.addOverlayImage(buttonToCharacter.get(jb).getPic());
                     buttonToCharacter.keySet().forEach(a -> a.removeActionListener(this));
@@ -326,7 +296,12 @@ public class ViewImpl implements View {
                     jbtnAsk.setEnabled(true);
                     frame.getMainPanel().revalidate();
                     frame.getMainPanel().repaint();
+                    questionsPanel.add(questionsCmb);
+                    questionsPanel.add(Box.createRigidArea(
+                            new Dimension((int) (frame.getSize().getWidth() * QUESTIONPAN_WSPACEPROP), 0)));
+                    questionsPanel.add(jbtnAsk);
                     SwingUtilities.updateComponentTreeUI(questionsPanel);
+                    utilities.FontManager.changeFont(frame);
                     controller.setHumanCharacter(buttonToCharacter.get(jb));
                 }
             }
@@ -347,7 +322,7 @@ public class ViewImpl implements View {
                 JButton jb = (JButton) e.getSource();
                 String characterName = buttonToCharacter.get(jb).getName();
                 int res = ConfirmDialog.showConfirmDialog(frame,
-                        "Pensi che " + characterName + " sia il personaggio dell'avversario?", getFont());
+                        "Pensi che " + characterName + " sia il personaggio dell'avversario?");
                 if (res == 0) {
                     controller.tryToGuess(buttonToCharacter.get(jb));
                 }
@@ -366,7 +341,8 @@ public class ViewImpl implements View {
         jbtnAudio.changeIcon(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AudioEnabled.png")));
         playerCharcater.resetIcon();
         aiCharacterToLabel.values().forEach(lbl -> lbl.resetIcon());
-        jbtnAsk.setEnabled(false);
+        questionsPanel.remove(jbtnAsk);
+        questionsPanel.remove(questionsCmb);
         frame.getMainPanel().revalidate();
         frame.getMainPanel().repaint();
     }
