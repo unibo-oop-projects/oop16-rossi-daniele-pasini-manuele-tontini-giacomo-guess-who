@@ -19,7 +19,7 @@ import java.util.Set;
 public final class Logger {
 
     private static final String LOG_PATH = "log.txt";
-    private static final Logger LOG = new Logger();
+    private static final Logger SINGLETON = new Logger();
 
     private final List<String> history;
     private final Set<PrintStream> ps;
@@ -56,8 +56,8 @@ public final class Logger {
     /**
      * @return the singleton instance of this class
      */
-    public static Logger getSingleton() {
-        return Logger.LOG;
+    public static Logger getLogger() {
+        return Logger.SINGLETON;
     }
 
     private String getCurrentTime() {

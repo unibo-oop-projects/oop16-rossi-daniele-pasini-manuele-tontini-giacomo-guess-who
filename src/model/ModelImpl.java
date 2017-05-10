@@ -24,7 +24,7 @@ public class ModelImpl implements Model {
     private static final String HUMAN_TURN = "turno computer";
     private static final String COMPUTER_TURN = "turno umano";
     private static final String STATUS = "STATUS: ";
-    private static final Logger LOG = Logger.getSingleton();
+    private static final Logger LOG = Logger.getLogger();
 
     private boolean humanTurn;
     private Player human;
