@@ -5,8 +5,6 @@ import java.awt.Frame;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 
-import com.sun.javafx.tk.FontMetrics;
-
 import utilities.FontManager;
 
 /**
@@ -15,7 +13,6 @@ import utilities.FontManager;
  */
 @SuppressWarnings("serial")
 public final class ConfirmDialog extends MyDialog {
-    private static final double DIALOG_HEIGHTPROP = 0.3;
 
     private static final int YES_VALUE = 0;
     private static final int NO_VALUE = 1;
@@ -31,9 +28,7 @@ public final class ConfirmDialog extends MyDialog {
      * @param parent
      *            .
      * @param message
-     *            .
-     * @param font
-     *            .
+     *            . .
      * @return .
      */
     public static int showConfirmDialog(final Frame parent, final String message) {
@@ -65,7 +60,7 @@ public final class ConfirmDialog extends MyDialog {
 
     @Override
     protected Dimension getDialogDimension(final Frame parent) {
-        return new Dimension(width, (int) (parent.getHeight() * DIALOG_HEIGHTPROP));
+        return new Dimension(width + (int) (width * WIDTH_TOLLERANCE), (int) (width * DIALOG_HEIGHTPROP));
     }
 
 }

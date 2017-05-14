@@ -26,9 +26,14 @@ import utilities.ScreenResolution;
 /***/
 public class MainView {
     private static final String TITLE = "Guess Who?";
-    private static final int VGAP = 35;
-    private static final double FRAMEWIDTH_PROP = 0.40;
-    private static final double FRAMEHEIGHT_PROP = 0.40;
+    private static final int VGAP = 30;
+    private static final double FRAMEWIDTH_PROP = 0.45;
+    private static final double FRAMEHEIGHT_PROP = 0.45;
+    private static final double LOGOHEIGHT_PROP = 0.35;
+    private static final double CMBHEIGHT_PROP = 0.10;
+    private static final int R = 208;
+    private static final int G = 72;
+    private static final int B = 72;
 
     /**
      * Represents the main view. Defines the methods for starting the game.
@@ -92,8 +97,12 @@ public class MainView {
         contentPane.add(Box.createRigidArea(new Dimension(0, VGAP)));
         frame.setPreferredSize(new Dimension((int) (ScreenResolution.getScreenWidth() * FRAMEWIDTH_PROP),
                 (int) (ScreenResolution.getScreenHeight() * FRAMEHEIGHT_PROP)));
+        logo.setPreferredSize(new Dimension((int) frame.getPreferredSize().getWidth(),
+                (int) (frame.getPreferredSize().getHeight() * LOGOHEIGHT_PROP)));
+        cmbSelectPack.setPreferredSize(new Dimension((int) frame.getPreferredSize().getWidth(),
+                (int) (frame.getPreferredSize().getHeight() * CMBHEIGHT_PROP)));
         frame.getMainPanel().add(contentPane);
-        frame.getMainPanel().setBackground(new java.awt.Color(208, 72, 72));
+        frame.getMainPanel().setBackground(new Color(R, G, B));
         frame.pack();
         frame.setLocation((ScreenResolution.getScreenWidth() - frame.getWidth()) / 2,
                 (ScreenResolution.getScreenHeight() - frame.getHeight()) / 2);

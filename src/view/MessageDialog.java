@@ -1,10 +1,11 @@
 package view;
 
 import java.awt.Dimension;
-import java.awt.Font;
 import java.awt.Frame;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+
+import utilities.FontManager;
 
 /**
  * .
@@ -12,8 +13,9 @@ import javax.swing.JLabel;
  */
 @SuppressWarnings("serial")
 public final class MessageDialog extends MyDialog {
-    private static final double DIALOG_WITDTHPROP = 0.50;
     private static final double DIALOG_HEIGHTPROP = 0.4;
+
+    private static int width;
 
     private MessageDialog(final Frame parent) {
         super(parent);
@@ -21,13 +23,17 @@ public final class MessageDialog extends MyDialog {
 
     /**
      * @param parent
+     *            .
      * @param message
-     * @param font
+     *            .
+     * 
      */
     public static void showMessageDialog(final Frame parent, final String message) {
-        final MyDialog messageDialog = new MessageDialog(parent);
         final JButton jbtnOk = new JButton("Ok");
         final JLabel jlblMessage = new JLabel(message);
+        final java.awt.FontMetrics fm = jlblMessage.getFontMetrics(FontManager.getFont());
+        width = fm.stringWidth(message);
+        final MyDialog messageDialog = new MessageDialog(parent);
         messageDialog.setButtonProperties(jbtnOk);
         messageDialog.setLabelProperties(jlblMessage);
         jbtnOk.addActionListener(l -> {
@@ -42,8 +48,7 @@ public final class MessageDialog extends MyDialog {
 
     @Override
     protected Dimension getDialogDimension(final Frame parent) {
-        return new Dimension((int) (parent.getWidth() * DIALOG_WITDTHPROP),
-                (int) (parent.getHeight() * DIALOG_HEIGHTPROP));
+        return new Dimension(width + (int) (width * WIDTH_TOLLERANCE), (int) (width * DIALOG_HEIGHTPROP));
     }
 
 }

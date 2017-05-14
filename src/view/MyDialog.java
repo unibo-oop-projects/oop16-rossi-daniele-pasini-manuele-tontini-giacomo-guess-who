@@ -5,13 +5,11 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.Font;
 import java.awt.Frame;
 import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.event.MouseAdapter;
 
-import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -20,9 +18,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import com.sun.awt.AWTUtilities;
-import com.sun.xml.internal.org.jvnet.fastinfoset.FastInfosetSerializer;
 
-import sun.font.FontManager;
 import utilities.ResourceLoader;
 
 /**
@@ -31,6 +27,16 @@ import utilities.ResourceLoader;
  */
 @SuppressWarnings("serial")
 public abstract class MyDialog extends JDialog {
+    private static final double BTNPAN_HEIGHTPROP = 0.30;
+    private static final double MINWIDTH_PROP = 0.3;
+    /**
+     * 
+     */
+    protected static final double WIDTH_TOLLERANCE = 0.3;
+    /**
+     * 
+     */
+    protected static final double DIALOG_HEIGHTPROP = 0.5;
     /**
      * 
      */
@@ -47,8 +53,15 @@ public abstract class MyDialog extends JDialog {
      */
     public MyDialog(final Frame parent) {
         super(parent, true);
-        final int dialogWidth = (int) getDialogDimension(parent).getWidth();
-        final int dialogHeight = (int) getDialogDimension(parent).getHeight();
+        final int dialogWidth;
+        final int dialogHeight;
+        if ((int) getDialogDimension(parent).getWidth() < parent.getWidth() * MINWIDTH_PROP) {
+            dialogWidth = (int) (parent.getWidth() * MINWIDTH_PROP);
+            dialogHeight = (int) (dialogWidth * DIALOG_HEIGHTPROP);
+        } else {
+            dialogWidth = (int) getDialogDimension(parent).getWidth();
+            dialogHeight = (int) getDialogDimension(parent).getHeight();
+        }
         final FlowLayout btnPaneLayout = new FlowLayout();
         final BoxLayout messagePaneLayout;
         btnPaneLayout.setAlignment(FlowLayout.RIGHT);
@@ -58,7 +71,7 @@ public abstract class MyDialog extends JDialog {
         messagePane.setLayout(messagePaneLayout);
         buttonsPane.setOpaque(false);
         messagePane.setOpaque(false);
-        // contentPane.setOpaque(false);
+        buttonsPane.setPreferredSize(new Dimension(dialogWidth, (int) (dialogHeight * BTNPAN_HEIGHTPROP)));
         setUndecorated(true); // remove system frame
         AWTUtilities.setWindowOpaque(this, false); // enable opacity
         final JPanel backgroundPane = new JPanel() {
@@ -73,7 +86,7 @@ public abstract class MyDialog extends JDialog {
         backgroundPane.setLayout(new BorderLayout());
         backgroundPane.add(messagePane, BorderLayout.CENTER);
         backgroundPane.add(buttonsPane, BorderLayout.SOUTH);
-        this.setPreferredSize(getDialogDimension(parent));
+        this.setPreferredSize(new Dimension(dialogWidth, dialogHeight));
         this.setContentPane(backgroundPane); // dialog content is replaced by
         // the panel
 
@@ -111,6 +124,9 @@ public abstract class MyDialog extends JDialog {
         });
     }
 
+    /**
+     * @param lbl .
+     */
     protected void setLabelProperties(final JLabel lbl) {
         lbl.setFont(utilities.FontManager.getFont());
         lbl.setForeground(Color.WHITE);
