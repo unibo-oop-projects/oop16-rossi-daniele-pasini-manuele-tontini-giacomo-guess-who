@@ -29,13 +29,11 @@ public final class MessageDialog extends MyDialog {
      * 
      */
     public static void showMessageDialog(final Frame parent, final String message) {
-        final JButton jbtnOk = new JButton("Ok");
-        final JLabel jlblMessage = new JLabel(message);
+        final JButton jbtnOk = (JButton) GF.createButton("Ok");
+        final JLabel jlblMessage = (JLabel) GF.createLabel(message);
         final java.awt.FontMetrics fm = jlblMessage.getFontMetrics(FontManager.getFont());
         width = fm.stringWidth(message);
         final MyDialog messageDialog = new MessageDialog(parent);
-        messageDialog.setButtonProperties(jbtnOk);
-        messageDialog.setLabelProperties(jlblMessage);
         jbtnOk.addActionListener(l -> {
             messageDialog.dispose();
         });

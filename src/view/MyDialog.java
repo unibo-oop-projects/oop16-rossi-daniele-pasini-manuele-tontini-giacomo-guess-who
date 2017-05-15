@@ -1,20 +1,18 @@
 package view;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Frame;
 import java.awt.Graphics;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
 import java.awt.Image;
-import java.awt.event.MouseAdapter;
 
-import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JDialog;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import com.sun.awt.AWTUtilities;
@@ -41,6 +39,10 @@ public abstract class MyDialog extends JDialog {
      * 
      */
     protected static final int UNKNOWN_VALUE = -1;
+    /**
+     * 
+     */
+    protected static final GUIFactory GF = new GUIFactoryImpl();
     private static final String IMAGE_PATH = "/images/";
 
     private final JPanel messagePane;
@@ -63,11 +65,10 @@ public abstract class MyDialog extends JDialog {
             dialogHeight = (int) getDialogDimension(parent).getHeight();
         }
         final FlowLayout btnPaneLayout = new FlowLayout();
-        final BoxLayout messagePaneLayout;
-        btnPaneLayout.setAlignment(FlowLayout.RIGHT);
+        final GridBagLayout messagePaneLayout = new GridBagLayout();
+        // btnPaneLayout.setAlignment(FlowLayout.RIGHT);
         buttonsPane = new JPanel(btnPaneLayout);
         messagePane = new JPanel();
-        messagePaneLayout = new BoxLayout(messagePane, BoxLayout.Y_AXIS);
         messagePane.setLayout(messagePaneLayout);
         buttonsPane.setOpaque(false);
         messagePane.setOpaque(false);
@@ -97,40 +98,10 @@ public abstract class MyDialog extends JDialog {
         if (component instanceof JButton) {
             this.buttonsPane.add(component);
         } else {
-            this.messagePane.add(component);
+            this.messagePane.add(component, new GridBagConstraints());
         }
         return component;
 
-    }
-
-    /**
-     * @param btn
-     *            .
-     */
-    protected void setButtonProperties(final JButton btn) {
-        btn.setBorderPainted(false);
-        btn.setOpaque(false);
-        btn.setContentAreaFilled(false);
-        btn.setFont(utilities.FontManager.getFont());
-        btn.setForeground(Color.WHITE);
-        btn.addMouseListener(new MouseAdapter() {
-            public void mouseEntered(final java.awt.event.MouseEvent evt) {
-                btn.setForeground(Color.BLACK);
-            }
-
-            public void mouseExited(final java.awt.event.MouseEvent evt) {
-                btn.setForeground(Color.WHITE);
-            }
-        });
-    }
-
-    /**
-     * @param lbl .
-     */
-    protected void setLabelProperties(final JLabel lbl) {
-        lbl.setFont(utilities.FontManager.getFont());
-        lbl.setForeground(Color.WHITE);
-        lbl.setAlignmentX(CENTER_ALIGNMENT);
     }
 
     /**

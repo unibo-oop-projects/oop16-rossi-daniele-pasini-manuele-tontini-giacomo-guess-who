@@ -32,15 +32,12 @@ public final class ConfirmDialog extends MyDialog {
      * @return .
      */
     public static int showConfirmDialog(final Frame parent, final String message) {
-        final JButton jbtnYes = new JButton("Si");
-        final JButton jbtnNo = new JButton("No");
-        final JLabel jlblMessage = new JLabel(message);
+        final JButton jbtnYes = (JButton) GF.createButton("Si");
+        final JButton jbtnNo = (JButton) GF.createButton("No");
+        final JLabel jlblMessage = (JLabel) GF.createLabel(message);
         final java.awt.FontMetrics fm = jlblMessage.getFontMetrics(FontManager.getFont());
         width = fm.stringWidth(message);
         final MyDialog confDialog = new ConfirmDialog(parent);
-        confDialog.setButtonProperties(jbtnYes);
-        confDialog.setButtonProperties(jbtnNo);
-        confDialog.setLabelProperties(jlblMessage);
         jbtnNo.addActionListener(l -> {
             returnValue = NO_VALUE;
             confDialog.dispose();

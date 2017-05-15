@@ -79,6 +79,7 @@ public class ViewImpl implements View {
      *            istanza del controller
      */
     public ViewImpl(final Controller observer) {
+        final GUIFactory gf = new GUIFactoryImpl();
         this.controller = observer;
         this.frame = new MyFrame(TITLE,
                 Optional.of(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "Background.png"))),
@@ -86,16 +87,16 @@ public class ViewImpl implements View {
         this.utilityPanelWidth = (int) (frame.getSize().getWidth() * UTILITYPAN_WIDTHPROP);
         this.utilityPanelImageWidth = (int) (frame.getSize().getWidth() * UTILITYIMG_WIDTHPROP);
         this.questionsPanelHeight = (int) (frame.getSize().getHeight() * QUESTIONPAN_HEIGHTPROP);
-        this.charactersPanel = new JPanel(new GridLayout(getOptimalGridHeight(), GRID_WIDTH, GRID_HGAP, GRID_VGAP));
-        this.questionsPanel = new JPanel(new GridBagLayout());
-        this.utilityPanel = new JPanel();
+        this.charactersPanel = gf.createPanel(Optional.of(new GridLayout(getOptimalGridHeight(), GRID_WIDTH, GRID_HGAP, GRID_VGAP)));
+        this.questionsPanel = gf.createPanel(Optional.of(new GridBagLayout()));
+        this.utilityPanel = gf.createPanel(Optional.empty());
         this.utilityPanel.setBorder(new EmptyBorder(0, BL_LGAP, 0, BL_RGAP));
         this.playerCharcater = new MyLabel(
                 new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "charactersBackground.png")));
         this.questionsCmb = new JComboBox<>();
         this.logo = new MyLabel(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "logo.png")));
         this.gridContainer = new JScrollPane(charactersPanel);
-        this.aiCharactersLeft = new JPanel(new GridLayout(getOptimalGridHeight(), GRID_WIDTH));
+        this.aiCharactersLeft = gf.createPanel(Optional.of(new GridLayout(getOptimalGridHeight(), GRID_WIDTH)));
         this.buttonToCharacter = new HashMap<>();
         this.characterToButton = new HashMap<>();
         this.textToQuestion = new HashMap<>();
@@ -104,13 +105,13 @@ public class ViewImpl implements View {
                 (int) (questionsPanelHeight * BTNASK_PROP), (int) (questionsPanelHeight * BTNASK_PROP));
         this.jbtnAudio = new ComponentButton(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "AudioEnabled.png")),
                 (int) (utilityPanelImageWidth * BTNAUDIO_PROP), (int) (utilityPanelImageWidth * BTNAUDIO_PROP));
-        this.utilityPanel.setOpaque(false);
-        this.questionsPanel.setOpaque(false);
-        this.charactersPanel.setOpaque(false);
         this.gridContainer.setBorder(null);
         this.gridContainer.getViewport().setOpaque(false);
         this.gridContainer.setOpaque(false);
-        this.aiCharactersLeft.setOpaque(false);
+        this.utilityPanel.setLayout(new BoxLayout(utilityPanel, BoxLayout.Y_AXIS));
+        jbtnAudio.setAlignmentX(Component.CENTER_ALIGNMENT);
+        logo.setAlignmentX(Component.CENTER_ALIGNMENT);
+        playerCharcater.setAlignmentX(Component.CENTER_ALIGNMENT);
     }
 
     @Override
@@ -204,14 +205,10 @@ public class ViewImpl implements View {
                 new Dimension(utilityPanelImageWidth, (int) (frame.getSize().getHeight() * LOGO_HEIGHTPROP)));
         playerCharcater.setPreferredSize(
                 new Dimension(utilityPanelImageWidth, (int) (frame.getSize().getHeight() * UTILITYCOMP_HEIGHTPROP)));
-        jbtnAudio.setAlignmentX(Component.CENTER_ALIGNMENT);
-        logo.setAlignmentX(Component.CENTER_ALIGNMENT);
         aiCharactersLeft.setMaximumSize(
                 new Dimension(utilityPanelImageWidth, (int) (frame.getHeight() * UTILITYCOMP_HEIGHTPROP)));
         aiCharactersLeft.setPreferredSize(
                 new Dimension(utilityPanelImageWidth, (int) (frame.getHeight() * UTILITYCOMP_HEIGHTPROP)));
-        playerCharcater.setAlignmentX(Component.CENTER_ALIGNMENT);
-        utilityPanel.setLayout(new BoxLayout(utilityPanel, BoxLayout.Y_AXIS));
     }
 
     private void inizializeComponents() {

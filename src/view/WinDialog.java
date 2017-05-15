@@ -2,11 +2,13 @@ package view;
 
 import java.awt.Dimension;
 import java.awt.Frame;
-import java.awt.Image;
+import java.util.Optional;
 
+import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JPanel;
 
 /**
  * .
@@ -16,6 +18,8 @@ import javax.swing.JLabel;
 public final class WinDialog extends MyDialog {
     private static final double DIALOG_WITDTHPROP = 0.45;
     private static final double DIALOG_HEIGHTPROP = 0.45;
+    private static final double IMGWIDTH_PROP = 0.30;
+    private static final double IMGHEIGHT_PROP = 0.50;
     private static final int PLAY_VALUE = 0;
     private static final int CLOSE_VALUE = 1;
     private static int returnValue = UNKNOWN_VALUE;
@@ -39,12 +43,17 @@ public final class WinDialog extends MyDialog {
      */
     public static int showWinDialog(final Frame parent, final String message, final ImageIcon aiCharacter) {
         final MyDialog winDialog = new WinDialog(parent);
-        final JLabel lblMessage = new JLabel(message);
-        final JLabel lblImage = new JLabel(new ImageIcon(aiCharacter.getImage().getScaledInstance(
-                (int) (winDialog.getPreferredSize().getWidth() * 0.30), (int) (winDialog.getPreferredSize().getHeight() * 0.50), Image.SCALE_DEFAULT)));
-        final JLabel lblRestartMessage = new JLabel("Vuoi riniziare la partita?");
-        final JButton jbClose = new JButton("no");
-        final JButton jbPlay = new JButton("si");
+        final JPanel contentPane = GF.createPanel(Optional.empty());
+        final BoxLayout contentPaneLayout = new BoxLayout(contentPane, BoxLayout.Y_AXIS);
+        contentPane.setLayout(contentPaneLayout);
+        final JLabel lblMessage = (JLabel) GF.createLabel(message);
+        final MyLabel lblImage = new MyLabel(aiCharacter);
+        lblImage.setPreferredSize(new Dimension((int) (winDialog.getPreferredSize().getWidth() * IMGWIDTH_PROP),
+                (int) (winDialog.getPreferredSize().getHeight() * IMGHEIGHT_PROP)));
+        lblImage.setAlignmentX(CENTER_ALIGNMENT);
+        final JLabel lblRestartMessage = (JLabel) GF.createLabel("Vuoi iniziare un'altra partita?");
+        final JButton jbClose = (JButton) GF.createButton("No");
+        final JButton jbPlay = (JButton) GF.createButton("Si");
         jbClose.addActionListener(l -> {
             returnValue = CLOSE_VALUE;
             winDialog.dispose();
@@ -53,14 +62,10 @@ public final class WinDialog extends MyDialog {
             returnValue = PLAY_VALUE;
             winDialog.dispose();
         });
-        winDialog.setButtonProperties(jbClose);
-        winDialog.setButtonProperties(jbPlay);
-        winDialog.setLabelProperties(lblMessage);
-        winDialog.setLabelProperties(lblRestartMessage);
-        winDialog.setLabelProperties(lblImage);
-        winDialog.add(lblMessage);
-        winDialog.add(lblImage);
-        winDialog.add(lblRestartMessage);
+        contentPane.add(lblMessage);
+        contentPane.add(lblImage);
+        contentPane.add(lblRestartMessage);
+        winDialog.add(contentPane);
         winDialog.add(jbPlay);
         winDialog.add(jbClose);
         winDialog.pack();
