@@ -24,9 +24,8 @@ public class JtestModel {
     /***/
     @Before
     public void initialise() {
-        final CharacterBuilder builder = new CharacterBuilder();
         final Set<Character> characters = new HashSet<>();
-        characters.add(builder.setName("Giacomo")
+        characters.add(new Character.CharacterBuilder().setName("Giacomo")
                 .setEyeColor(Colors.BROWN)
                 .setHairColor(Colors.BROWN)
                 .setHairType(Character.Hair.STRAIGHT)
@@ -40,7 +39,7 @@ public class JtestModel {
                 .setDressType(Dress.TSHIRT)
                 .setPicPath("")
                 .build());
-        characters.add(builder.setName("Daniel")
+        characters.add(new Character.CharacterBuilder().setName("Daniel")
                 .setEyeColor(Colors.BLUE)
                 .setHairColor(Colors.BROWN)
                 .setHairType(Character.Hair.STRAIGHT)
