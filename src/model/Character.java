@@ -23,6 +23,7 @@ public class Character {
     private final Hair hairType;
     private final Dress dressType;
     private final String picPath;
+    private transient ImageIcon icon;
 
     /**
      * Possible type of hair.
@@ -172,7 +173,10 @@ public class Character {
      * @return the images that represent the character
      */
     public ImageIcon getPic() {
-        return new ImageIcon(ResourceLoader.loadImage(picPath));
+        if (this.icon == null) {
+            this.icon = new ImageIcon(ResourceLoader.loadImage(picPath));
+        }
+        return this.icon;
     }
 
     /* (non-Javadoc)
@@ -209,6 +213,17 @@ public class Character {
             return false;
         }
         return true;
+    }
+
+    /* (non-Javadoc)
+     * @see java.lang.Object#toString()
+     */
+    @Override
+    public String toString() {
+        return "Character [name=" + name + ", male=" + male + ", eyeColor=" + eyeColor + ", skinColor=" + skinColor
+                + ", hairColor=" + hairColor + ", beardColor=" + beardColor + ", mustacheColor=" + mustacheColor
+                + ", hat=" + hat + ", earrings=" + earrings + ", glasses=" + glasses + ", hairType=" + hairType
+                + ", dressType=" + dressType + ", picPath=" + picPath + "]";
     }
 
 }

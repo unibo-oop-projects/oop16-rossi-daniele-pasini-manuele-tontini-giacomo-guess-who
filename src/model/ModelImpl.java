@@ -21,8 +21,8 @@ import utilities.Logger;
  */
 public class ModelImpl implements Model {
 
-    private static final String HUMAN_TURN = "turno computer";
-    private static final String COMPUTER_TURN = "turno umano";
+    private static final String HUMAN_TURN = "turno umano";
+    private static final String COMPUTER_TURN = "turno computer";
     private static final String STATUS = "STATUS: ";
     private static final Logger LOG = Logger.getLogger();
 
@@ -64,7 +64,6 @@ public class ModelImpl implements Model {
     @Override
     public Set<Question> getHumanQuestions() {
         try {
-            System.out.println("prova");
             return Collections.unmodifiableSet(human.getQuestionsLeft());
         } catch (NoMoreQuestionAvailableException e) {
             return Collections.emptySet();
@@ -117,6 +116,7 @@ public class ModelImpl implements Model {
             LOG.write("Umano ha scelto " + c.getName());
             LOG.write("Computer ha scelto " + computer.getChosenCharacter().getName());
             LOG.write("Inizia la partita");
+            LOG.write(STATUS + (this.isHumanTurn() ? HUMAN_TURN : COMPUTER_TURN));
         } else {
             throw new IllegalStateException(
                     "Non e' possibile impostare il personaggio una volta che il gioco e' iniziato");
@@ -147,11 +147,9 @@ public class ModelImpl implements Model {
         final boolean answer = computer.answerQuestion(q);
         human.questionAsked(q, answer);
         humanTurn ^= true;
-
         LOG.write("UMANO: " + q.getText());
         LOG.write("COMPUTER: " + answer);
         LOG.write(STATUS + (this.isHumanTurn() ? HUMAN_TURN : COMPUTER_TURN));
-
         return answer;
     }
 
@@ -171,6 +169,9 @@ public class ModelImpl implements Model {
     public void humanAnswered(final Question q, final boolean answer) throws UserLiedException {
         checkGameStatus(false);
 
+        LOG.write("COMPUTER: " + q.getText());
+        LOG.write("UMANO: " + answer);
+
         final boolean answerCheck = human.answerQuestion(q);
         if (answerCheck != answer) { // l'utente ha mentito!
             LOG.write("STATUS: Utente ha mentito");
@@ -178,8 +179,6 @@ public class ModelImpl implements Model {
         } else {
             computer.questionAsked(q, answer);
             humanTurn ^= true;
-            LOG.write("COMPUTER: " + q.getText());
-            LOG.write("UMANO: " + answer);
             LOG.write(STATUS + (this.isHumanTurn() ? HUMAN_TURN : COMPUTER_TURN));
         }
     }
@@ -188,6 +187,9 @@ public class ModelImpl implements Model {
     public void humanAnswered(final Character c, final boolean answer) throws UserLiedException {
         checkGameStatus(false);
 
+        LOG.write("COMPUTER: prova ad indovinare: " + c.getName());
+        LOG.write("UMANO: " + answer);
+
         final boolean answerCheck = human.getChosenCharacter().equals(c);
         if (answerCheck != answer) { // l'utente ha mentito!
             LOG.write("STATUS: Utente ha mentito");
@@ -195,8 +197,6 @@ public class ModelImpl implements Model {
         } else {
                computer.triedToGuess(c, answerCheck);
                humanTurn ^= true;
-               LOG.write("COMPUTER: prova ad indovinare: " + c.getName());
-               LOG.write("UMANO: " + answer);
                LOG.write(STATUS + (this.isHumanTurn() ? HUMAN_TURN : COMPUTER_TURN));
         }
     }
