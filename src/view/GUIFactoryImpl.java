@@ -6,16 +6,20 @@ import java.awt.LayoutManager;
 import java.awt.event.MouseAdapter;
 import java.util.Optional;
 
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-public final class GUIFactoryImpl implements GUIFactory {
+/**
+ * Static Factory Pattern to create Component.
+ *
+ */
+public final class GUIFactoryImpl {
 
-    @Override
-    public JPanel createPanel(Optional<LayoutManager> layout) {
+    private GUIFactoryImpl() {
+    }
+
+    public static JPanel createPanel(Optional<LayoutManager> layout) {
         final JPanel panel;
         if (layout.isPresent()) {
             panel = new JPanel(layout.get());
@@ -26,8 +30,7 @@ public final class GUIFactoryImpl implements GUIFactory {
         return panel;
     }
 
-    @Override
-    public JComponent createButton(String text) {
+    public static JButton createButton(String text) {
         final JButton btn = new JButton(text);
         btn.setBorderPainted(false);
         btn.setOpaque(false);
@@ -46,8 +49,7 @@ public final class GUIFactoryImpl implements GUIFactory {
         return btn;
     }
 
-    @Override
-    public JComponent createLabel(String text) {
+    public static JLabel createLabel(String text) {
         final JLabel lbl = new JLabel(text);
         lbl.setFont(utilities.FontManager.getFont());
         lbl.setForeground(Color.WHITE);

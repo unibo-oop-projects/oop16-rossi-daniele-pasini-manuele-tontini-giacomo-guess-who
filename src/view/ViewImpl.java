@@ -79,7 +79,6 @@ public class ViewImpl implements View {
      *            istanza del controller
      */
     public ViewImpl(final Controller observer) {
-        final GUIFactory gf = new GUIFactoryImpl();
         this.controller = observer;
         this.frame = new MyFrame(TITLE,
                 Optional.of(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "Background.png"))),
@@ -87,16 +86,16 @@ public class ViewImpl implements View {
         this.utilityPanelWidth = (int) (frame.getSize().getWidth() * UTILITYPAN_WIDTHPROP);
         this.utilityPanelImageWidth = (int) (frame.getSize().getWidth() * UTILITYIMG_WIDTHPROP);
         this.questionsPanelHeight = (int) (frame.getSize().getHeight() * QUESTIONPAN_HEIGHTPROP);
-        this.charactersPanel = gf.createPanel(Optional.of(new GridLayout(getOptimalGridHeight(), GRID_WIDTH, GRID_HGAP, GRID_VGAP)));
-        this.questionsPanel = gf.createPanel(Optional.of(new GridBagLayout()));
-        this.utilityPanel = gf.createPanel(Optional.empty());
+        this.charactersPanel = GUIFactoryImpl.createPanel(Optional.of(new GridLayout(getOptimalGridHeight(), GRID_WIDTH, GRID_HGAP, GRID_VGAP)));
+        this.questionsPanel = GUIFactoryImpl.createPanel(Optional.of(new GridBagLayout()));
+        this.utilityPanel = GUIFactoryImpl.createPanel(Optional.empty());
         this.utilityPanel.setBorder(new EmptyBorder(0, BL_LGAP, 0, BL_RGAP));
         this.playerCharcater = new MyLabel(
                 new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "charactersBackground.png")));
         this.questionsCmb = new JComboBox<>();
         this.logo = new MyLabel(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "logo.png")));
         this.gridContainer = new JScrollPane(charactersPanel);
-        this.aiCharactersLeft = gf.createPanel(Optional.of(new GridLayout(getOptimalGridHeight(), GRID_WIDTH)));
+        this.aiCharactersLeft = GUIFactoryImpl.createPanel(Optional.of(new GridLayout(getOptimalGridHeight(), GRID_WIDTH)));
         this.buttonToCharacter = new HashMap<>();
         this.characterToButton = new HashMap<>();
         this.textToQuestion = new HashMap<>();
@@ -139,7 +138,7 @@ public class ViewImpl implements View {
 
         Audio.pauseSound(Song.BACKGROUND);
         Audio.playSound(Song.END_MATCH, false);
-        final int res = WinDialog.showWinDialog(frame, message, aiCharacter);
+        final int res = MyDialog.showWinDialog(frame, message, aiCharacter);
         if (res == 1) {
             frame.dispose();
         } else {
@@ -152,7 +151,7 @@ public class ViewImpl implements View {
 
     @Override
     public void showQuestion(final Question question) {
-        final boolean response = ConfirmDialog.showConfirmDialog(frame, question.getText()) == 0 ? true : false;
+        final boolean response = MyDialog.showConfirmDialog(frame, question.getText()) == 0 ? true : false;
         controller.humanAnswered(question, response);
         rePaintAiCharacters();
     }
@@ -160,14 +159,14 @@ public class ViewImpl implements View {
     @Override
     public void showQuestion(final Character character) {
         final String question = character.getName() + " è il tuo personaggio?";
-        final boolean response = ConfirmDialog.showConfirmDialog(frame, question) == 0 ? true : false;
+        final boolean response = MyDialog.showConfirmDialog(frame, question) == 0 ? true : false;
         controller.aiGuessed(character, response);
         rePaintAiCharacters();
     }
 
     @Override
     public void showMessage(final String message) {
-        MessageDialog.showMessageDialog(frame, message);
+        MyDialog.showMessageDialog(frame, message);
         rePaintHumanCharacters();
     }
 
@@ -282,7 +281,7 @@ public class ViewImpl implements View {
                 Audio.playSound(Song.BUTTON_CLICK, false);
                 JButton jb = (JButton) e.getSource();
                 String characterName = buttonToCharacter.get(jb).getName();
-                int res = ConfirmDialog.showConfirmDialog(frame,
+                int res = MyDialog.showConfirmDialog(frame,
                         "Vuoi utilizzare " + characterName + " come personaggio per la partita?");
                 if (res == 0) {
                     playerCharcater.addOverlayImage(buttonToCharacter.get(jb).getPic());
@@ -316,7 +315,7 @@ public class ViewImpl implements View {
                 Audio.playSound(Song.BUTTON_CLICK, false);
                 JButton jb = (JButton) e.getSource();
                 String characterName = buttonToCharacter.get(jb).getName();
-                int res = ConfirmDialog.showConfirmDialog(frame,
+                int res = MyDialog.showConfirmDialog(frame,
                         "Pensi che " + characterName + " sia il personaggio dell'avversario?");
                 if (res == 0) {
                     controller.tryToGuess(buttonToCharacter.get(jb));

@@ -144,7 +144,7 @@ public class ControllerImpl implements Controller {
     private void turnManager() {
         if (!this.checkWin()) {
             if (this.myModel.isHumanTurn()) {
-                this.myView.showMessage("E' il tuo turno, puoi porre una domanda oppure provare ad indovinare");
+                this.myView.showMessage("E' il tuo turno,puoi porre una domanda o provare ad indovinare");
 
             } else {
                 try {
@@ -167,11 +167,11 @@ public class ControllerImpl implements Controller {
 
     private boolean checkWin() {
         if (this.myModel.humanWon()) {
-            this.myView.showWinMessage("<html> Hai vinto!<br></br> Il personaggio dell'avversario era: </html>",
+            this.myView.showWinMessage("Hai vinto! Il personaggio dell'avversario era:",
                     this.getAIPic());
             return true;
         } else if (this.myModel.aiWon()) {
-            this.myView.showWinMessage("<html>Hai perso...<br></br> Il personaggio dell'avversario era: </html>",
+            this.myView.showWinMessage("Hai perso... Il personaggio dell'avversario era:",
                     this.getAIPic());
             return true;
         }
