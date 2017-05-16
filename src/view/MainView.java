@@ -43,7 +43,6 @@ public class MainView {
      * 
      */
     public MainView(final Controller observer) {
-        final GUIFactory gf = new GUIFactoryImpl();
         MyFrame frame;
         JPanel contentPane;
         MyLabel logo;
@@ -52,13 +51,13 @@ public class MainView {
         JButton btn;
         frame = new MyFrame(TITLE, Optional.empty(), new FlowLayout());
         logo = new MyLabel(new ImageIcon(ResourceLoader.loadImage("/images/logo.png")));
-        btn = (JButton) gf.createButton("Avvia");
+        btn = GUIFactoryImpl.createButton("Avvia");
         cmbSelectPack = new JComboBox<>();
-        jlbl = (JLabel) gf.createLabel("Scegli il pacco di personaggi che vuoi utilizzare:");
+        jlbl = GUIFactoryImpl.createLabel("Scegli il pacco di personaggi che vuoi utilizzare:");
         logo.setAlignmentX(Component.CENTER_ALIGNMENT);
         btn.setAlignmentX(Component.CENTER_ALIGNMENT);
         cmbSelectPack.setBackground(Color.RED);
-        contentPane = gf.createPanel(Optional.empty());
+        contentPane = GUIFactoryImpl.createPanel(Optional.empty());
         contentPane.setLayout(new BoxLayout(contentPane, BoxLayout.Y_AXIS));
         observer.getPackList().forEach(a -> {
             cmbSelectPack.addItem(a);
