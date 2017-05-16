@@ -33,7 +33,7 @@ public class AI extends PlayerImpl {
     }
 
     private void chooseCharacter() {
-        final int r = new Random().nextInt(this.getCharacters().keySet().size());
+        final int r = new Random(System.currentTimeMillis()).nextInt(this.getCharacters().keySet().size());
         this.setChosenCharacter((Character) this.getCharacters().keySet().toArray()[r]); 
     }
 

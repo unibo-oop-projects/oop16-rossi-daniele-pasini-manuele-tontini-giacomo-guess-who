@@ -32,6 +32,7 @@ public class ModelImpl implements Model {
     private boolean gameStarted;
 
     private final Set<Character> initialCharacter;
+    private final Set<Question> initialQuestions;
 
     /**
      * @param characters all the character that must be used for this match
@@ -39,16 +40,16 @@ public class ModelImpl implements Model {
     public ModelImpl(final Set<Character> characters) {
         super();
         this.initialCharacter = characters;
+        this.initialQuestions = initializeAnswers();
         resetGame();
     }
 
     @Override
     public final void resetGame() {
-        final Random r = new Random();
+        final Random r = new Random(System.currentTimeMillis());
         this.humanTurn = r.nextBoolean();
-        final Set<Question> questions = initializeAnswers();
-        this.human = new PlayerImpl(initialCharacter, questions);
-        this.computer = new AI(initialCharacter, questions, new FiftyFiftyDistribution());
+        this.human = new PlayerImpl(initialCharacter, initialQuestions);
+        this.computer = new AI(initialCharacter, initialQuestions, new FiftyFiftyDistribution());
         this.gameStarted = false;
 
         LOG.write("STATUS: Nuova partita");
