@@ -12,6 +12,8 @@ import model.Character;
 /***/
 public class CharacterDeserializer implements JsonDeserializer<Character> {
 
+    private static final String FIELD = "value";
+
     @Override
     public Character deserialize(final JsonElement json, final Type type, final JsonDeserializationContext context)
             throws JsonParseException {
@@ -26,22 +28,22 @@ public class CharacterDeserializer implements JsonDeserializer<Character> {
         Colors mustacheColor;
 
         obj = characterObject.get("hairColor").getAsJsonObject();
-        if (obj.has("value")) {
-            hairColor = Character.Colors.valueOf(obj.get("value").getAsString());
+        if (obj.has(FIELD)) {
+            hairColor = Character.Colors.valueOf(obj.get(FIELD).getAsString());
         } else {
             hairColor = null;
         }
 
         obj = characterObject.get("beardColor").getAsJsonObject();
-        if (obj.has("value")) {
-            beardColor = Character.Colors.valueOf(obj.get("value").getAsString());
+        if (obj.has(FIELD)) {
+            beardColor = Character.Colors.valueOf(obj.get(FIELD).getAsString());
         } else {
             beardColor = null;
         }
 
         obj = characterObject.get("mustacheColor").getAsJsonObject();
-        if (obj.has("value")) {
-            mustacheColor = Character.Colors.valueOf(obj.get("value").getAsString());
+        if (obj.has(FIELD)) {
+            mustacheColor = Character.Colors.valueOf(obj.get(FIELD).getAsString());
         } else {
             mustacheColor = null;
         }

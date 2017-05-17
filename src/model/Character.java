@@ -63,7 +63,7 @@ public final class Character {
      * @param dressType .
      * @param picPath .
      */
-    private Character(final String name, final boolean male, final Colors eyeColor, final Colors skinColor, final Optional<Colors> hairColor,
+    protected Character(final String name, final boolean male, final Colors eyeColor, final Colors skinColor, final Optional<Colors> hairColor,
             final Optional<Colors> beardColor, final Optional<Colors> mustacheColor, final boolean hat, final boolean earrings,
             final boolean glasses, final Hair hairType, final Dress dressType, final String picPath) {
         super();
