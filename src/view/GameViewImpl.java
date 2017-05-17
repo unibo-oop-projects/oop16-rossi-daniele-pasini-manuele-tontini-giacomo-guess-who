@@ -225,6 +225,10 @@ public class GameViewImpl implements GameView {
             characterToButton.put(character, btn);
             charactersPanel.add(btn);
         });
+        /*inizialize hashmap to get question by text*/
+        controller.getAvailableQuestions().forEach(elem -> {
+            textToQuestion.put(elem.getText(), elem);
+        });
         /* Inizialize AI characters left grid */
         controller.getAICharactersLeft().entrySet().forEach(a -> {
             final MyLabel tmp = new MyLabel(

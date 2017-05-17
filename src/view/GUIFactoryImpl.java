@@ -19,14 +19,13 @@ import utilities.ResourceLoader;
 import utilities.ScreenResolution;
 
 /***/
-public class GUIFactoryImpl implements GUIFactory {
+public final class GUIFactoryImpl implements GUIFactory {
     private static final String FONT_URL = "/font/DoctorJekyllNF.ttf";
     private static final double FONT_PROP = 0.025;
     private static final Font FONT = loadFont();
     private static final GUIFactory SINGLETON = new GUIFactoryImpl();
 
-    /***/
-    protected GUIFactoryImpl() {
+    private GUIFactoryImpl() {
         super();
     }
 

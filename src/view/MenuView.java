@@ -52,9 +52,6 @@ public class MenuView {
         logo.setAlignmentX(Component.CENTER_ALIGNMENT);
         btn.setAlignmentX(Component.CENTER_ALIGNMENT);
         contentPane.setLayout(new BoxLayout(contentPane, BoxLayout.Y_AXIS));
-        observer.getPackList().forEach(a -> {
-            cmbSelectPack.addItem(a);
-        });
         btn.addActionListener(e -> {
             Audio.playSound(Song.BUTTON_CLICK, false);
             frame.dispose();
