@@ -15,6 +15,8 @@ import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import utilities.Audio;
+import utilities.Audio.Song;
 import utilities.ResourceLoader;
 import utilities.ScreenResolution;
 
@@ -58,6 +60,7 @@ public final class GUIFactoryImpl implements GUIFactory {
                 btn.setForeground(Color.WHITE);
             }
         });
+        btn.addActionListener(l-> Audio.playSound(Song.BUTTON_CLICK, false));
         return btn;
     }
 
