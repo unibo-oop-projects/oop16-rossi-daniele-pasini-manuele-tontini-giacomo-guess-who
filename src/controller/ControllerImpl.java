@@ -17,6 +17,7 @@ import model.exception.AttemptException;
 import model.exception.NoMoreQuestionAvailableException;
 import model.exception.PendingAIGuessingCharacter;
 import model.exception.UserLiedException;
+import utilities.CharacterDeserializer;
 import utilities.ResourceLoader;
 import view.MenuView;
 import view.GameView;
@@ -126,16 +127,18 @@ public class ControllerImpl implements Controller {
     }
 
     @Override
-    public void startGame() {
-        this.myView.showView();
-    }
-
-    @Override
     public void restartGame() {
         this.myModel.resetGame();
     }
 
     /* Utility Methods */
+
+    /**
+     * Officially starts the new game launching a new view.
+     */
+    private void startGame() {
+        this.myView.showView();
+    }
 
     /**
      * Turn's handler, understand whose turn is and lets him play. Basically the
@@ -144,7 +147,7 @@ public class ControllerImpl implements Controller {
     private void turnManager() {
         if (!this.checkWin()) {
             if (this.myModel.isHumanTurn()) {
-                this.myView.showMessage("E' il tuo turno,puoi porre una domanda o provare ad indovinare");
+                this.myView.showMessage("E' il tuo turno, puoi porre una domanda oppure provare ad indovinare");
 
             } else {
                 try {
@@ -167,11 +170,11 @@ public class ControllerImpl implements Controller {
 
     private boolean checkWin() {
         if (this.myModel.humanWon()) {
-            this.myView.showWinMessage("Hai vinto! Il personaggio dell'avversario era:",
+            this.myView.showWinMessage("<html> Hai vinto!<br></br> Il personaggio dell'avversario era: </html>",
                     this.getAIPic());
             return true;
         } else if (this.myModel.aiWon()) {
-            this.myView.showWinMessage("Hai perso... Il personaggio dell'avversario era:",
+            this.myView.showWinMessage("<html>Hai perso...<br></br> Il personaggio dell'avversario era: </html>",
                     this.getAIPic());
             return true;
         }
@@ -195,7 +198,9 @@ public class ControllerImpl implements Controller {
 
     private Set<Character> getStartingCharacters(final String path) {
         final Character[] characters;
-        final Gson gson = new GsonBuilder().create();
+        final GsonBuilder gsonBuilder = new GsonBuilder();
+        gsonBuilder.registerTypeAdapter(Character.class, new CharacterDeserializer());
+        final Gson gson = gsonBuilder.create();
         characters = gson.fromJson(ResourceLoader.loadFile(path), Character[].class);
         return new LinkedHashSet<>(Arrays.asList(characters));
     }

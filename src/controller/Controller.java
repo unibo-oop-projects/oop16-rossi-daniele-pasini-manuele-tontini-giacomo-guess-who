@@ -85,11 +85,6 @@ public interface Controller {
     List<String> getPackList();
 
     /**
-     * Allows the controller to start the game.
-     */
-    void startGame();
-
-    /**
      * Allows the player to try and guess AI's choosen character.
      * 
      * @param choosen
@@ -98,7 +93,7 @@ public interface Controller {
     void tryToGuess(Character choosen);
 
     /**
-     * Allow to start a new match with the older configuration.
+     * Allow to start a new match with the latest configuration.
      */
     void restartGame();
 

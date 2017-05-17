@@ -1,7 +1,7 @@
 [
   {
     "name": "Alessandro",
-    "isMale": true,
+    "male": true,
     "eyeColor": "BROWN",
     "skinColor": "PINK",
     "hairColor": {
@@ -11,16 +11,16 @@
     "mustacheColor": {
       "value": "BLACK"
     },
-    "hasHat": false,
-    "hasEarrings": false,
-    "hasGlasses": false,
+    "hat": false,
+    "earrings": false,
+    "glasses": false,
     "hairType": "CURLY",
     "dressType": "TSHIRT",
     "picPath": "/images/pack1/Alessandro.png"
   },
   {
     "name": "Alfredo",
-    "isMale": true,
+    "male": true,
     "eyeColor": "BLUE",
     "skinColor": "PINK",
     "hairColor": {
@@ -30,16 +30,16 @@
     "mustacheColor": {
       "value": "BROWN"
     },
-    "hasHat": false,
-    "hasEarrings": false,
-    "hasGlasses": false,
+    "hat": false,
+    "earrings": false,
+    "glasses": false,
     "hairType": "STRAIGHT",
     "dressType": "TSHIRT",
     "picPath": "/images/pack1/Alfredo.png"
   },
   {
     "name": "Anita",
-    "isMale": false,
+    "male": false,
     "eyeColor": "BLUE",
     "skinColor": "PINK",
     "hairColor": {
@@ -47,16 +47,16 @@
     },
     "beardColor": {},
     "mustacheColor": {},
-    "hasHat": false,
-    "hasEarrings": false,
-    "hasGlasses": false,
+    "hat": false,
+    "earrings": false,
+    "glasses": false,
     "hairType": "STRAIGHT",
     "dressType": "TSHIRT",
     "picPath": "/images/pack1/Anita.png"
   },
   {
     "name": "Anna",
-    "isMale": false,
+    "male": false,
     "eyeColor": "BROWN",
     "skinColor": "PINK",
     "hairColor": {
@@ -64,16 +64,16 @@
     },
     "beardColor": {},
     "mustacheColor": {},
-    "hasHat": false,
-    "hasEarrings": true,
-    "hasGlasses": false,
+    "hat": false,
+    "earrings": true,
+    "glasses": false,
     "hairType": "CURLY",
     "dressType": "TSHIRT",
     "picPath": "/images/pack1/Anna.png"
   },
   {
     "name": "Bernardo",
-    "isMale": true,
+    "male": true,
     "eyeColor": "BROWN",
     "skinColor": "PINK",
     "hairColor": {
@@ -81,16 +81,16 @@
     },
     "beardColor": {},
     "mustacheColor": {},
-    "hasHat": true,
-    "hasEarrings": false,
-    "hasGlasses": false,
+    "hat": true,
+    "earrings": false,
+    "glasses": false,
     "hairType": "STRAIGHT",
     "dressType": "TSHIRT",
     "picPath": "/images/pack1/Bernardo.png"
   },
   {
     "name": "Carlo",
-    "isMale": true,
+    "male": true,
     "eyeColor": "BROWN",
     "skinColor": "PINK",
     "hairColor": {
@@ -100,16 +100,16 @@
     "mustacheColor": {
       "value": "YELLOW"
     },
-    "hasHat": false,
-    "hasEarrings": false,
-    "hasGlasses": false,
+    "hat": false,
+    "earrings": false,
+    "glasses": false,
     "hairType": "STRAIGHT",
     "dressType": "TSHIRT",
     "picPath": "/images/pack1/Carlo.png"
   },
   {
     "name": "Chiara",
-    "isMale": false,
+    "male": false,
     "eyeColor": "BROWN",
     "skinColor": "PINK",
     "hairColor": {
@@ -117,16 +117,16 @@
     },
     "beardColor": {},
     "mustacheColor": {},
-    "hasHat": true,
-    "hasEarrings": false,
-    "hasGlasses": true,
+    "hat": true,
+    "earrings": false,
+    "glasses": true,
     "hairType": "CURLY",
     "dressType": "SHIRT",
     "picPath": "/images/pack1/Chiara.png"
   },
   {
     "name": "Davide",
-    "isMale": true,
+    "male": true,
     "eyeColor": "BROWN",
     "skinColor": "PINK",
     "hairColor": {
@@ -136,16 +136,16 @@
       "value": "YELLOW"
     },
     "mustacheColor": {},
-    "hasHat": false,
-    "hasEarrings": false,
-    "hasGlasses": false,
+    "hat": false,
+    "earrings": false,
+    "glasses": false,
     "hairType": "CURLY",
     "dressType": "TSHIRT",
     "picPath": "/images/pack1/Davide.png"
   },
   {
     "name": "Ernesto",
-    "isMale": true,
+    "male": true,
     "eyeColor": "BROWN",
     "skinColor": "PINK",
     "hairColor": {
@@ -153,16 +153,16 @@
     },
     "beardColor": {},
     "mustacheColor": {},
-    "hasHat": true,
-    "hasEarrings": false,
-    "hasGlasses": false,
+    "hat": true,
+    "earrings": false,
+    "glasses": false,
     "hairType": "CURLY",
     "dressType": "TSHIRT",
     "picPath": "/images/pack1/Ernesto.png"
   },
   {
     "name": "Filippo",
-    "isMale": true,
+    "male": true,
     "eyeColor": "BROWN",
     "skinColor": "PINK",
     "hairColor": {
@@ -172,46 +172,46 @@
       "value": "BLACK"
     },
     "mustacheColor": {},
-    "hasHat": false,
-    "hasEarrings": false,
-    "hasGlasses": false,
+    "hat": false,
+    "earrings": false,
+    "glasses": false,
     "hairType": "CURLY",
     "dressType": "SHIRT",
     "picPath": "/images/pack1/Filippo.png"
   },
   {
     "name": "Giacomo",
-    "isMale": true,
+    "male": true,
     "eyeColor": "BROWN",
     "skinColor": "PINK",
     "hairColor": {},
     "beardColor": {},
     "mustacheColor": {},
-    "hasHat": false,
-    "hasEarrings": false,
-    "hasGlasses": false,
+    "hat": false,
+    "earrings": false,
+    "glasses": false,
     "hairType": "BALD",
     "dressType": "TSHIRT",
     "picPath": "/images/pack1/Giacomo.png"
   },
   {
     "name": "Giorgio",
-    "isMale": true,
+    "male": true,
     "eyeColor": "BROWN",
     "skinColor": "PINK",
     "hairColor": {},
     "beardColor": {},
     "mustacheColor": {},
-    "hasHat": true,
-    "hasEarrings": false,
-    "hasGlasses": false,
+    "hat": true,
+    "earrings": false,
+    "glasses": false,
     "hairType": "BALD",
     "dressType": "TSHIRT",
     "picPath": "/images/pack1/Giorgio.png"
   },
   {
     "name": "Giuseppe",
-    "isMale": true,
+    "male": true,
     "eyeColor": "BROWN",
     "skinColor": "PINK",
     "hairColor": {
@@ -219,16 +219,16 @@
     },
     "beardColor": {},
     "mustacheColor": {},
-    "hasHat": false,
-    "hasEarrings": false,
-    "hasGlasses": true,
+    "hat": false,
+    "earrings": false,
+    "glasses": true,
     "hairType": "CURLY",
     "dressType": "SHIRT",
     "picPath": "/images/pack1/Giuseppe.png"
   },
   {
     "name": "Guglielmo",
-    "isMale": true,
+    "male": true,
     "eyeColor": "BROWN",
     "skinColor": "PINK",
     "hairColor": {},
@@ -236,16 +236,16 @@
       "value": "YELLOW"
     },
     "mustacheColor": {},
-    "hasHat": false,
-    "hasEarrings": false,
-    "hasGlasses": false,
+    "hat": false,
+    "earrings": false,
+    "glasses": false,
     "hairType": "BALD",
     "dressType": "TSHIRT",
     "picPath": "/images/pack1/Guglielmo.png"
   },
   {
     "name": "Manuele",
-    "isMale": true,
+    "male": true,
     "eyeColor": "BROWN",
     "skinColor": "PINK",
     "hairColor": {
@@ -255,16 +255,16 @@
     "mustacheColor": {
       "value": "BROWN"
     },
-    "hasHat": false,
-    "hasEarrings": false,
-    "hasGlasses": false,
+    "hat": false,
+    "earrings": false,
+    "glasses": false,
     "hairType": "CURLY",
     "dressType": "SWEATSHIRT",
     "picPath": "/images/pack1/Manuele.png"
   },
   {
     "name": "Marco",
-    "isMale": true,
+    "male": true,
     "eyeColor": "BROWN",
     "skinColor": "PINK",
     "hairColor": {
@@ -272,16 +272,16 @@
     },
     "beardColor": {},
     "mustacheColor": {},
-    "hasHat": false,
-    "hasEarrings": false,
-    "hasGlasses": false,
+    "hat": false,
+    "earrings": false,
+    "glasses": false,
     "hairType": "CURLY",
     "dressType": "JACKET",
     "picPath": "/images/pack1/Marco.png"
   },
   {
     "name": "Maria",
-    "isMale": false,
+    "male": false,
     "eyeColor": "BROWN",
     "skinColor": "PINK",
     "hairColor": {
@@ -289,16 +289,16 @@
     },
     "beardColor": {},
     "mustacheColor": {},
-    "hasHat": true,
-    "hasEarrings": false,
-    "hasGlasses": false,
+    "hat": true,
+    "earrings": false,
+    "glasses": false,
     "hairType": "STRAIGHT",
     "dressType": "TSHIRT",
     "picPath": "/images/pack1/Maria.png"
   },
   {
     "name": "Paolo",
-    "isMale": true,
+    "male": true,
     "eyeColor": "BROWN",
     "skinColor": "PINK",
     "hairColor": {
@@ -306,16 +306,16 @@
     },
     "beardColor": {},
     "mustacheColor": {},
-    "hasHat": false,
-    "hasEarrings": false,
-    "hasGlasses": true,
+    "hat": false,
+    "earrings": false,
+    "glasses": true,
     "hairType": "CURLY",
     "dressType": "TSHIRT",
     "picPath": "/images/pack1/Paolo.png"
   },
   {
     "name": "Pietro",
-    "isMale": true,
+    "male": true,
     "eyeColor": "BLUE",
     "skinColor": "PINK",
     "hairColor": {
@@ -323,16 +323,16 @@
     },
     "beardColor": {},
     "mustacheColor": {},
-    "hasHat": false,
-    "hasEarrings": false,
-    "hasGlasses": false,
+    "hat": false,
+    "earrings": false,
+    "glasses": false,
     "hairType": "CURLY",
     "dressType": "TSHIRT",
     "picPath": "/images/pack1/Pietro.png"
   },
   {
     "name": "Riccardo",
-    "isMale": true,
+    "male": true,
     "eyeColor": "BROWN",
     "skinColor": "PINK",
     "hairColor": {
@@ -344,16 +344,16 @@
     "mustacheColor": {
       "value": "BROWN"
     },
-    "hasHat": false,
-    "hasEarrings": false,
-    "hasGlasses": false,
+    "hat": false,
+    "earrings": false,
+    "glasses": false,
     "hairType": "BALD",
     "dressType": "TSHIRT",
     "picPath": "/images/pack1/Riccardo.png"
   },
   {
     "name": "Roberto",
-    "isMale": true,
+    "male": true,
     "eyeColor": "BLUE",
     "skinColor": "PINK",
     "hairColor": {
@@ -361,31 +361,31 @@
     },
     "beardColor": {},
     "mustacheColor": {},
-    "hasHat": false,
-    "hasEarrings": false,
-    "hasGlasses": false,
+    "hat": false,
+    "earrings": false,
+    "glasses": false,
     "hairType": "STRAIGHT",
     "dressType": "TSHIRT",
     "picPath": "/images/pack1/Roberto.png"
   },
   {
     "name": "Samuele",
-    "isMale": true,
+    "male": true,
     "eyeColor": "BROWN",
     "skinColor": "PINK",
     "hairColor": {},
     "beardColor": {},
     "mustacheColor": {},
-    "hasHat": false,
-    "hasEarrings": false,
-    "hasGlasses": true,
+    "hat": false,
+    "earrings": false,
+    "glasses": true,
     "hairType": "BALD",
     "dressType": "SHIRT",
     "picPath": "/images/pack1/Samuele.png"
   },
   {
     "name": "Susanna",
-    "isMale": false,
+    "male": false,
     "eyeColor": "BROWN",
     "skinColor": "PINK",
     "hairColor": {
@@ -393,24 +393,24 @@
     },
     "beardColor": {},
     "mustacheColor": {},
-    "hasHat": false,
-    "hasEarrings": false,
-    "hasGlasses": false,
+    "hat": false,
+    "earrings": false,
+    "glasses": false,
     "hairType": "STRAIGHT",
     "dressType": "SHIRT",
     "picPath": "/images/pack1/Susanna.png"
   },
   {
     "name": "Tommaso",
-    "isMale": true,
+    "male": true,
     "eyeColor": "BLUE",
     "skinColor": "PINK",
     "hairColor": {},
     "beardColor": {},
     "mustacheColor": {},
-    "hasHat": false,
-    "hasEarrings": false,
-    "hasGlasses": true,
+    "hat": false,
+    "earrings": false,
+    "glasses": true,
     "hairType": "BALD",
     "dressType": "TSHIRT",
     "picPath": "/images/pack1/Tommaso.png"
