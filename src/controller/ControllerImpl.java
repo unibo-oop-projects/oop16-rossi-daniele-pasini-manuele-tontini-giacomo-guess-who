@@ -19,9 +19,9 @@ import model.exception.PendingAIGuessingCharacter;
 import model.exception.UserLiedException;
 import utilities.CharacterDeserializer;
 import utilities.ResourceLoader;
-import view.MainView;
-import view.View;
-import view.ViewImpl;
+import view.MenuView;
+import view.GameView;
+import view.GameViewImpl;
 import model.Character;
 
 /**
@@ -33,13 +33,13 @@ public class ControllerImpl implements Controller {
     private static final String JSONS_PATH = "/json";
     private static final int JSON_EXT_LENGTH = 5;
     private Model myModel;
-    private View myView;
+    private GameView myView;
 
     /**
      * Launches a new window where the player can choose his favourite pack.
      */
     public ControllerImpl() {
-        new MainView(this);
+        new MenuView(this);
     }
 
     @Override
@@ -122,7 +122,7 @@ public class ControllerImpl implements Controller {
     @Override
     public void loadPack(final String s) {
         this.myModel = new ModelImpl(this.getStartingCharacters(JSONS_PATH + "/" + s + ".json"));
-        this.myView = new ViewImpl(this);
+        this.myView = new GameViewImpl(this);
         this.startGame();
     }
 

@@ -9,7 +9,7 @@ import model.Question;
  * Espone i metodi per la visualizzazione dell'interfaccia grafica.
  *
  */
-public interface View {
+public interface GameView {
 
     /**
      * Mostra la View principale contenente la sezione per fare domande,i

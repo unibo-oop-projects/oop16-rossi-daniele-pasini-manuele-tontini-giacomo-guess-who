@@ -10,6 +10,7 @@ import java.awt.event.ActionListener;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -34,7 +35,7 @@ import utilities.Audio.Song;
  * Defines methods to show the game states and interact with the user.
  *
  */
-public class ViewImpl implements View {
+public class GameViewImpl implements GameView {
     private static final String TITLE = "Guess Who?";
     private static final double UTILITYPAN_WIDTHPROP = 0.24;
     private static final double UTILITYIMG_WIDTHPROP = 0.30;
@@ -78,24 +79,28 @@ public class ViewImpl implements View {
      * @param observer
      *            istanza del controller
      */
-    public ViewImpl(final Controller observer) {
+    public GameViewImpl(final Controller observer) {
+        final GUIFactory factory;
         this.controller = observer;
         this.frame = new MyFrame(TITLE,
                 Optional.of(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "Background.png"))),
                 new BorderLayout());
+        factory = GUIFactoryImpl.getFactory();
         this.utilityPanelWidth = (int) (frame.getSize().getWidth() * UTILITYPAN_WIDTHPROP);
         this.utilityPanelImageWidth = (int) (frame.getSize().getWidth() * UTILITYIMG_WIDTHPROP);
         this.questionsPanelHeight = (int) (frame.getSize().getHeight() * QUESTIONPAN_HEIGHTPROP);
-        this.charactersPanel = GUIFactoryImpl.createPanel(Optional.of(new GridLayout(getOptimalGridHeight(), GRID_WIDTH, GRID_HGAP, GRID_VGAP)));
-        this.questionsPanel = GUIFactoryImpl.createPanel(Optional.of(new GridBagLayout()));
-        this.utilityPanel = GUIFactoryImpl.createPanel(Optional.empty());
+        this.charactersPanel = factory
+                .createPanel(Optional.of(new GridLayout(getOptimalGridHeight(), GRID_WIDTH, GRID_HGAP, GRID_VGAP)));
+        this.questionsPanel = factory.createPanel(Optional.of(new GridBagLayout()));
+        this.utilityPanel = factory.createPanel(Optional.empty());
         this.utilityPanel.setBorder(new EmptyBorder(0, BL_LGAP, 0, BL_RGAP));
         this.playerCharcater = new MyLabel(
                 new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "charactersBackground.png")));
-        this.questionsCmb = new JComboBox<>();
+        this.questionsCmb = factory.createComboBox(
+                observer.getAvailableQuestions().stream().map(x -> x.getText()).collect(Collectors.toList()));
         this.logo = new MyLabel(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "logo.png")));
         this.gridContainer = new JScrollPane(charactersPanel);
-        this.aiCharactersLeft = GUIFactoryImpl.createPanel(Optional.of(new GridLayout(getOptimalGridHeight(), GRID_WIDTH)));
+        this.aiCharactersLeft = factory.createPanel(Optional.of(new GridLayout(getOptimalGridHeight(), GRID_WIDTH)));
         this.buttonToCharacter = new HashMap<>();
         this.characterToButton = new HashMap<>();
         this.textToQuestion = new HashMap<>();
@@ -220,11 +225,6 @@ public class ViewImpl implements View {
             characterToButton.put(character, btn);
             charactersPanel.add(btn);
         });
-        /* Inizialize question combobox */
-        controller.getAvailableQuestions().forEach(a -> {
-            questionsCmb.addItem(a.getText());
-            textToQuestion.put(a.getText(), a);
-        });
         /* Inizialize AI characters left grid */
         controller.getAICharactersLeft().entrySet().forEach(a -> {
             final MyLabel tmp = new MyLabel(
@@ -295,7 +295,6 @@ public class ViewImpl implements View {
                             new Dimension((int) (frame.getSize().getWidth() * QUESTIONPAN_WSPACEPROP), 0)));
                     questionsPanel.add(jbtnAsk);
                     SwingUtilities.updateComponentTreeUI(questionsPanel);
-                    utilities.FontManager.changeFont(frame);
                     controller.setHumanCharacter(buttonToCharacter.get(jb));
                 }
             }
