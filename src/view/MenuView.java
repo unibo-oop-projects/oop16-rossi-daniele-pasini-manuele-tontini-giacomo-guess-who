@@ -20,11 +20,10 @@ import controller.Controller;
 import utilities.Audio;
 import utilities.ResourceLoader;
 import utilities.Audio.Song;
-import utilities.FontManager;
 import utilities.ScreenResolution;
 
 /***/
-public class MainView {
+public class MenuView {
     private static final String TITLE = "Guess Who?";
     private static final int VGAP = 30;
     private static final double FRAMEWIDTH_PROP = 0.45;
@@ -42,22 +41,16 @@ public class MainView {
      *            The controller
      * 
      */
-    public MainView(final Controller observer) {
-        MyFrame frame;
-        JPanel contentPane;
-        MyLabel logo;
-        JComboBox<String> cmbSelectPack;
-        JLabel jlbl;
-        JButton btn;
-        frame = new MyFrame(TITLE, Optional.empty(), new FlowLayout());
-        logo = new MyLabel(new ImageIcon(ResourceLoader.loadImage("/images/logo.png")));
-        btn = GUIFactoryImpl.createButton("Avvia");
-        cmbSelectPack = new JComboBox<>();
-        jlbl = GUIFactoryImpl.createLabel("Scegli il pacco di personaggi che vuoi utilizzare:");
+    public MenuView(final Controller observer) {
+        final GUIFactory factory = GUIFactoryImpl.getFactory();
+        final MyFrame frame = new MyFrame(TITLE, Optional.empty(), new FlowLayout());
+        final JPanel contentPane = factory.createPanel(Optional.empty());
+        final MyLabel logo = new MyLabel(new ImageIcon(ResourceLoader.loadImage("/images/logo.png")));
+        final JComboBox<String> cmbSelectPack = factory.createComboBox(observer.getPackList());
+        final JLabel jlbl = factory.createLabel("Scegli il pacco di personaggi che vuoi utilizzare:");
+        final JButton btn = factory.createButton("Avvia");
         logo.setAlignmentX(Component.CENTER_ALIGNMENT);
         btn.setAlignmentX(Component.CENTER_ALIGNMENT);
-        cmbSelectPack.setBackground(Color.RED);
-        contentPane = GUIFactoryImpl.createPanel(Optional.empty());
         contentPane.setLayout(new BoxLayout(contentPane, BoxLayout.Y_AXIS));
         observer.getPackList().forEach(a -> {
             cmbSelectPack.addItem(a);
@@ -100,7 +93,6 @@ public class MainView {
         frame.pack();
         frame.setLocation((ScreenResolution.getScreenWidth() - frame.getWidth()) / 2,
                 (ScreenResolution.getScreenHeight() - frame.getHeight()) / 2);
-        FontManager.changeFont(frame);
         frame.setVisible(true);
     }
 }

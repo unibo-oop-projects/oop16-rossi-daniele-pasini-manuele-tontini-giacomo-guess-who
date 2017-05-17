@@ -20,12 +20,11 @@ import javax.swing.JPanel;
 
 import com.sun.awt.AWTUtilities;
 
-import utilities.FontManager;
 import utilities.ResourceLoader;
 
 /**
- * This class allows you to create 3 different specializations (Confirm, Message,
- * Win) of a custom dialog.
+ * This class allows you to create 3 different specializations (Confirm,
+ * Message, Win) of a custom dialog.
  *
  */
 @SuppressWarnings("serial")
@@ -46,13 +45,14 @@ public final class MyDialog extends JDialog {
     private final JPanel messagePane;
     private final JPanel buttonsPane;
     private static int returnValue = UNKNOWN_VALUE;
+    private static GUIFactory factory = GUIFactoryImpl.getFactory();
 
     private MyDialog(final Frame parent, final Dimension d) {
         super(parent, true);
         final FlowLayout btnPaneLayout = new FlowLayout();
         final GridBagLayout messagePaneLayout = new GridBagLayout();
-        buttonsPane = GUIFactoryImpl.createPanel(Optional.of(btnPaneLayout));
-        messagePane = GUIFactoryImpl.createPanel(Optional.of(messagePaneLayout));
+        buttonsPane = factory.createPanel(Optional.of(btnPaneLayout));
+        messagePane = factory.createPanel(Optional.of(messagePaneLayout));
         buttonsPane.setPreferredSize(
                 new Dimension((int) parent.getWidth(), (int) (parent.getHeight() * BTNPAN_HEIGHTPROP)));
         setUndecorated(true);
@@ -83,11 +83,10 @@ public final class MyDialog extends JDialog {
             this.messagePane.add(component, new GridBagConstraints());
         }
         return component;
-
     }
 
     private static Dimension calculateDimesion(final Frame parent, final JLabel lbl, final String message) {
-        final java.awt.FontMetrics fm = lbl.getFontMetrics(FontManager.getFont());
+        final java.awt.FontMetrics fm = lbl.getFontMetrics(lbl.getFont());
         int width = (int) (fm.stringWidth(message) * DIALOG_WIDTHPROP);
         int height = (int) (fm.stringWidth(message) * DIALOG_HEIGHTPROP);
         if (width < parent.getWidth() * MINWIDTH_PROP) {
@@ -105,9 +104,9 @@ public final class MyDialog extends JDialog {
      * @return 0 if the user pressed "yes" button 1 otherwise
      */
     public static int showConfirmDialog(final Frame parent, final String message) {
-        final JButton jbtnYes = GUIFactoryImpl.createButton("Si");
-        final JButton jbtnNo = GUIFactoryImpl.createButton("No");
-        final JLabel jlblMessage = GUIFactoryImpl.createLabel(message);
+        final JButton jbtnYes = factory.createButton("Si");
+        final JButton jbtnNo = factory.createButton("No");
+        final JLabel jlblMessage = factory.createLabel(message);
         final MyDialog confDialog = new MyDialog(parent, calculateDimesion(parent, jlblMessage, message));
         jbtnYes.addActionListener(l -> {
             returnValue = CONFIRM_VALUE;
@@ -132,8 +131,8 @@ public final class MyDialog extends JDialog {
      * @return 0 if the user pressed "ok" button
      */
     public static int showMessageDialog(final Frame parent, final String message) {
-        final JButton jbtnOk = GUIFactoryImpl.createButton("Ok");
-        final JLabel jlblMessage = GUIFactoryImpl.createLabel(message);
+        final JButton jbtnOk = factory.createButton("Ok");
+        final JLabel jlblMessage = factory.createLabel(message);
         final MyDialog messageDialog = new MyDialog(parent, calculateDimesion(parent, jlblMessage, message));
         jbtnOk.addActionListener(l -> {
             returnValue = CONFIRM_VALUE;
@@ -155,19 +154,19 @@ public final class MyDialog extends JDialog {
      * @return 0 if the user pressed "yes" button 1 otherwise
      */
     public static int showWinDialog(final Frame parent, final String message, final ImageIcon aiCharacter) {
-        final JPanel contentPane = GUIFactoryImpl.createPanel(Optional.empty());
+        final JPanel contentPane = factory.createPanel(Optional.empty());
         final BoxLayout contentPaneLayout = new BoxLayout(contentPane, BoxLayout.Y_AXIS);
         contentPane.setLayout(contentPaneLayout);
-        final JLabel lblMessage = GUIFactoryImpl.createLabel(message);
+        final JLabel lblMessage = factory.createLabel(message);
         final MyDialog winDialog = new MyDialog(parent, new Dimension((int) (parent.getWidth() * WINDIALOG_WITDTHPROP),
                 (int) (parent.getHeight() * WINDIALOG_HEIGHTPROP)));
         final MyLabel lblImage = new MyLabel(aiCharacter);
         lblImage.setPreferredSize(new Dimension((int) (winDialog.getPreferredSize().getWidth() * IMGWIDTH_PROP),
                 (int) (winDialog.getPreferredSize().getHeight() * IMGHEIGHT_PROP)));
         lblImage.setAlignmentX(CENTER_ALIGNMENT);
-        final JLabel lblRestartMessage = GUIFactoryImpl.createLabel("Vuoi iniziare un'altra partita?");
-        final JButton jbClose = GUIFactoryImpl.createButton("No");
-        final JButton jbPlay = GUIFactoryImpl.createButton("Si");
+        final JLabel lblRestartMessage = factory.createLabel("Vuoi iniziare un'altra partita?");
+        final JButton jbClose = factory.createButton("No");
+        final JButton jbPlay = factory.createButton("Si");
         jbClose.addActionListener(l -> {
             returnValue = REFUSE_VALUE;
             winDialog.dispose();

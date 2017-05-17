@@ -2,28 +2,36 @@ package view;
 
 import java.awt.Color;
 import java.awt.Component;
+import java.awt.Font;
+import java.awt.FontFormatException;
 import java.awt.LayoutManager;
 import java.awt.event.MouseAdapter;
+import java.io.IOException;
+import java.util.List;
 import java.util.Optional;
 
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-/**
- * Static Factory Pattern to create Component.
- *
- */
-public final class GUIFactoryImpl {
+import utilities.ResourceLoader;
+import utilities.ScreenResolution;
 
-    private GUIFactoryImpl() {
+/***/
+public class GUIFactoryImpl implements GUIFactory {
+    private static final String FONT_URL = "/font/DoctorJekyllNF.ttf";
+    private static final double FONT_PROP = 0.025;
+    private static final Font FONT = loadFont();
+    private static final GUIFactory SINGLETON = new GUIFactoryImpl();
+
+    /***/
+    protected GUIFactoryImpl() {
+        super();
     }
 
-    /**
-     * @param layout The layout of the panel
-     * @return An opaque panel with specified layout
-     */
-    public static JPanel createPanel(final Optional<LayoutManager> layout) {
+    @Override
+    public JPanel createPanel(final Optional<LayoutManager> layout) {
         final JPanel panel;
         if (layout.isPresent()) {
             panel = new JPanel(layout.get());
@@ -34,16 +42,13 @@ public final class GUIFactoryImpl {
         return panel;
     }
 
-    /**
-     * @param text The button text
-     * @return A button with custom style and specified text
-     */
-    public static JButton createButton(final String text) {
+    @Override
+    public JButton createButton(final String text) {
         final JButton btn = new JButton(text);
         btn.setBorderPainted(false);
         btn.setOpaque(false);
         btn.setContentAreaFilled(false);
-        btn.setFont(utilities.FontManager.getFont());
+        btn.setFont(FONT);
         btn.setForeground(Color.WHITE);
         btn.addMouseListener(new MouseAdapter() {
             public void mouseEntered(final java.awt.event.MouseEvent evt) {
@@ -57,17 +62,39 @@ public final class GUIFactoryImpl {
         return btn;
     }
 
-    /**
-     * @param text The label text
-     * @return A label with custom style and specified text
-     */
-    public static JLabel createLabel(final String text) {
+    @Override
+    public JLabel createLabel(final String text) {
         final JLabel lbl = new JLabel(text);
-        lbl.setFont(utilities.FontManager.getFont());
+        lbl.setFont(FONT);
         lbl.setForeground(Color.WHITE);
         lbl.setAlignmentX(Component.CENTER_ALIGNMENT);
         return lbl;
 
+    }
+
+    @Override
+    public JComboBox<String> createComboBox(final List<String> elements) {
+        final JComboBox<String> cmb = new JComboBox<>();
+        elements.forEach(elem -> cmb.addItem(elem));
+        cmb.setBackground(Color.RED);
+        cmb.setFont(FONT);
+        return cmb;
+    }
+
+    /**
+     * @return A GuiFactory object.
+     */
+    public static GUIFactory getFactory() {
+        return SINGLETON;
+    }
+
+    private static Font loadFont() {
+        final double fontSize = ScreenResolution.getScreenHeight() * FONT_PROP;
+        try {
+            return Font.createFont(Font.TRUETYPE_FONT, ResourceLoader.load(FONT_URL)).deriveFont((float) fontSize);
+        } catch (FontFormatException | IOException ex) {
+            return new Font("Times New Roman", Font.PLAIN, (int) fontSize);
+        }
     }
 
 }

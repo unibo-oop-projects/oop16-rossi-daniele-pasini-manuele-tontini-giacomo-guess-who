@@ -2,10 +2,8 @@ package view;
 
 import java.awt.Dimension;
 import java.awt.Graphics;
-import java.awt.GraphicsEnvironment;
 import java.awt.Image;
 import java.awt.LayoutManager;
-import java.awt.Rectangle;
 import java.util.Optional;
 
 import javax.swing.ImageIcon;
@@ -13,6 +11,8 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.UIManager;
 import javax.swing.UIManager.LookAndFeelInfo;
+
+import utilities.ScreenResolution;
 
 /**
  * Represents the main window.
@@ -37,8 +37,8 @@ public class MyFrame extends JFrame {
     @SuppressWarnings("serial")
     public MyFrame(final String title, final Optional<ImageIcon> background, final LayoutManager lm) {
         super(title);
-        final Rectangle screen = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
-        final Dimension d = new Dimension((int) (screen.width * X_PROPORTION), (int) (screen.height * Y_PROPORTION));
+        final Dimension d = new Dimension((int) (ScreenResolution.getScreenWidth() * X_PROPORTION),
+                (int) (ScreenResolution.getScreenHeight() * Y_PROPORTION));
         this.setResizable(false);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setSize(d);
@@ -66,7 +66,7 @@ public class MyFrame extends JFrame {
                 }
             }
         } catch (Exception e) {
-                System.out.println("Look and feel error");
+            System.out.println("Look and feel error");
         }
     }
 
