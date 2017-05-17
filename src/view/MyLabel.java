@@ -3,7 +3,6 @@ package view;
 import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.image.BufferedImage;
-import java.awt.image.ImageObserver;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 
@@ -16,7 +15,6 @@ public class MyLabel extends JLabel {
     private static final double SCALEIMAGE_PROP = 0.65;
     private Image myimage;
     private final Image defaultImg;
-    private final ImageObserver imageObserver;
 
     /**
      * @param icon
@@ -27,7 +25,6 @@ public class MyLabel extends JLabel {
         this.setIcon(icon);
         defaultImg = icon.getImage();
         myimage = icon.getImage();
-        this.imageObserver = icon.getImageObserver();
     }
 
     /**
@@ -61,6 +58,6 @@ public class MyLabel extends JLabel {
      */
     @Override
     public void paint(final Graphics g) {
-        g.drawImage(myimage, 0, 0, this.getWidth(), this.getHeight(), imageObserver);
+        g.drawImage(myimage, 0, 0, this.getWidth(), this.getHeight(), null);
     }
 }

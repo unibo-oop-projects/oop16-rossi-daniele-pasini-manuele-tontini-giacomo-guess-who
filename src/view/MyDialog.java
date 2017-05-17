@@ -23,13 +23,19 @@ import com.sun.awt.AWTUtilities;
 import utilities.FontManager;
 import utilities.ResourceLoader;
 
+/**
+ * This class allows you to create 3 different specializations (Confirm, Message,
+ * Win) of a custom dialog.
+ *
+ */
+@SuppressWarnings("serial")
 public final class MyDialog extends JDialog {
     private static final String IMAGE_PATH = "/images/";
     private static final int UNKNOWN_VALUE = -1;
     private static final int CONFIRM_VALUE = 0;
     private static final int REFUSE_VALUE = 1;
-    private static final double BTNPAN_HEIGHTPROP = 0.30;
-    private static final double MINWIDTH_PROP = 0.3;
+    private static final double BTNPAN_HEIGHTPROP = 0.08;
+    private static final double MINWIDTH_PROP = 0.30;
     private static final double DIALOG_WIDTHPROP = 1.3;
     private static final double DIALOG_HEIGHTPROP = 0.5;
     private static final double IMGWIDTH_PROP = 0.10;
@@ -47,7 +53,8 @@ public final class MyDialog extends JDialog {
         final GridBagLayout messagePaneLayout = new GridBagLayout();
         buttonsPane = GUIFactoryImpl.createPanel(Optional.of(btnPaneLayout));
         messagePane = GUIFactoryImpl.createPanel(Optional.of(messagePaneLayout));
-        buttonsPane.setPreferredSize(new Dimension((int) d.getWidth(), (int) (d.getHeight() * BTNPAN_HEIGHTPROP)));
+        buttonsPane.setPreferredSize(
+                new Dimension((int) parent.getWidth(), (int) (parent.getHeight() * BTNPAN_HEIGHTPROP)));
         setUndecorated(true);
         AWTUtilities.setWindowOpaque(this, false);
         final JPanel backgroundPane = new JPanel() {
@@ -90,6 +97,13 @@ public final class MyDialog extends JDialog {
         return new Dimension(width, height);
     }
 
+    /**
+     * @param parent
+     *            The frame where the dialog should be displayed
+     * @param message
+     *            The dialog's message
+     * @return 0 if the user pressed "yes" button 1 otherwise
+     */
     public static int showConfirmDialog(final Frame parent, final String message) {
         final JButton jbtnYes = GUIFactoryImpl.createButton("Si");
         final JButton jbtnNo = GUIFactoryImpl.createButton("No");
@@ -110,6 +124,13 @@ public final class MyDialog extends JDialog {
         return returnValue;
     }
 
+    /**
+     * @param parent
+     *            The frame where the dialog should be displayed
+     * @param message
+     *            The dialog's message
+     * @return 0 if the user pressed "ok" button
+     */
     public static int showMessageDialog(final Frame parent, final String message) {
         final JButton jbtnOk = GUIFactoryImpl.createButton("Ok");
         final JLabel jlblMessage = GUIFactoryImpl.createLabel(message);
@@ -124,6 +145,15 @@ public final class MyDialog extends JDialog {
         return returnValue;
     }
 
+    /**
+     * @param parent
+     *            The frame where the dialog should be displayed
+     * @param message
+     *            The dialog's message (win/lose)
+     * @param aiCharacter
+     *            The Ai's character
+     * @return 0 if the user pressed "yes" button 1 otherwise
+     */
     public static int showWinDialog(final Frame parent, final String message, final ImageIcon aiCharacter) {
         final JPanel contentPane = GUIFactoryImpl.createPanel(Optional.empty());
         final BoxLayout contentPaneLayout = new BoxLayout(contentPane, BoxLayout.Y_AXIS);
