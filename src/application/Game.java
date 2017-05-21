@@ -15,7 +15,8 @@ public final class Game {
      *            . .
      */
     public static void main(final String[] args) {
-        new ControllerImpl();
+        ControllerImpl.getController();
+
     }
 
 }

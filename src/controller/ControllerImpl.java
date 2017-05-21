@@ -28,18 +28,27 @@ import model.Character;
  * This class manages the game and interactions between model and view.
  *
  */
-public class ControllerImpl implements Controller {
+public final class ControllerImpl implements Controller {
 
     private static final String JSONS_PATH = "/json";
     private static final int JSON_EXT_LENGTH = 5;
+    private static final ControllerImpl SINGLETON = new ControllerImpl();
     private Model myModel;
     private GameView myView;
 
     /**
      * Launches a new window where the player can choose his favourite pack.
      */
-    public ControllerImpl() {
-        new MenuView(this);
+    private ControllerImpl() {
+        this.startGame();
+    }
+
+    /**
+     * 
+     * @return an istance of controller
+     */
+    public static ControllerImpl getController() {
+        return ControllerImpl.SINGLETON;
     }
 
     @Override
@@ -123,7 +132,7 @@ public class ControllerImpl implements Controller {
     public void loadPack(final String s) {
         this.myModel = new ModelImpl(this.getStartingCharacters(JSONS_PATH + "/" + s + ".json"));
         this.myView = new GameViewImpl(this);
-        this.startGame();
+        this.myView.showView();
     }
 
     @Override
@@ -137,7 +146,7 @@ public class ControllerImpl implements Controller {
      * Officially starts the new game launching a new view.
      */
     private void startGame() {
-        this.myView.showView();
+        new MenuView(this);
     }
 
     /**

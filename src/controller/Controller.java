@@ -16,7 +16,7 @@ public interface Controller {
 
     /**
      * @return A map of remaining characters in which the opponent's character
-     *         is hidden
+     *         is hidden.
      * 
      */
     Map<Character, Boolean> getHumanCharactersLeft();
