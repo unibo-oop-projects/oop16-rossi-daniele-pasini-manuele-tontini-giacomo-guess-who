@@ -36,11 +36,7 @@ public final class ControllerImpl implements Controller {
     private Model myModel;
     private GameView myView;
 
-    /**
-     * Launches a new window where the player can choose his favourite pack.
-     */
     private ControllerImpl() {
-        this.startGame();
     }
 
     /**
@@ -145,7 +141,7 @@ public final class ControllerImpl implements Controller {
     /**
      * Officially starts the new game launching a new view.
      */
-    private void startGame() {
+    public void startGame() {
         new MenuView(this);
     }
 
