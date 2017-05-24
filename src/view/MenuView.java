@@ -17,6 +17,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
 import controller.Controller;
+import controller.ControllerImpl;
 import utilities.Audio;
 import utilities.ResourceLoader;
 import utilities.Audio.Song;
@@ -37,16 +38,15 @@ public class MenuView {
     /**
      * Represents the main view. Defines the methods for starting the game.
      * 
-     * @param observer
-     *            The controller
      * 
      */
-    public MenuView(final Controller observer) {
+    public MenuView() {
+        final Controller controller = ControllerImpl.getController();
         final GUIFactory factory = GUIFactoryImpl.getFactory();
         final MyFrame frame = new MyFrame(TITLE, Optional.empty(), new FlowLayout());
         final JPanel contentPane = factory.createPanel(Optional.empty());
         final MyLabel logo = new MyLabel(new ImageIcon(ResourceLoader.loadImage("/images/logo.png")));
-        final JComboBox<String> cmbSelectPack = factory.createComboBox(observer.getPackList());
+        final JComboBox<String> cmbSelectPack = factory.createComboBox(controller.getPackList());
         final JLabel jlbl = factory.createLabel("Scegli il pacco di personaggi che vuoi utilizzare:");
         final JButton btn = factory.createButton("Avvia");
         logo.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -58,7 +58,7 @@ public class MenuView {
             SwingUtilities.invokeLater(new Runnable() {
                 @Override
                 public void run() {
-                    observer.loadPack(cmbSelectPack.getSelectedItem().toString());
+                    controller.loadPack(cmbSelectPack.getSelectedItem().toString());
                 }
             });
             Audio.playSound(Song.BACKGROUND, true);

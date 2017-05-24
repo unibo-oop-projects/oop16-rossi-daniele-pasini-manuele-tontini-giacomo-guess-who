@@ -23,6 +23,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 
 import controller.Controller;
+import controller.ControllerImpl;
 import model.Character;
 import model.Question;
 import utilities.Audio;
@@ -75,13 +76,13 @@ public class GameViewImpl implements GameView {
     private final int utilityPanelImageWidth;
     private final int questionsPanelHeight;
 
+
     /**
-     * @param observer
-     *            istanza del controller
+     * 
      */
-    public GameViewImpl(final Controller observer) {
+    public GameViewImpl() {
         final GUIFactory factory;
-        this.controller = observer;
+        this.controller = ControllerImpl.getController();
         this.frame = new MyFrame(TITLE,
                 Optional.of(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "Background.png"))),
                 new BorderLayout());
@@ -97,7 +98,7 @@ public class GameViewImpl implements GameView {
         this.playerCharcater = new MyLabel(
                 new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "charactersBackground.png")));
         this.questionsCmb = factory.createComboBox(
-                observer.getAvailableQuestions().stream().map(x -> x.getText()).collect(Collectors.toList()));
+                controller.getAvailableQuestions().stream().map(x -> x.getText()).collect(Collectors.toList()));
         this.logo = new MyLabel(new ImageIcon(ResourceLoader.loadImage(IMAGE_PATH + "logo.png")));
         this.gridContainer = new JScrollPane(charactersPanel);
         this.aiCharactersLeft = factory.createPanel(Optional.of(new GridLayout(getOptimalGridHeight(), GRID_WIDTH)));

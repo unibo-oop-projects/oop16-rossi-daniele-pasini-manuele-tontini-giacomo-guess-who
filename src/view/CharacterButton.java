@@ -60,7 +60,7 @@ public class CharacterButton extends MyButton {
     }
 
     /**
-     * 
+     * Reset the initial image to the button.
      */
     public void resetIconImg() {
         setIcon(defaultIconImg);

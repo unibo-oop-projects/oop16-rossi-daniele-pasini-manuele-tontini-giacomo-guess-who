@@ -4,7 +4,7 @@ import java.awt.GraphicsEnvironment;
 import java.awt.Rectangle;
 
 /**
- * Used for retrive the screen witdth/height.
+ * Used to retrive the screen witdth/height.
  *
  */
 public final class ScreenResolution {
