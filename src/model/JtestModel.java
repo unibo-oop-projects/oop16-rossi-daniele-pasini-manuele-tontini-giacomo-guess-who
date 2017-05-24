@@ -59,7 +59,9 @@ public class JtestModel {
         model.humanHasChosenCharacter(chosenCharacter);
     }
 
-    /***/
+    /**
+     * Test ai's answer to a specific question.
+     */
     @Test
     public void testQuestion() {
         if (model.isHumanTurn()) {
@@ -68,7 +70,7 @@ public class JtestModel {
     }
 
     /**
-     * 
+     * Test the turn switching.
      * @throws NoMoreQuestionAvailableException 
      * @throws PendingAIGuessingCharacter 
      */
@@ -81,8 +83,8 @@ public class JtestModel {
         }
     }
 
-    /***
-     * 
+    /**
+     * Test for user lying exception.
      * @throws NoMoreQuestionAvailableException .
      * @throws UserLiedException .
      */
@@ -98,6 +100,7 @@ public class JtestModel {
     }
 
     /**
+     * Test the exclusion mechanism of question (based on the answer).
      * @throws UserLiedException 
      * @throws NoMoreQuestionAvailableException */
     @Test

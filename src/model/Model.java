@@ -70,7 +70,7 @@ public interface Model {
     void humanHasChosenCharacter(Character c);
 
     /**
-     * Allow the human player to ask a question to AI player (in case it's his turn).
+     * Allow the human player to ask a question to AI player (in case is his his turn).
      * @param q the question to ask
      * @return the answer to that question
      */

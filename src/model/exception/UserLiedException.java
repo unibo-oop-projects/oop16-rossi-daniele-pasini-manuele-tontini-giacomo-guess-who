@@ -1,7 +1,7 @@
 package model.exception;
 
 /**
- * Thrown when uman player lie to a question posed by the AI player.
+ * Thrown when human player lie to a question posed by the AI player.
  */
 public class UserLiedException extends Exception {
 

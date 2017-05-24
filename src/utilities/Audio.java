@@ -122,7 +122,7 @@ public final class Audio {
     }
 
     /**
-     * Allow to resume a song is currently paused.
+     * Allow to resume a song currently paused.
      * @param song the song that should be interrupted
      * @param loop if the song should be looped
      */

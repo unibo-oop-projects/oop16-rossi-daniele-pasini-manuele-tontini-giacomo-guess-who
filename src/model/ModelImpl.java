@@ -17,7 +17,7 @@ import model.exception.UserLiedException;
 import utilities.Logger;
 
 /**
- * Defines the gaming mechanisms and methods to talk to the controller.
+ * Defines the gaming mechanisms and methods used by controller.
  */
 public class ModelImpl implements Model {
 
