@@ -127,7 +127,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void loadPack(final String s) {
         this.myModel = new ModelImpl(this.getStartingCharacters(JSONS_PATH + "/" + s + ".json"));
-        this.myView = new GameViewImpl(this);
+        this.myView = new GameViewImpl();
         this.myView.showView();
     }
 
@@ -142,7 +142,7 @@ public final class ControllerImpl implements Controller {
      * Officially starts the new game launching a new view.
      */
     public void startGame() {
-        new MenuView(this);
+        new MenuView();
     }
 
     /**
