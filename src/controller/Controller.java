@@ -93,6 +93,11 @@ public interface Controller {
     void tryToGuess(Character choosen);
 
     /**
+     * Starts the game launching the main menu.
+     */
+    void startGame();
+
+    /**
      * Allow to start a new match with the latest configuration.
      */
     void restartGame();

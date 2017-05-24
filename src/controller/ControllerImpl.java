@@ -32,7 +32,7 @@ public final class ControllerImpl implements Controller {
 
     private static final String JSONS_PATH = "/json";
     private static final int JSON_EXT_LENGTH = 5;
-    private static final ControllerImpl SINGLETON = new ControllerImpl();
+    private static final Controller SINGLETON = new ControllerImpl();
     private Model myModel;
     private GameView myView;
 
@@ -43,7 +43,7 @@ public final class ControllerImpl implements Controller {
      * 
      * @return an istance of controller
      */
-    public static ControllerImpl getController() {
+    public static Controller getController() {
         return ControllerImpl.SINGLETON;
     }
 
