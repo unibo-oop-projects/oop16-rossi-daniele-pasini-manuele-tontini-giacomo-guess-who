@@ -137,6 +137,7 @@ public class GameViewImpl implements GameView {
         frame.setLocation((ScreenResolution.getScreenWidth() - frame.getWidth()) / 2,
                 (ScreenResolution.getScreenHeight() - frame.getHeight()) / 2);
         frame.setVisible(true);
+        MyDialog.showMessageDialog(frame, "Benvenuto! scegli un personaggio per iniziare a giocare.");
     }
 
     @Override
