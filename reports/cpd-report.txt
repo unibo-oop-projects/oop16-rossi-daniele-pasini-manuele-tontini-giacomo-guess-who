@@ -1,0 +1,53 @@
+Found a 11 line (63 tokens) duplication in the following files: 
+Starting at line 29 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-rossi-daniele-pasini-manuele-tontini-giacomo-guess-who/src/model/JtestModel.java
+Starting at line 43 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-rossi-daniele-pasini-manuele-tontini-giacomo-guess-who/src/model/JtestModel.java
+
+                .setEyeColor(Colors.BROWN)
+                .setHairColor(Colors.BROWN)
+                .setHairType(Character.Hair.STRAIGHT)
+                .setBeardColor(Colors.BLACK)
+                .setMustacheColor(Colors.BLACK)
+                .setHasEarrings(false)
+                .setHasGlasses(true)
+                .setHasHat(false)
+                .setIsMale(true)
+                .setSkinColor(Colors.PINK)
+                .setDressType(Dress.TSHIRT)
+=====================================================================
+Found a 10 line (60 tokens) duplication in the following files: 
+Starting at line 53 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-rossi-daniele-pasini-manuele-tontini-giacomo-guess-who/src/view/GUIFactoryImpl.java
+Starting at line 65 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-rossi-daniele-pasini-manuele-tontini-giacomo-guess-who/src/view/MenuView.java
+
+        btn.setForeground(Color.WHITE);
+        btn.addMouseListener(new MouseAdapter() {
+            public void mouseEntered(final java.awt.event.MouseEvent evt) {
+                btn.setForeground(Color.BLACK);
+            }
+
+            public void mouseExited(final java.awt.event.MouseEvent evt) {
+                btn.setForeground(Color.WHITE);
+            }
+        });
+=====================================================================
+Found a 7 line (60 tokens) duplication in the following files: 
+Starting at line 284 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-rossi-daniele-pasini-manuele-tontini-giacomo-guess-who/src/view/GameViewImpl.java
+Starting at line 317 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-rossi-daniele-pasini-manuele-tontini-giacomo-guess-who/src/view/GameViewImpl.java
+
+        final ActionListener selectCharacter = new ActionListener() {
+            @Override
+            public void actionPerformed(final ActionEvent e) {
+                Audio.playSound(Song.BUTTON_CLICK, false);
+                JButton jb = (JButton) e.getSource();
+                String characterName = buttonToCharacter.get(jb).getName();
+                int res = MyDialog.showConfirmDialog(frame,
+=====================================================================
+Found a 6 line (53 tokens) duplication in the following files: 
+Starting at line 53 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-rossi-daniele-pasini-manuele-tontini-giacomo-guess-who/src/view/CharacterButton.java
+Starting at line 38 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-rossi-daniele-pasini-manuele-tontini-giacomo-guess-who/src/view/MyLabel.java
+
+        final ImageIcon defaultImage = (ImageIcon) getIcon();
+        final BufferedImage combined = new BufferedImage(defaultImage.getIconWidth(), defaultImage.getIconHeight(),
+                BufferedImage.TYPE_INT_ARGB);
+        final Graphics g = combined.getGraphics();
+        g.drawImage(defaultImage.getImage(), 0, 0, null);
+        g.drawImage(overlayIcon.getImage(), 0, 0, null);
